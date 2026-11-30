@@ -118,7 +118,8 @@ folders inside it.
 **What you do:**
 
 - Download the file from Gmail and read its name with [[Ctrl+J]].
-- In **Downloads**, right-click the zip → **WinRAR** → **Extract to**.
+- In **Downloads**, click the zip and press [[Ctrl+C]]. Then click **Desktop** on the left and press
+  [[Ctrl+V]]. On the Desktop, right-click the zip → **WinRAR** → **Extract to**.
 - Open the new folder and count the folders inside it.
 
 > The mock quiz comes at the end of lesson 3, before WinRAR, so it uses **Extract All**, as its
