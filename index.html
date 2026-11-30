@@ -428,8 +428,9 @@ body {
 .reader ul, .reader ol { margin: 0 0 1rem; padding-inline-start: 1.5rem; }
 .reader li { margin-bottom: .4rem; }
 .reader a { color: var(--accent-ink); text-underline-offset: .18em; }
-/* a file the guide hands out, such as lesson 4's Fonts.rar: a button */
-.reader a[href$=".rar"], .reader a[href$=".zip"] {
+/* a file the guide hands out, such as lesson 4's Fonts.rar, and the mock
+   midterm's played answers: a button */
+.reader a[href$=".rar"], .reader a[href$=".zip"], .reader a[href$="-tutorial.html"] {
   display: inline-block;
   margin: .2rem 0;
   padding: .3rem .9rem;
@@ -439,7 +440,13 @@ body {
   font-weight: 700;
   text-decoration: none;
 }
-.reader a[href$=".rar"]:hover, .reader a[href$=".zip"]:hover { background: var(--accent-ink); }
+.reader a[href$=".rar"]:hover, .reader a[href$=".zip"]:hover,
+.reader a[href$="-tutorial.html"]:hover { background: var(--accent-ink); }
+/* closed for a real paper, the Mock and midterm guide stays open but its
+   tutorial button goes (the lecturer, 2026-11-30); two rules, so that a
+   browser without :has still hides the button itself */
+.exam .reader a[href$="-tutorial.html"] { display: none; }
+.exam .reader p:has(> a[href$="-tutorial.html"]) { display: none; }
 
 .reader hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--rule); }
 
@@ -1044,6 +1051,7 @@ bdi.nw { white-space: nowrap; }
       if (flag && flag.closed) {
         if (PRACTICAL) {
           examMode = true;
+          document.documentElement.classList.add("exam");
           state.doc = "practical";
           document.querySelectorAll("#tabsDoc button").forEach(function (b) {
             b.hidden = b.dataset.doc !== "practical";

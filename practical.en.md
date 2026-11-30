@@ -12,6 +12,8 @@
 | Mock final | 8 | Not counted | Word and PowerPoint |
 | Final | 20 | 40 | Word and PowerPoint |
 
+[▶ Mock midterm answers, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/mock-midterm-tutorial.html)
+
 > ⚠️ **Every question comes in one of the ways below.** The answer is only in the file, and only
 > shows once you do the task. In the marked papers each group and each version has a file of its own,
 > and so does a quiz's make-up: the same tasks, with other answers. So a friend's answer from another

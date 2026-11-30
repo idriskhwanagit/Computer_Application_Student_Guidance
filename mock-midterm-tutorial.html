@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فێرکاریی مۆکی میدتێرم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* ---------------------------------------------------------------------------
+   The mock midterm, played: written by assess/mock_tutorial.py from this
+   template and the mock's facts in handson.py. Edit this file, not the
+   page it writes. The palette is the student guide's; the screen inside
+   is drawn as Windows 11 looks, light, whatever the page's theme.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper:      #f7f9fb;
+  --surface:    #ffffff;
+  --surface-2:  #eef2f6;
+  --ink:        #16202b;
+  --ink-soft:   #4a5a6b;
+  --ink-faint:  #7d8b99;
+  --rule:       #dde5ec;
+  --accent:     #0d6e6e;
+  --accent-ink: #0a5757;
+  --accent-wash:#e2f1f0;
+  --warn:       #9c5410;
+  --warn-wash:  #fbf1e3;
+  --good:       #1d7a4c;
+  --good-wash:  #e3f4ea;
+  --mark:       #e5322d;
+  --shadow:     0 1px 2px rgba(18, 40, 56, .06), 0 8px 24px -16px rgba(18, 40, 56, .35);
+  --f-ui:   "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --f-la:   "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0e141a;
+    --surface:    #151d25;
+    --surface-2:  #1c262f;
+    --ink:        #e4ecf2;
+    --ink-soft:   #a6b4c1;
+    --ink-faint:  #7d8b99;
+    --rule:       #25313c;
+    --accent:     #56c4bd;
+    --accent-ink: #7ad6cf;
+    --accent-wash:#122e30;
+    --warn:       #e0a464;
+    --warn-wash:  #2c2317;
+    --good:       #6fd3a0;
+    --good-wash:  #13291e;
+    --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper:      #0e141a;
+  --surface:    #151d25;
+  --surface-2:  #1c262f;
+  --ink:        #e4ecf2;
+  --ink-soft:   #a6b4c1;
+  --ink-faint:  #7d8b99;
+  --rule:       #25313c;
+  --accent:     #56c4bd;
+  --accent-ink: #7ad6cf;
+  --accent-wash:#122e30;
+  --warn:       #e0a464;
+  --warn-wash:  #2c2317;
+  --good:       #6fd3a0;
+  --good-wash:  #13291e;
+  --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-ui);
+       line-height: 1.75; font-size: 16px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 6px 16px 56px; }
+header.wrap { padding-top: 22px; padding-bottom: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header .kicker { margin: 0; color: var(--accent); font-weight: 700; font-size: .9rem; }
+header h1 { margin: .15rem 0 .5rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); line-height: 1.35; }
+header .lede { margin: 0 0 .6rem; color: var(--ink-soft); max-width: 80ch; }
+.note { margin: 0; background: var(--warn-wash); border-inline-start: 4px solid var(--warn);
+        padding: .65rem .95rem; border-radius: 8px; max-width: 80ch; }
+.how { margin: 0 0 1.1rem; color: var(--ink-faint); font-size: .92rem; }
+
+.tasks-h { margin: 1.6rem 0 0; font-size: 1.05rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .45rem;
+         margin: .55rem 0 0; }
+.tasks button { display: flex; align-items: center; gap: .55rem; text-align: start; min-height: 44px;
+                padding: .4rem .6rem; border: 1px solid var(--rule); border-radius: 10px;
+                background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem;
+                line-height: 1.4; cursor: pointer; }
+.tasks button:hover { border-color: var(--accent); }
+.tasks .n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid;
+            place-items: center; background: var(--surface-2); font-weight: 700; font-size: .85rem; }
+.tasks button[aria-current="true"] { border-color: var(--accent); background: var(--accent-wash); }
+.tasks button[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+.tasks button.done .n { background: var(--good-wash); color: var(--good); }
+.tasks button.done[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+
+.q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+     padding: .9rem 1.1rem 1rem; box-shadow: var(--shadow); }
+.q .meta { margin: 0; color: var(--ink-faint); font-size: .85rem; }
+.q h2 { margin: .1rem 0 .5rem; font-size: 1.25rem; }
+.q .lbl { margin: .3rem 0 .15rem; color: var(--ink-soft); font-size: .85rem; font-weight: 500; }
+.q .en { margin: 0; direction: ltr; text-align: left; font-family: var(--f-la); font-size: 1.02rem;
+         line-height: 1.6; background: var(--surface-2); padding: .55rem .8rem; border-radius: 8px; }
+.q .ku { margin: 0; }
+
+/* ---- the player: the screen with its bar of buttons, then the head, the
+   line that says what to do and the answer - under the screen, or beside it
+   when that makes the screen bigger, as on a wide, short laptop window.
+   fit() sets --sw and --sh, the size of the screen, and --side. */
+.player { --sw: min(960px, calc(100vw - 32px)); --sh: calc(var(--sw) * .625); --side: 360px;
+          display: grid; grid-template-columns: var(--sw);
+          justify-content: center; align-items: start; margin: 14px 0 12px; padding: 0 16px; }
+.p-side { display: contents; }
+.p-head { order: 1; margin: 0 0 8px; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.p-head b { color: var(--ink); font-size: 1.05rem; }
+.p-screen { order: 2; width: var(--sw); overflow: hidden; border-radius: 10px; background: #16202b;
+            box-shadow: var(--shadow); }
+.player.side { grid-template-columns: var(--sw) var(--side); column-gap: 16px; }
+.player.side .p-screen { order: 1; }
+.player.side .p-side { order: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player.side .p-head, .player.side .caption, .player.side .answer { margin: 0; }
+.stagewrap { position: relative; width: var(--sw); height: var(--sh); direction: ltr; overflow: hidden; cursor: pointer; }
+.start { position: absolute; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center;
+         gap: .5rem; border: 0; background: rgba(8, 18, 28, .42); color: #fff;
+         font: 700 1.05rem var(--f-ui); cursor: pointer; }
+.start .disc { width: 76px; height: 76px; border-radius: 50%; background: #0d6e6e; display: grid;
+               place-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .35); }
+.start .disc svg { width: 30px; height: 30px; margin-left: 5px; }
+.start[hidden] { display: none; }
+
+.caption { order: 3; display: flex; gap: .75rem; align-items: flex-start; min-height: 4.4em; margin: 10px 0 0;
+           background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+           padding: .7rem 1rem; font-size: 1.08rem; line-height: 1.8; }
+.caption .sn { flex: none; width: 1.9rem; height: 1.9rem; margin-top: .15rem; border-radius: 50%;
+               display: grid; place-items: center; background: var(--accent); color: var(--surface);
+               font-weight: 700; font-size: .9rem; line-height: 1; }
+
+/* the bar under the screen, dark as a video player's, in both themes. The
+   page reads from the right, so previous is on the right and next on the left */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 8px; color: #fff; }
+.pb { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 40px; min-height: 40px;
+      padding: 0 .7rem; border: 0; border-radius: 8px; background: transparent; color: #fff;
+      font: 500 .92rem/1 var(--f-ui); cursor: pointer; }
+.pb:hover { background: rgba(255, 255, 255, .13); }
+.pb.main { padding: 0 .95rem; background: #0d6e6e; font-weight: 700; }
+.pb.main:hover { background: #108080; }
+.pb svg { width: 16px; height: 16px; flex: none; }
+/* small enough for task 2's ten steps to stay on one row beside the buttons */
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 auto; }
+.dot { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
+       background: transparent; color: #d5dee6; font: 500 .8rem var(--f-ui); cursor: pointer; }
+.dot:hover { border-color: #fff; }
+.dot.past { background: rgba(255, 255, 255, .16); }
+.dot.on { background: #fff; border-color: #fff; color: #16202b; font-weight: 700; }
+.speed { display: inline-flex; align-items: center; gap: .35rem; color: #c9d4de; font-size: .85rem; }
+.speed select { min-height: 34px; padding: 0 .35rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px;
+                background: #223040; color: #fff; font: inherit; }
+.bar :focus-visible { outline-color: #7ad6cf; }
+.player.narrow .bar { gap: 4px; padding: 6px; }
+.player.narrow .pb:not(.main) .lb, .player.narrow .speed .lb { display: none; }
+.player.narrow .pb:not(.main) { padding: 0; }
+.player.narrow .pb.main { padding: 0 .7rem; }
+.player.narrow .steps { order: -1; flex-basis: 100%; margin: 0 0 2px; gap: 5px; }
+.player.narrow .dot { width: 30px; height: 30px; }
+.player.narrow #again { margin-inline-start: auto; }
+
+/* full screen: the browser's own, or - where it has none for a page, as on
+   an iPhone - the player laid over the whole window */
+.player.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 12px; overflow: auto;
+                  align-content: center; background: #0b1117; }
+.player.is-full .p-head { color: #b9c6d2; }
+.player.is-full .p-head b { color: #fff; }
+html.noscroll, html.noscroll body { overflow: hidden; }
+
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .95rem;
+       border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink);
+       font: inherit; font-size: .95rem; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+.btn svg { width: 14px; height: 14px; }
+
+.answer { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 10px;
+          background: var(--good-wash); border: 1px solid var(--good); border-radius: 12px; padding: .8rem 1.1rem; }
+.answer[hidden] { display: none; }
+.answer .ok { width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+              background: var(--good); color: var(--surface); font-weight: 700; font-size: 1.2rem; }
+.answer .lbl { margin: 0; color: var(--ink-soft); font-size: .85rem; }
+.answer .val { margin: .1rem 0; font: 600 1.45rem/1.3 var(--f-la); direction: ltr; text-align: right; }
+.answer .hint { margin: 0; font-size: .92rem; }
+.answer .btn { margin-inline-start: auto; }
+
+.shut { padding-top: 18vh; text-align: center; }
+.shut h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+.shut p { color: var(--ink-soft); direction: ltr; }
+footer { margin-top: 2.2rem; color: var(--ink-faint); font-size: .85rem; border-top: 1px solid var(--rule);
+         padding-top: .8rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .caption { font-size: 1rem; }
+  .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* a phone on its side: a short head, so that the screen is in sight */
+@media (max-height: 520px) {
+  header.wrap { padding-top: 10px; }
+  header .kicker { font-size: .8rem; }
+  header h1 { margin: 0 0 .35rem; font-size: 1.25rem; }
+  header .lede { display: none; }
+  .note { padding: .45rem .8rem; font-size: .85rem; line-height: 1.6; }
+}
+
+/* ---- the screen: drawn at 960 x 600 and scaled to the page ------------- */
+.stage { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0;
+         overflow: hidden; direction: ltr; text-align: left;
+         font: 13px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: #1b1b1b; background: #1d4f9c; -webkit-user-select: none; user-select: none; }
+#screen { position: absolute; inset: 0; }
+.desk { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(70% 80% at 62% 108%, #b9d6ff 0%, #5b97f0 26%, #2a64c9 52%, #163f8f 76%, #0e2b66 100%); }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center;
+           justify-content: center; gap: 4px; background: rgba(238, 242, 248, .94); border-top: 1px solid #cfd6df; }
+.tb { width: 38px; height: 36px; border-radius: 6px; display: grid; place-items: center; position: relative; }
+.tb svg { width: 22px; height: 22px; }
+.tb.on { background: rgba(255, 255, 255, .7); }
+.tb.on::after { content: ""; position: absolute; bottom: 2px; left: 15px; width: 8px; height: 3px;
+                border-radius: 2px; background: #0067c0; }
+.clock { position: absolute; right: 14px; top: 6px; font-size: 11.5px; text-align: right; line-height: 1.35; }
+.dicon { position: absolute; width: 80px; padding: 4px 2px 6px; display: flex; flex-direction: column;
+         align-items: center; color: #fff; font-size: 12px; text-align: center; border-radius: 4px;
+         text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
+.dicon .ic svg { width: 46px; height: 46px; display: block; }
+
+.win { position: absolute; display: flex; flex-direction: column; overflow: hidden; background: #fff;
+       border-radius: 8px; box-shadow: 0 12px 34px rgba(0, 0, 0, .38), 0 0 0 1px rgba(0, 0, 0, .14); }
+.win.max { left: 0; top: 0; width: 960px; height: 556px; border-radius: 0; box-shadow: none; }
+.titlebar { height: 38px; flex: none; display: flex; align-items: flex-end; padding-left: 8px; background: #e6ebf1; }
+.tab { height: 31px; min-width: 210px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+       background: #f9fafb; border-radius: 8px 8px 0 0; font-size: 12px; white-space: nowrap; }
+.tab .ti svg { width: 16px; height: 16px; display: block; }
+.tab .x { margin-left: auto; padding-left: 14px; color: #555; font-size: 11px; }
+.titlebar .plus { align-self: center; padding: 0 12px; color: #444; font-size: 16px; }
+.titlebar .sp { flex: 1; }
+.ctl { width: 46px; align-self: stretch; display: grid; place-items: center; color: #222; font-size: 12px; }
+
+.ex-tool { height: 42px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #f9fafb; }
+.nb { width: 30px; height: 30px; display: grid; place-items: center; color: #444; border-radius: 4px; font-size: 15px; }
+.nb.off { color: #b5b9be; }
+.addr { flex: 1; height: 30px; display: flex; align-items: center; padding: 0 8px; background: #fff;
+        border: 1px solid #dfe3e8; border-radius: 4px; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.addr .chev { color: #777; padding: 0 2px; }
+.crumb { padding: 2px 5px; border-radius: 3px; }
+.srch { width: 212px; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 10px; color: #767676;
+        background: #fff; border: 1px solid #dfe3e8; border-radius: 4px; font-size: 12px; }
+.srch svg { width: 13px; height: 13px; }
+.cmdbar { height: 42px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px;
+          background: #f9fafb; border-bottom: 1px solid #e6e9ed; }
+.cmd { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 4px; font-size: 12.5px; }
+.cmd svg { width: 16px; height: 16px; display: block; }
+.cmd.hot { background: #e5e8ec; }
+.vsep { width: 1px; height: 22px; margin: 0 4px; background: #d9dde2; }
+.ex-main { flex: 1; display: flex; min-height: 0; background: #fff; }
+.navp { width: 176px; flex: none; padding: 8px 6px; border-right: 1px solid #eceef1; overflow: hidden; }
+.nv { height: 28px; display: flex; align-items: center; gap: 9px; padding: 0 10px; border-radius: 4px;
+      font-size: 12.5px; white-space: nowrap; }
+.nv svg { width: 16px; height: 16px; flex: none; display: block; }
+.nv.on { background: #e0ebf8; }
+.nvsep { height: 1px; margin: 6px 4px; background: #eceef1; }
+.items { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px; padding: 10px 12px;
+         overflow: hidden; position: relative; }
+.empty { width: 100%; padding-top: 26px; color: #6b6b6b; font-size: 12.5px; text-align: center; }
+.it { width: 96px; height: 104px; display: flex; flex-direction: column; align-items: center; padding-top: 6px;
+      border: 1px solid transparent; border-radius: 4px; position: relative; text-align: center; }
+.it .ic { width: 60px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.it .ic svg { width: 52px; height: 52px; display: block; }
+.it .nm { margin-top: 5px; max-width: 90px; font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+.it.sel { background: #cce4f7; border-color: #99c9ef; }
+.it.cut .ic { opacity: .38; }
+.items.list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(16, 23px);
+              grid-auto-columns: 132px; gap: 0 6px; }
+.items.list .it { width: auto; height: 23px; flex-direction: row; gap: 6px; padding: 0 4px; text-align: left; }
+.items.list .ic { width: 16px; height: 16px; }
+.items.list .ic svg { width: 16px; height: 16px; }
+.items.list .nm { margin: 0; max-width: none; }
+.status { height: 26px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 14px;
+          font-size: 12px; color: #333; background: #fff; border-top: 1px solid #eceef1; }
+.status span { padding: 1px 4px; border-radius: 3px; }
+
+.thumb { width: 58px; height: 44px; position: relative; display: block; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
+.thumb::before { content: ""; position: absolute; inset: 3px; border: 1.5px solid rgba(255, 255, 255, .95); }
+.thumb i { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #fff; font-style: normal;
+           font-size: 7.5px; white-space: nowrap; }
+.items.list .thumb { width: 16px; height: 12px; }
+.items.list .thumb::before, .items.list .thumb i { display: none; }
+.webicon { display: block; border-radius: 50%;
+           background: radial-gradient(circle, #4285f4 0 27%, #fff 28% 37%, transparent 38%),
+                       conic-gradient(from -30deg, #db4437 0 120deg, #f4b400 0 240deg, #0f9d58 0 360deg); }
+
+.menu { position: absolute; z-index: 20; min-width: 236px; padding: 4px; background: #f9f9f9;
+        border: 1px solid #d3d7dc; border-radius: 8px; box-shadow: 0 8px 26px rgba(0, 0, 0, .24); font-size: 12.5px; }
+.mi { height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; border-radius: 4px; white-space: nowrap; }
+.mi .g { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: #333; }
+.mi .g svg { width: 16px; height: 16px; display: block; }
+.mi .r { margin-left: auto; padding-left: 26px; color: #6b6b6b; font-size: 11.5px; }
+.mi.hot { background: #e3e6ea; }
+.msep { height: 1px; margin: 4px 6px; background: #e0e3e6; }
+.micons { display: flex; gap: 4px; padding: 4px 6px 6px; margin-bottom: 4px; border-bottom: 1px solid #e0e3e6; }
+.micons span { width: 32px; height: 28px; display: grid; place-items: center; border-radius: 4px; }
+.micons svg { width: 16px; height: 16px; display: block; }
+
+.ch-strip { height: 38px; flex: none; display: flex; align-items: flex-end; padding-left: 8px; background: #dfe4ea; }
+.ch-tab { height: 31px; width: 236px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+          background: #fff; border-radius: 9px 9px 0 0; font-size: 12px; white-space: nowrap; overflow: hidden; }
+.ch-tab .x { margin-left: auto; color: #555; font-size: 11px; }
+.ch-bar { height: 42px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #fff;
+          border-bottom: 1px solid #e3e6ea; }
+.omni { flex: 1; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 16px;
+        background: #eef1f5; color: #333; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.omni .lock { color: #5f6368; font-size: 11px; }
+.dlbtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.dlbtn svg { width: 18px; height: 18px; }
+.dlbtn.live { background: #e8f0fe; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0d6e6e;
+          color: #fff; font-size: 12px; font-weight: 700; margin: 0 4px; }
+.ch-body { flex: 1; position: relative; overflow: hidden; background: #fff; }
+
+.gm { display: flex; height: 100%; background: #f6f8fc; }
+.gm-side { width: 206px; flex: none; padding: 10px 8px; }
+.gm-logo { padding: 4px 14px 14px; color: #5f6368; font-size: 20px; }
+.gm-compose { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px 4px; padding: 15px 22px;
+              background: #c2e7ff; border-radius: 16px; font-weight: 600; }
+.gm-nav { display: flex; justify-content: space-between; padding: 5px 14px 5px 22px; border-radius: 0 16px 16px 0; }
+.gm-nav.on { background: #d3e3fd; font-weight: 700; }
+.gm-main { flex: 1; margin: 8px 12px 12px 0; background: #fff; border-radius: 14px; overflow: hidden; position: relative; }
+.gm-search { height: 42px; margin: 10px 14px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+             background: #eaf1fb; border-radius: 21px; color: #5f6368; }
+.gm-search svg { width: 16px; height: 16px; flex: none; }
+.gm-row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 16px; border-bottom: 1px solid #eef0f3; }
+.gm-row .from { width: 150px; flex: none; }
+.gm-row .subj { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gm-row .date { flex: none; color: #5f6368; font-size: 12px; }
+.gm-row.unread { font-weight: 700; }
+.gm-row .mut, .gm-msg .mut { color: #5f6368; font-weight: 400; }
+.chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 2px 10px;
+        border: 1px solid #dadce0; border-radius: 14px; font-weight: 400; font-size: 12px; }
+.chip svg { width: 14px; height: 14px; }
+.gm-msg { padding: 18px 26px; }
+.gm-msg h2 { margin: 0 0 14px; font: 400 22px "Segoe UI", system-ui, sans-serif; }
+.gm-from { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.gm-from .date { margin-left: auto; color: #5f6368; font-size: 12px; }
+.av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #0d6e6e;
+      color: #fff; font-weight: 700; }
+.gm-msg p { margin: 0 0 8px; font-size: 13.5px; }
+.gm-att { width: 208px; height: 124px; margin-top: 18px; position: relative; overflow: hidden;
+          border: 1px solid #dadce0; border-radius: 8px; }
+.gm-att .pv { height: 80px; display: grid; place-items: center; background: #f1f3f4; }
+.gm-att .pv svg { width: 44px; height: 44px; }
+.gm-att .nm { display: flex; align-items: center; gap: 6px; padding: 9px 10px; font-size: 12px; white-space: nowrap; }
+.gm-att .nm svg { width: 16px; height: 16px; flex: none; }
+.gm-att .over { position: absolute; left: 0; right: 0; top: 0; height: 80px; display: flex; align-items: center;
+                justify-content: center; gap: 10px; background: rgba(32, 33, 36, .55); }
+.gm-att .over span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+                     background: rgba(255, 255, 255, .92); }
+.gm-att .over svg { width: 18px; height: 18px; }
+.ch-bubble { position: absolute; right: 44px; top: 82px; z-index: 6; width: 340px; padding: 12px 14px;
+             background: #fff; border-radius: 10px; box-shadow: 0 6px 26px rgba(0, 0, 0, .28); }
+.ch-bubble .hd { margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+.ch-bubble .row { display: flex; align-items: center; gap: 12px; }
+.ch-bubble svg { width: 30px; height: 30px; flex: none; }
+.ch-bubble .mut { color: #5f6368; font-size: 12px; }
+.dlp { height: 100%; background: #f1f3f4; }
+.dlp-head { height: 56px; display: flex; align-items: center; gap: 40px; padding: 0 24px; background: #fff;
+            border-bottom: 1px solid #e3e6ea; font-size: 20px; }
+.dlp-search { width: 460px; height: 38px; display: flex; align-items: center; padding: 0 16px; border-radius: 19px;
+              background: #eef1f5; color: #5f6368; font-size: 13px; }
+.dlp-in { width: 640px; margin: 0 auto; }
+.dlp-day { margin: 22px 0 10px; font-size: 13px; font-weight: 600; color: #444; }
+.dlp-card { display: flex; gap: 18px; align-items: flex-start; padding: 16px 18px; background: #fff;
+            border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+.dlp-card .ic svg { width: 34px; height: 34px; display: block; }
+.dlp-card .nm { display: inline-block; color: #1a73e8; font-size: 14px; text-decoration: underline; padding: 1px 4px; border-radius: 3px; }
+.dlp-card .mut { color: #5f6368; font-size: 12px; margin: 4px 0 8px; }
+.dlp-card .lnk { color: #1a73e8; font-size: 12.5px; }
+.dlp-card .x { margin-left: auto; color: #5f6368; }
+.pg { padding-top: 70px; text-align: center; font-family: "Segoe UI", Arial, sans-serif; }
+.pg p { margin: 0 0 10px; font-size: 20px; }
+.pg h1 { display: inline-block; margin: 0; padding: 0 12px; font-size: 96px; letter-spacing: 4px; line-height: 1.15; }
+
+.np .titlebar { background: #e9edf2; }
+.np-menu { height: 30px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px;
+           background: #fbfbfc; font-size: 12.5px; }
+.np-menu span { padding: 3px 9px; }
+.np-text { flex: 1; overflow: hidden; padding: 10px 12px; background: #fff; border-top: 1px solid #eceef1;
+           font: 13px/1.6 Consolas, "Cascadia Mono", "Courier New", monospace; white-space: pre; }
+.ln { display: table; min-height: 1.6em; padding: 0 3px; border-radius: 3px; }
+.np .status { height: 24px; font-size: 11.5px; gap: 26px; }
+
+.panel { position: absolute; left: 50%; top: 45%; z-index: 30; width: 660px; transform: translate(-50%, -50%);
+         padding: 18px 22px 14px; background: #fff; border-radius: 12px; box-shadow: 0 18px 54px rgba(0, 0, 0, .4);
+         direction: rtl; text-align: right; font: 14px/1.6 "Vazirmatn", "Segoe UI", Tahoma, sans-serif; color: #16202b; }
+.panel h3 { margin: 0 0 8px; font-size: 17px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { padding: 6px 10px; border-bottom: 1px solid #e6e9ee; text-align: right; }
+.panel th { color: #4a5a6b; font-weight: 500; font-size: 13px; }
+.panel .ok { color: #1d7a4c; font-weight: 700; }
+.panel .no { color: #c0392b; font-weight: 700; }
+.panel tr.pick td { background: #e3f4ea; }
+.panel .rule { margin: 8px 0 0; color: #4a5a6b; font-size: 13px; }
+
+.ring { border-radius: 4px; box-shadow: 0 0 0 3px #e5322d, 0 0 0 7px rgba(229, 50, 45, .25) !important;
+        animation: ring 1.4s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 3px #e5322d, 0 0 0 12px rgba(229, 50, 45, .06) !important; } }
+.badge { position: absolute; top: -3px; right: 2px; z-index: 2; min-width: 22px; height: 22px; padding: 0 6px;
+         border-radius: 11px; background: #e5322d; color: #fff; text-align: center;
+         font: 700 12px/22px "Segoe UI", Arial, sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+         animation: pop .22s ease-out; }
+.items.list .badge { top: 1px; right: auto; left: -14px; min-width: 18px; height: 18px; font-size: 10.5px;
+                     line-height: 18px; padding: 0 4px; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+#cursor { position: absolute; left: 520px; top: 330px; z-index: 50; width: 22px; height: 30px; pointer-events: none;
+          transition-property: left, top; transition-duration: .8s; transition-timing-function: cubic-bezier(.45, .05, .25, 1); }
+#cursor svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.ripple { position: absolute; z-index: 49; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+          border: 3px solid #0d6e6e; pointer-events: none; animation: ripple .6s ease-out forwards; }
+.ripple.right { border-color: #c56a0b; }
+@keyframes ripple { to { transform: scale(3.4); opacity: 0; } }
+.tip { position: absolute; z-index: 51; padding: 2px 11px; border-radius: 12px; background: #16202b; color: #fff;
+       direction: rtl; white-space: nowrap; pointer-events: none; font: 500 13px/1.7 "Vazirmatn", "Segoe UI", sans-serif;
+       animation: tip 1.3s ease-out forwards; }
+@keyframes tip { 0% { opacity: 0; transform: translateY(4px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+#keys { position: absolute; left: 50%; bottom: 64px; z-index: 52; display: flex; align-items: center; gap: 8px;
+        transform: translateX(-50%); pointer-events: none; }
+#keys[hidden] { display: none; }
+.key { min-width: 48px; height: 44px; display: grid; place-items: center; padding: 0 14px; background: #fff;
+       border: 1px solid #b9bec5; border-bottom-width: 5px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+       font: 600 17px "Segoe UI", Arial, sans-serif; color: #1b1b1b; transition: transform .12s, border-bottom-width .12s; }
+.key.down { transform: translateY(3px); border-bottom-width: 2px; }
+#keys .plus { color: #fff; font: 700 20px "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor { transition: none; }
+  .ring, .badge, .tip, .ripple { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">قۆناغی یەکەم · <bdi dir="ltr">Computer Application</bdi></p>
+  <h1>وەڵامی مۆکی میدتێرم، هەنگاو بە هەنگاو</h1>
+  <p class="lede">هەر 12 کارەکەی مۆکەکە لەسەر شاشەیەکی ویندۆز دەکرێن، هەنگاو بە هەنگاو و بە کوردی، و لە کۆتایی
+    هەر کارێکدا وەڵامی ڕاست دەردەکەوێت.</p>
+  <p class="note"><b>ئاگاداری:</b> ئەمانە وەڵامی مۆکەکەن، نەک هی میدتێرم. لە میدتێرمدا هەمان کارەکان دەکەیت،
+    بەڵام لەسەر فایلێکی تر، و وەڵامەکان جیاوازن. وەڵامەکان لەبەر مەکە؛ ڕێگاکە فێر بە.</p>
+</header>
+
+<section class="player" id="player" aria-label="فێرکارییەکە">
+  <div class="p-screen">
+    <div class="stagewrap" id="wrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div id="screen"></div>
+        <div id="cursor"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 2 L2 24.5 L7.6 19.2 L11.6 28.2 L15.4 26.6 L11.5 17.7 L19.2 17.7 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div id="keys" hidden></div>
+      </div>
+      <button class="start" id="start" type="button">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg></span>
+        <span>دەستپێکردن</span>
+      </button>
+    </div>
+    <div class="bar" id="bar">
+      <button class="pb" id="prev" type="button" title="هەنگاوی پێشوو" aria-label="هەنگاوی پێشوو"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lb">پێشوو</span></button>
+      <button class="pb main" id="play" type="button"></button>
+      <button class="pb" id="next" type="button" title="هەنگاوی دواتر" aria-label="هەنگاوی دواتر"><span class="lb">دواتر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="steps" id="dots" aria-label="هەنگاوەکان"></div>
+      <button class="pb" id="again" type="button" title="دووبارە لە سەرەتاوە" aria-label="دووبارە"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 1.4v3.3H9.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="speed"><span class="lb">خێرایی</span>
+        <select id="speed" aria-label="خێرایی">
+          <option value="1.6">هێواش</option>
+          <option value="1" selected>ئاسایی</option>
+          <option value="0.65">خێرا</option>
+        </select>
+      </label>
+      <button class="pb" id="full" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="p-side">
+    <p class="p-head" id="phead"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <section class="answer" id="answer" aria-live="polite" hidden></section>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="how">کلیک لەسەر شاشەکە، یان کلیلی <bdi dir="ltr">Space</bdi>، لێدەدات یان دەوەستێنێت. کلیلی ← هەنگاوی
+    دواترە و کلیلی → هەنگاوی پێشوو. لە مۆبایل، مۆبایلەکە بە پاڵ بگرە.</p>
+  <section class="q" id="q"></section>
+  <h2 class="tasks-h">هەموو کارەکان</h2>
+  <nav class="tasks" id="tasks" aria-label="کارەکان"></nav>
+  <footer>قۆناغی یەکەمی <bdi dir="ltr">Computer Application</bdi> — ئامادەکردنی مامۆستا ادریس قادر</footer>
+</div>
+
+<script>
+"use strict";
+var D = {"zip": "CA_Mock_Midterm.zip", "folder": "CA_Mock_Midterm", "kb": 35.3, "folders": ["Boxes", "Mixed", "Photos", "Documents", "Letters", "Many", "Music", "Videos", "Games", "Notes", "Types", "Shop"], "boxes": ["Yellow", "Lower", "Base"], "file": "coin", "secret": "island", "note": ["You found the file at the bottom of the boxes.", "Well done.", "The secret word is: island"], "mixed": "ptpptttp", "photos": 5, "documents": 1, "letters": 6, "old": 3, "restore": "old-2", "many": 33, "types": "pjpppjpp", "page": "WATERFALL", "laptops": [{"name": "Laptop 1", "lines": ["Laptop 1", "", "Processor       Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz", "Installed RAM   16.00 GB", "Storage         1 TB HDD", "System type     64-bit operating system"], "gen": 10, "ram": 16, "storage": "1 TB HDD", "ssd": false, "ok": false}, {"name": "Laptop 2", "lines": ["Laptop 2", "", "Processor       Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz", "Installed RAM   4.00 GB", "Storage         256 GB SSD", "System type     64-bit operating system"], "gen": 8, "ram": 4, "storage": "256 GB SSD", "ssd": true, "ok": false}, {"name": "Laptop 3", "lines": ["Laptop 3", "", "Processor       11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz", "Installed RAM   8.00 GB", "Storage         512 GB SSD", "System type     64-bit operating system"], "gen": 11, "ram": 8, "storage": "512 GB SSD", "ssd": true, "ok": true}, {"name": "Laptop 4", "lines": ["Laptop 4", "", "Processor       Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz", "Installed RAM   8.00 GB", "Storage         256 GB SSD", "System type     64-bit operating system"], "gen": 7, "ram": 8, "storage": "256 GB SSD", "ssd": true, "ok": false}], "good": "Laptop 3", "most": "Laptop 1", "colours": ["#c94f4f", "#4f81bd", "#9bbb59", "#8064a2", "#4bacc6", "#f79646", "#666666", "#c45911", "#2e755a", "#963c78"], "questions": [{"lesson": 3, "marks": 2, "en": "In your university Gmail, open the teacher's e-mail and download the attached file. Then, in Chrome, press Ctrl+J. What is the name of the file you downloaded?", "ku": "لە جیمەیلی زانکۆ ئیمەیلی مامۆستا بکەرەوە و فایلە هاوپێچەکەی دابەزێنە. پاشان لە Chrome کلیلی Ctrl+J دابگرە. ناوی ئەو فایلەی دابەزاندت چییە؟", "answer": "CA_Mock_Midterm.zip"}, {"lesson": 3, "marks": 2, "en": "In File Explorer, open Downloads, click CA_Mock_Midterm.zip and press Ctrl+C. Then click Desktop on the left and press Ctrl+V. On the Desktop, right-click CA_Mock_Midterm.zip and choose WinRAR → Extract to \"CA_Mock_Midterm\\\" (in Windows 11, if WinRAR is not in the menu, it is under Show more options). How many folders are inside the new folder CA_Mock_Midterm?", "ku": "لە File Explorer فۆڵدەری Downloads بکەرەوە، کلیک لە CA_Mock_Midterm.zip بکە و کلیلی Ctrl+C دابگرە. پاشان لە لای چەپ کلیک لە Desktop بکە و کلیلی Ctrl+V دابگرە. لەسەر Desktop کلیکی ڕاست لە CA_Mock_Midterm.zip بکە و WinRAR ← Extract to \"CA_Mock_Midterm\\\" هەڵبژێرە (لە ویندۆز 11، ئەگەر WinRAR لە مێنیووەکەدا نەبوو، لە Show more options دایە). لە ناو فۆڵدەرە نوێیەکەی CA_Mock_Midterm چەند فۆڵدەر هەیە؟", "answer": "12"}, {"lesson": 2, "marks": 2, "en": "Open the folder Boxes. Inside it is one folder: open it, and keep opening the one folder inside each folder until you reach a file. What is the file called?", "ku": "فۆڵدەری Boxes بکەرەوە. یەک فۆڵدەری تێدایە: بیکەرەوە، و هەر فۆڵدەرێکی ناو فۆڵدەرەکان بکەرەوە تا دەگەیتە فایلێک. ناوی فایلەکە چییە؟", "answer": "coin"}, {"lesson": 2, "marks": 2, "en": "Open that file. What is the secret word on its last line?", "ku": "ئەو فایلە بکەرەوە. وشە نهێنییەکەی دوایین دێڕی چییە؟", "answer": "island"}, {"lesson": 2, "marks": 2, "en": "Open the folder Mixed. Some of its files are pictures: their icons show a picture. Hold Ctrl and click every picture, copy them (Ctrl+C), then open the folder Photos and paste them (Ctrl+V). How many files are in Photos now?", "ku": "فۆڵدەری Mixed بکەرەوە. هەندێک لە فایلەکانی وێنەن: ئایکۆنەکەیان وێنە پیشان دەدات. دەست لەسەر Ctrl دابنێ و کلیک لە هەموو وێنەکان بکە، کۆپییان بکە (Ctrl+C)، پاشان فۆڵدەری Photos بکەرەوە و پەیستیان بکە (Ctrl+V). ئێستا چەند فایل لە Photos دایە؟", "answer": "9"}, {"lesson": 2, "marks": 2, "en": "Go back to Mixed. Hold Ctrl and click every file that is not a picture, cut them (Ctrl+X), then open the folder Documents and paste them (Ctrl+V). How many files are in Documents now?", "ku": "بگەڕێوە بۆ Mixed. دەست لەسەر Ctrl دابنێ و کلیک لە هەموو ئەو فایلانە بکە کە وێنە نین، Cut یان بکە (Ctrl+X)، پاشان فۆڵدەری Documents بکەرەوە و پەیستیان بکە (Ctrl+V). ئێستا چەند فایل لە Documents دایە؟", "answer": "5"}, {"lesson": 2, "marks": 2, "en": "Open the folder Letters. Hold Ctrl and click every file whose name begins with old, then press Delete. Open the Recycle Bin on the desktop, right-click old-2 and choose Restore. How many files are in Letters now?", "ku": "فۆڵدەری Letters بکەرەوە. دەست لەسەر Ctrl دابنێ و کلیک لە هەموو ئەو فایلانە بکە کە ناویان بە old دەست پێ دەکات، پاشان Delete دابگرە. Recycle Bin لەسەر دێسکتۆپ بکەرەوە، کلیکی ڕاست لە old-2 بکە و Restore هەڵبژێرە. ئێستا چەند فایل لە Letters دایە؟", "answer": "7"}, {"lesson": 2, "marks": 2, "en": "Open the folder Many and press Ctrl+A. The bar at the bottom of the window says how many items are selected. How many?", "ku": "فۆڵدەری Many بکەرەوە و Ctrl+A دابگرە. شریتەکەی خوارەوەی پەنجەرەکە دەڵێت چەند شت هەڵبژێردراوە. چەند؟", "answer": "33"}, {"lesson": 3, "marks": 2, "en": "Go back to the folder CA_Mock_Midterm and double-click page.html. It opens in your browser. What word is written in big letters?", "ku": "بگەڕێوە بۆ فۆڵدەری CA_Mock_Midterm و دوو کلیک لە page.html بکە. لە وێبگەڕەکەتدا دەکرێتەوە. چ وشەیەک بە پیتی گەورە نووسراوە؟", "answer": "WATERFALL"}, {"lesson": 2, "marks": 2, "en": "In File Explorer, open the folder Types inside CA_Mock_Midterm: all its files are pictures. Turn on File name extensions: View → Show → File name extensions (in Windows 10 it is on the View tab). How many files in Types end in .png?", "ku": "لە File Explorer فۆڵدەری Types لە ناو CA_Mock_Midterm بکەرەوە: هەموو فایلەکانی وێنەن. File name extensions هەڵبکە: View ← Show ← File name extensions (لە ویندۆز 10 لە تابی View دایە). چەند فایل لە Types بە .png کۆتاییان دێت؟", "answer": "6"}, {"lesson": 1, "marks": 2, "en": "Open the folder Shop. Each file describes a laptop. By the laptop table of lesson 1, which laptop is good for Windows 11 and Office 2024?", "ku": "فۆڵدەری Shop بکەرەوە. هەر فایلێک باسی لاپتۆپێک دەکات. بەپێی خشتەی لاپتۆپی وانەی 1، کام لاپتۆپ بۆ ویندۆز 11 و ئۆفیسی 2024 باشە؟", "answer": "Laptop 3"}, {"lesson": 1, "marks": 2, "en": "In the same files, the line Installed RAM shows the memory, as on the About page of Settings. Which laptop has the most RAM?", "ku": "لە هەمان فایلەکاندا، دێڕی Installed RAM بڕی ڕام پیشان دەدات، وەک لاپەڕەی About ی Settings. کام لاپتۆپ زۆرترین ڕامی هەیە؟", "answer": "Laptop 1"}]};
+var W = 960, H = 600, TB = 44;
+var COL = D.colours, QS = D.questions;
+
+/* ---- text ---------------------------------------------------------------
+   A Kurdish line with English inside: {...} is one English piece, and any
+   other run of Latin letters - with a number before it, as in 8 GB - is
+   found and kept left to right, without the full stop or colon after it. */
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+var LATIN = /(?:\d+(?:\.\d+)?\s)?[A-Za-z@"](?:[\w@.+\-"\\\/:]|\s(?=[A-Za-z0-9@"]))*/g;
+function autoLtr(s) {
+  var out = "", last = 0, m;
+  LATIN.lastIndex = 0;
+  while ((m = LATIN.exec(s))) {
+    var word = m[0].replace(/[.:,;]+$/, "");
+    out += esc(s.slice(last, m.index)) + '<bdi dir="ltr">' + esc(word) + "</bdi>";
+    last = m.index + word.length;
+    LATIN.lastIndex = last;
+  }
+  return out + esc(s.slice(last));
+}
+function ltr(t) {
+  return String(t).split(/(\{[^}]*\})/).map(function (part) {
+    return /^\{[^}]*\}$/.test(part) ? '<bdi dir="ltr">' + esc(part.slice(1, -1)) + "</bdi>" : autoLtr(part);
+  }).join("");
+}
+
+/* ---- pictures ---------------------------------------------------------- */
+var SVG = {
+  folder: '<svg viewBox="0 0 48 40"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h12.2l3.6 4.4h21.2A2.5 2.5 0 0 1 45 10.9v22.6a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#e0a100"/><path d="M3 13.5A2.5 2.5 0 0 1 5.5 11h37a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#ffca3a"/></svg>',
+  txt: '<svg viewBox="0 0 40 48"><path d="M7 3h19l9 9v31a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/><path d="M26 3v9h9" fill="#eceef1" stroke="#8a8f96" stroke-width="1.5"/><g stroke="#4f86d4" stroke-width="2"><line x1="11" y1="21" x2="29" y2="21"/><line x1="11" y1="27" x2="29" y2="27"/><line x1="11" y1="33" x2="24" y2="33"/></g></svg>',
+  rar: '<svg viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="12" rx="2" fill="#7b3f9e"/><rect x="6" y="18" width="36" height="12" rx="2" fill="#2f6fc2"/><rect x="8" y="31" width="32" height="12" rx="2" fill="#c0392b"/><rect x="21" y="3" width="6" height="42" rx="1.5" fill="#8a6b3a"/><rect x="19" y="20.5" width="10" height="7" rx="1.5" fill="#f0cf6e"/></svg>',
+  bin: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2.3 27.2a2 2 0 0 1-2 1.8H16.3a2 2 0 0 1-2-1.8z" fill="#dbe8f5" stroke="#6f87a3" stroke-width="1.6"/><rect x="9" y="9.5" width="30" height="5.5" rx="2" fill="#bcd0e6" stroke="#6f87a3" stroke-width="1.6"/><g stroke="#6f87a3" stroke-width="1.6"><line x1="19" y1="20" x2="20" y2="39"/><line x1="24" y1="20" x2="24" y2="39"/><line x1="29" y1="20" x2="28" y2="39"/></g></svg>',
+  start: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#0f6cbd"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#4aa0e6"/></svg>',
+  search: '<svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#444" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#444" stroke-width="1.6"/></svg>',
+  notepad: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="2" fill="#2f7fd6"/><rect x="6" y="6" width="12" height="14" rx="1" fill="#fff"/><g stroke="#2f7fd6" stroke-width="1.3"><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16" x2="13" y2="16"/></g></svg>',
+  down: '<svg viewBox="0 0 20 20"><path d="M10 3v10M5.5 8.8 10 13.3l4.5-4.5M4 16.5h12" fill="none" stroke="#1f1f1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  clip: '<svg viewBox="0 0 16 16"><path d="M10.5 4.5 5.6 9.4a1.5 1.5 0 0 0 2.1 2.1l5-5a3 3 0 0 0-4.2-4.2l-5 5a4.4 4.4 0 0 0 6.2 6.2l4-4" fill="none" stroke="#5f6368" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  home: '<svg viewBox="0 0 16 16"><path d="M2.5 7.5 8 3l5.5 4.5V13a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="#f3c34a" stroke="#b8860b" stroke-width=".9"/><rect x="6.5" y="9.5" width="3" height="4.5" fill="#b8860b"/></svg>',
+  pc: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1" fill="#3d8fe0"/><rect x="5" y="12" width="6" height="1.5" fill="#666"/></svg>',
+  cut: '<svg viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#333" stroke-width="1.2"/><path d="M6 10.4 12 2M10 10.4 4 2" stroke="#333" stroke-width="1.2"/></svg>',
+  copy: '<svg viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="9.5" rx="1.3" fill="none" stroke="#333" stroke-width="1.2"/><path d="M3 11V3a1.3 1.3 0 0 1 1.3-1.3H10" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  paste: '<svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11.5" rx="1.3" fill="none" stroke="#333" stroke-width="1.2"/><rect x="5.7" y="1.5" width="4.6" height="3" rx=".8" fill="#fff" stroke="#333" stroke-width="1.2"/></svg>',
+  rename: '<svg viewBox="0 0 16 16"><rect x="1.5" y="4.5" width="13" height="7" rx="1" fill="none" stroke="#333" stroke-width="1.2"/><path d="M9 3v10M7.5 3h3M7.5 13h3" stroke="#333" stroke-width="1.2"/></svg>',
+  share: '<svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7 9M11 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3.5" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  trash: '<svg viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 9.2a1 1 0 0 1-1 .8H5.3a1 1 0 0 1-1-.8z M2 4.5h12M6 4.5V2.8h4v1.7" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  sort: '<svg viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  view: '<svg viewBox="0 0 16 16"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="#333" stroke-width="1.3"/></svg>',
+  plus: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#0f6cbd" stroke-width="1.3"/><path d="M8 5v6M5 8h6" stroke="#0f6cbd" stroke-width="1.3"/></svg>',
+  lock: '<svg viewBox="0 0 16 16" width="13" height="13"><rect x="3" y="7" width="10" height="7.5" rx="1.3" fill="#5f6368"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#5f6368" stroke-width="1.4"/></svg>',
+  restore: '<svg viewBox="0 0 16 16"><path d="M3 6.5A5.2 5.2 0 1 1 3.4 10" fill="none" stroke="#333" stroke-width="1.2"/><path d="M2.5 3v3.8h3.8" fill="none" stroke="#333" stroke-width="1.2"/></svg>'
+};
+function web(size) {
+  return '<span class="webicon" style="width:' + size + "px;height:" + size + 'px"></span>';
+}
+function thumb(it) {
+  return '<span class="thumb" style="background:' + it.color + '"><i>' + esc(it.label) + "</i></span>";
+}
+function iconOf(it) {
+  if (it.type === "folder") { return SVG.folder; }
+  if (it.type === "zip") { return SVG.rar; }
+  if (it.type === "pic") { return thumb(it); }
+  if (it.type === "html") { return web(40); }
+  return SVG.txt;
+}
+
+/* ---- the files of the mock --------------------------------------------- */
+function range(n) { var a = []; for (var i = 1; i <= n; i++) { a.push(i); } return a; }
+function folder(name) { return { name: name, type: "folder" }; }
+function file(name, ext, more) {
+  var type = { txt: "txt", html: "html", zip: "zip" }[ext] || "pic";
+  return Object.assign({ name: name, ext: ext, type: type }, more || {});
+}
+function pic(name, ext, colour, label) { return file(name, ext, { color: colour, label: label }); }
+function byName(a, b) {
+  var fa = a.type === "folder", fb = b.type === "folder";
+  if (fa !== fb) { return fa ? -1 : 1; }
+  return a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
+}
+function sorted(list) { return list.slice().sort(byName); }
+function flagged(list, key) { return list.map(function (it) { var c = Object.assign({}, it); c[key] = true; return c; }); }
+function fullName(it) { return it.name + (it.ext ? "." + it.ext : ""); }
+function idOf(it) { return "it-" + fullName(it).replace(/[^A-Za-z0-9]+/g, "-"); }
+function hash(it) { return "#" + idOf(it); }
+function cid(name) { return "crumb-" + name.replace(/[^A-Za-z0-9]+/g, "-"); }
+
+var FD = D.folder;
+var ZIP = file(D.zip.replace(/\.zip$/, ""), "zip");
+var TOPF = folder(FD);
+var ROOT = sorted(D.folders.map(folder)).concat([file("page", "html")]);
+var MIXED = D.mixed.split("").map(function (k, i) {
+  var n = i + 1;
+  return k === "p" ? pic("item-" + n, "jpg", COL[n % 10], "item " + n) : file("item-" + n, "txt");
+});
+var PICS = MIXED.filter(function (it) { return it.type === "pic"; });
+var TEXTS = MIXED.filter(function (it) { return it.type !== "pic"; });
+var PHOTOS = range(D.photos).map(function (n) { return pic("photo-" + n, "jpg", COL[(n + 3) % 10], "photo " + n); });
+var DOCS = range(D.documents).map(function (n) { return file("document-" + n, "txt"); });
+var LETTERS = range(D.letters).map(function (n) { return file("letter-" + n, "txt"); });
+var OLDS = range(D.old).map(function (n) { return file("old-" + n, "txt"); });
+var MANY = range(D.many).map(function (n) { return file("note-" + ("00" + n).slice(-3), "txt"); });
+var TYPES = D.types.split("").map(function (k, i) {
+  var n = i + 1;
+  return pic("picture-" + n, k === "p" ? "png" : "jpg", COL[(n + 5) % 10], "picture " + n);
+});
+var SHOP = D.laptops.map(function (l) { return file(l.name, "txt"); });
+var RESTORED = file(D.restore, "txt");
+var NOTE_LAST = D.note[D.note.length - 1];
+var LAPTOP = {};
+D.laptops.forEach(function (l) { LAPTOP[l.name] = l; });
+
+/* ---- windows ----------------------------------------------------------- */
+function place(o) {
+  return o.x === undefined ? "" : ' style="left:' + o.x + "px;top:" + o.y + "px;width:" + o.w + "px;height:" + o.h + 'px"';
+}
+function controls() { return '<span class="ctl">&#x2014;</span><span class="ctl">&#x25A2;</span><span class="ctl">&#x2715;</span>'; }
+function titlebar(icon, title) {
+  return '<div class="titlebar"><div class="tab"><span class="ti">' + icon + "</span><span>" + esc(title) +
+    '</span><span class="x">&#x2715;</span></div><span class="plus">+</span><span class="sp"></span>' + controls() + "</div>";
+}
+function dicon(id, top, icon, name) {
+  return '<div class="dicon" id="' + id + '" style="left:12px;top:' + top + 'px"><span class="ic">' + icon +
+    "</span><span>" + esc(name) + "</span></div>";
+}
+/* From task 3 on, the desktop holds what task 2 left there under the
+   Recycle Bin: the zip, copied there, and the folder its Extract to made.
+   The zip's name shows .zip only once task 10 has turned the extensions on. */
+function desk(inner, on) {
+  var left = scene < 2 ? "" :
+    dicon("desk-zip", 106, SVG.rar, scene >= 10 ? D.zip : FD) + dicon("desk-folder", 202, SVG.folder, FD);
+  return '<div class="desk">' + dicon("desk-bin", 10, SVG.bin, "Recycle Bin") + left + inner + taskbar(on) + "</div>";
+}
+function taskbar(on) {
+  function tb(name, icon, id) {
+    return '<span class="tb' + (on === name ? " on" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + icon + "</span>";
+  }
+  return '<div class="taskbar">' + tb("start", SVG.start) + tb("search", SVG.search) + tb("explorer", SVG.folder, "tb-explorer") +
+    tb("chrome", web(22), "tb-chrome") + tb("notepad", SVG.notepad) +
+    '<span class="clock">10:30 AM</span></div>';
+}
+
+var NAV = [["Home", SVG.home], ["Gallery", SVG.folder], null, ["Desktop", SVG.pc], ["Downloads", SVG.folder],
+           ["Documents", SVG.folder], ["Pictures", SVG.folder], ["Music", SVG.folder], ["Videos", SVG.folder],
+           null, ["This PC", SVG.pc]];
+
+/* File Explorer. o: items, path (the crumbs), ext (show the file name
+   extensions), list (the List view), title and icon, nav (what the left
+   pane marks: the first crumb, unless said), and x, y, w, h for a window
+   that is not maximised. */
+function explorer(o) {
+  var items = o.items || [], ext = !!o.ext;
+  var sel = items.filter(function (it) { return it.sel; }).length;
+  var crumbs = o.path.map(function (p) {
+    return '<span class="chev">&#x203A;</span><span class="crumb" id="' + cid(p) + '">' + esc(p) + "</span>";
+  }).join("");
+  var nav = NAV.map(function (n) {
+    if (!n) { return '<div class="nvsep"></div>'; }
+    var on = n[0] === (o.nav === undefined ? o.path[0] : o.nav);
+    return '<div class="nv' + (on ? " on" : "") + '" id="nav-' + n[0].replace(/ /g, "-") + '">' + n[1] + "<span>" + n[0] + "</span></div>";
+  }).join("");
+  var tiles = !items.length ? '<div class="empty">This folder is empty.</div>' : items.map(function (it) {
+    var name = it.type === "folder" || !ext ? it.name : fullName(it);
+    return '<div class="it ' + it.type + (it.ext ? " x-" + it.ext : "") + (it.sel ? " sel" : "") + (it.cut ? " cut" : "") +
+      '" id="' + idOf(it) + '"><span class="ic">' + iconOf(it) + '</span><span class="nm">' + esc(name) + "</span></div>";
+  }).join("");
+  var body =
+    '<div class="ex-tool"><span class="nb">&#x2190;</span><span class="nb off">&#x2192;</span><span class="nb">&#x2191;</span>' +
+    '<span class="nb">&#x27F3;</span><div class="addr">' + crumbs + '</div><div class="srch">' + SVG.search +
+    "<span>Search " + esc(o.path[o.path.length - 1]) + "</span></div></div>" +
+    '<div class="cmdbar"><span class="cmd">' + SVG.plus + "<span>New</span></span><span class=\"vsep\"></span>" +
+    '<span class="cmd">' + SVG.cut + '</span><span class="cmd">' + SVG.copy + '</span><span class="cmd">' + SVG.paste +
+    '</span><span class="cmd">' + SVG.rename + '</span><span class="cmd">' + SVG.share + '</span><span class="cmd">' + SVG.trash +
+    '</span><span class="vsep"></span><span class="cmd">' + SVG.sort + '<span>Sort</span></span><span class="cmd' +
+    (o.viewHot ? " hot" : "") + '" id="cb-view">' + SVG.view + '<span>View</span></span><span class="cmd">&#x22EF;</span></div>' +
+    '<div class="ex-main"><div class="navp">' + nav + '</div><div class="items' + (o.list ? " list" : "") + '">' + tiles + "</div></div>" +
+    '<div class="status"><span id="status-count">' + count(items.length) + '</span><span id="status-sel">' +
+    (sel ? selected(sel) : "") + "</span></div>";
+  return '<div class="win exp' + (o.max === false ? "" : " max") + '"' + place(o) + ">" +
+    titlebar(o.icon || SVG.folder, o.title || o.path[o.path.length - 1]) + body + "</div>";
+}
+function count(n) { return n + (n === 1 ? " item" : " items"); }
+function selected(n) { return n + (n === 1 ? " item selected" : " items selected"); }
+
+/* the whole screen: File Explorer, maximised, at a path */
+function at(path, items, more) {
+  return desk(explorer(Object.assign({ path: path, items: items }, more || {})), "explorer");
+}
+/* the class copies the zip to the Desktop and opens it there (the lecturer,
+   2026-11-29), so the folder it makes is on the Desktop */
+function inTop() { return ["Desktop", FD].concat([].slice.call(arguments)); }
+
+function chrome(o) {
+  return '<div class="win max chrome"><div class="ch-strip"><div class="ch-tab">' + (o.fav || web(16)) +
+    "<span>" + esc(o.title) + '</span><span class="x">&#x2715;</span></div><span class="plus" style="align-self:center;padding:0 12px;font-size:16px">+</span>' +
+    '<span class="sp" style="flex:1"></span>' + controls() + "</div>" +
+    '<div class="ch-bar"><span class="nb">&#x2190;</span><span class="nb off">&#x2192;</span><span class="nb">&#x27F3;</span>' +
+    '<div class="omni"><span class="lock">' + (o.lock || "&#x24D8;") + "</span><span>" + esc(o.url) + "</span></div>" +
+    '<span class="dlbtn' + (o.live ? " live" : "") + '" id="ch-dl">' + SVG.down + '</span><span class="avatar">S</span></div>' +
+    '<div class="ch-body">' + o.body + "</div>" + (o.extra || "") + "</div>";
+}
+
+function gmail(main) {
+  return '<div class="gm"><div class="gm-side"><div class="gm-logo">Gmail</div><div class="gm-compose">&#x270E; Compose</div>' +
+    '<div class="gm-nav on"><span>Inbox</span><span>1</span></div><div class="gm-nav"><span>Starred</span></div>' +
+    '<div class="gm-nav"><span>Sent</span></div><div class="gm-nav"><span>Drafts</span></div></div>' +
+    '<div class="gm-main">' + main + "</div></div>";
+}
+function inbox() {
+  return '<div class="gm-search">' + SVG.search + "<span>Search mail</span></div>" +
+    '<div class="gm-row unread" id="mail-row"><span class="from">Your teacher</span><span class="subj">Mock midterm ' +
+    '<span class="mut">— The form and the file for the mock midterm.</span><span class="chip">' + SVG.rar + esc(D.zip) +
+    '</span></span><span class="date">9:00 AM</span></div>' +
+    '<div class="gm-row"><span class="from mut">University IT</span><span class="subj mut">Welcome to your university account</span><span class="date">Oct 12</span></div>' +
+    '<div class="gm-row"><span class="from mut">Your teacher</span><span class="subj mut">Lesson 4 homework</span><span class="date">Nov 22</span></div>';
+}
+function message(hover) {
+  return '<div class="gm-msg"><h2>Mock midterm</h2><div class="gm-from"><span class="av">T</span><div><b>Your teacher</b>' +
+    '<div class="mut">to me</div></div><span class="date">9:00 AM</span></div>' +
+    "<p>Dear students,</p><p>The mock midterm is attached, with the link to its form. Do each task on your laptop, " +
+    "in order, then tick what you see. The mark does not count.</p>" +
+    '<div class="gm-att" id="att-card"><div class="pv">' + SVG.rar + '</div><div class="nm">' + SVG.rar + "<span>" + esc(D.zip) +
+    "</span></div>" + (hover ? '<div class="over"><span id="att-dl">' + SVG.down + "</span></div>" : "") + "</div></div>";
+}
+function bubble() {
+  return '<div class="ch-bubble"><div class="hd">Recent download history</div><div class="row">' + SVG.rar +
+    "<div><div>" + esc(D.zip) + '</div><div class="mut">' + D.kb + " KB &#x2022; Done</div></div></div></div>";
+}
+function downloads() {
+  return '<div class="dlp"><div class="dlp-head"><span>Downloads</span><span class="dlp-search">Search download history</span></div>' +
+    '<div class="dlp-in"><div class="dlp-day">Today</div><div class="dlp-card"><span class="ic">' + SVG.rar +
+    '</span><div><span class="nm" id="dl-name">' + esc(D.zip) + '</span><div class="mut">mail-attachment.googleusercontent.com</div>' +
+    '<div class="lnk">Show in folder</div></div><span class="x">&#x2715;</span></div></div></div>';
+}
+
+function notepad(o) {
+  var body = o.lines.map(function (l, i) {
+    var cls = "ln" + (/^Installed RAM/.test(l) ? " np-ram" : "");
+    var id = o.lineId ? o.lineId(l, i) : "";
+    return '<div class="' + cls + '"' + (id ? ' id="' + id + '"' : "") + ">" + (l ? esc(l) : "&nbsp;") + "</div>";
+  }).join("");
+  return '<div class="win np"' + place(o) + ">" + titlebar(SVG.notepad, o.name) +
+    '<div class="np-menu"><span>File</span><span>Edit</span><span>View</span></div><div class="np-text">' + body +
+    '</div><div class="status"><span>Ln 1, Col 1</span><span>100%</span><span>Windows (CRLF)</span><span>UTF-8</span></div></div>';
+}
+
+/* a menu, placed after drawing: data-at opens it where the mouse is on
+   that thing (or below it), data-sub beside one of another menu's rows */
+function mi(text, id, right, hot, icon) {
+  return '<div class="mi' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + '><span class="g">' + (icon || "") +
+    "</span><span>" + esc(text) + "</span>" + (right ? '<span class="r">' + esc(right) + "</span>" : "") + "</div>";
+}
+function msep() { return '<div class="msep"></div>'; }
+function menu(rows, how) {
+  var attrs = how.at ? ' data-at="' + how.at + '"' + (how.below ? ' data-below="1"' : "") : ' data-sub="' + how.sub + '"';
+  var icons = how.icons ? '<div class="micons"><span>' + SVG.cut + "</span><span>" + SVG.copy + "</span><span>" + SVG.rename +
+    "</span><span>" + SVG.share + "</span><span>" + SVG.trash + "</span></div>" : "";
+  return '<div class="menu"' + attrs + ">" + icons + rows.join("") + "</div>";
+}
+function zipMenu(hot, sub) {
+  var html = menu([
+    mi("Open", "", "Enter"), mi("Open with", "", "\u203A"), mi("Extract All..."),
+    mi("WinRAR", "m-winrar", "\u203A", hot, SVG.rar), mi("Compress to...", "", "\u203A"),
+    mi("Copy as path", "", "Ctrl+Shift+C"), mi("Properties", "", "Alt+Enter"), msep(),
+    mi("Show more options", "m-more")
+  ], { at: hash(ZIP), icons: true });
+  if (sub) {
+    html += menu([mi("Open with WinRAR"), mi("Extract files..."), mi("Extract Here"),
+                  mi('Extract to "' + FD + '\\"', "m-extract-to")], { sub: "#m-winrar" });
+  }
+  return html;
+}
+function binMenu() {
+  return menu([mi("Restore", "m-restore", "", false, SVG.restore), mi("Cut", "", "", false, SVG.cut),
+               mi("Delete", "", "", false, SVG.trash), msep(), mi("Properties", "", "Alt+Enter")], { at: hash(RESTORED) });
+}
+function viewMenu(sub) {
+  var html = menu([mi("Extra large icons"), mi("Large icons"), mi("Medium icons", "", "", false, "&#x2022;"),
+                   mi("Small icons"), mi("List"), mi("Details"), mi("Tiles"), mi("Content"), msep(),
+                   mi("Compact view"), msep(), mi("Show", "m-show", "\u203A", sub)], { at: "#cb-view", below: true });
+  if (sub) {
+    html += menu([mi("Navigation pane", "", "", false, "&#x2713;"), mi("Details pane"), mi("Preview pane"), msep(),
+                  mi("Item check boxes"), mi("File name extensions", "m-ext"), mi("Hidden items")], { sub: "#m-show" });
+  }
+  return html;
+}
+
+/* the four laptops, side by side, in Notepad */
+function laptops() {
+  var spots = [[10, 8], [485, 8], [10, 280], [485, 280]];
+  return D.laptops.map(function (l, n) {
+    var letter = l.name.slice(-1);
+    return notepad({ x: spots[n][0], y: spots[n][1], w: 465, h: 262, name: l.name + ".txt", lines: l.lines,
+                     lineId: function (line) { return /^Installed RAM/.test(line) ? "np-ram-" + letter : ""; } });
+  }).join("");
+}
+function laptopTable() {
+  var rows = D.laptops.map(function (l) {
+    function yes(ok, text) { return '<span class="' + (ok ? "ok" : "no") + '">' + (ok ? "&#x2713;" : "&#x2717;") + "</span> " + ltr(text); }
+    return '<tr' + (l.ok ? ' class="pick"' : "") + "><td>" + ltr(l.name) + "</td><td>" + yes(l.gen >= 8, "نەوەی " + l.gen) +
+      "</td><td>" + yes(l.ram >= 8, l.ram + " GB") + "</td><td>" + yes(l.ssd, l.storage) + "</td><td>" +
+      (l.ok ? '<span class="ok">باشە</span>' : '<span class="no">نا</span>') + "</td></tr>";
+  }).join("");
+  return '<div class="panel"><h3>خشتەی لاپتۆپی وانەی 1</h3><table><thead><tr><th>لاپتۆپ</th><th>پرۆسێسەر</th>' +
+    "<th>ڕام</th><th>بیرگە</th><th>ئەنجام</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+    '<p class="rule">مەرجەکان: پرۆسێسەری نەوەی 8 یان نوێتر، ڕامی 8 GB یان زیاتر، و بیرگەی SSD.</p></div>';
+}
+
+/* ---- what the steps do to the screen ----------------------------------- */
+function selectEl(sel) {
+  return function () {
+    var el = sq(sel);
+    if (el) { el.classList.add("sel"); }
+    var n = screenEl.querySelectorAll(".items .it.sel").length;
+    var s = sq("#status-sel");
+    if (s) { s.textContent = n ? selected(n) : ""; }
+  };
+}
+function selectAll() {
+  screenEl.querySelectorAll(".items .it").forEach(function (el) { el.classList.add("sel"); });
+  var s = sq("#status-sel");
+  if (s) { s.textContent = selected(screenEl.querySelectorAll(".items .it.sel").length); }
+}
+function cutSelected() {
+  screenEl.querySelectorAll(".items .it.sel").forEach(function (el) { el.classList.add("cut"); });
+}
+function ctrlClicks(list) {
+  return list.map(function (it) { return { at: hash(it), act: "ctrl", fx: selectEl(hash(it)) }; });
+}
+
+/* ---- the twelve tasks ---------------------------------------------------
+   A step draws the screen as it is before it (show), says what to do
+   (say), and does it: the mouse goes to `at` and clicks (act), or keys
+   are pressed (key), or a list of both (path); fx is what the screen does
+   then. hold keeps a key down through the step; count numbers the things
+   to count; mark rings what the answer is read from. */
+var B = D.boxes, NROOT = ROOT.length, NFOLD = D.folders.length;
+var SEL_PICS = flagged(PICS, "sel"), SEL_TEXTS = flagged(TEXTS, "sel");
+var MIXED_PICS = sorted(MIXED.map(function (it) { return it.type === "pic" ? Object.assign({ sel: true }, it) : it; }));
+var MIXED_TEXTS = sorted(MIXED.map(function (it) { return it.type !== "pic" ? Object.assign({ sel: true }, it) : it; }));
+var MIXED_CUT = MIXED.map(function (it) { return it.type !== "pic" ? Object.assign({ sel: true, cut: true }, it) : it; });
+var PHOTOS_AFTER = sorted(PHOTOS.concat(SEL_PICS));
+var DOCS_AFTER = sorted(DOCS.concat(SEL_TEXTS));
+var LETTERS_ALL = sorted(LETTERS.concat(OLDS));
+var LETTERS_AFTER = sorted(LETTERS.concat([RESTORED]));
+var PNG = TYPES.filter(function (it) { return it.ext === "png"; }).length;
+var RAM_MAX = Math.max.apply(null, D.laptops.map(function (l) { return l.ram; }));
+
+var SCENES = [
+  { name: "دابەزاندنی فایلەکە", steps: [
+    { show: function () { return desk(chrome({ title: "Inbox - Gmail", url: "mail.google.com/mail/u/0/#inbox", lock: SVG.lock, body: gmail(inbox()) }), "chrome"); },
+      say: "لە Chrome بچۆ ناو جیمەیلی زانکۆ. ئیمەیلی مامۆستا لە سەرەوەی Inbox دایە: کلیکی لێ بکە.",
+      at: "#mail-row", act: "click" },
+    { show: function () { return desk(chrome({ title: "Mock midterm - Gmail", url: "mail.google.com/mail/u/0/#inbox/1", lock: SVG.lock, body: gmail(message(true)) }), "chrome"); },
+      say: "ئیمەیلەکە کرایەوە، و فایلە هاوپێچەکەی لە خوارەوەیە. ماوس بخەرە سەر فایلەکە و کلیک لە تیری دابەزاندن بکە.",
+      at: "#att-dl", act: "click" },
+    { show: function () { return desk(chrome({ title: "Mock midterm - Gmail", url: "mail.google.com/mail/u/0/#inbox/1", lock: SVG.lock, live: true, body: gmail(message(false)), extra: bubble() }), "chrome"); },
+      say: "فایلەکە دابەزی. ئێستا کلیلی {Ctrl+J} دابگرە.",
+      key: ["Ctrl", "J"] },
+    { show: function () { return desk(chrome({ title: "Downloads", url: "chrome://downloads", fav: SVG.down, body: downloads() }), "chrome"); },
+      say: "لاپەڕەی Downloads ی Chrome کرایەوە. ناوی ئەو فایلەی دابەزاندت لێرەیە: {" + D.zip + "}",
+      mark: "#dl-name" }
+  ] },
+
+  { name: "کردنەوە بە WinRAR", steps: [
+    { show: function () { return desk("", ""); },
+      say: "File Explorer بکەرەوە: کلیک لە ئایکۆنە زەردەکەی شریتی Taskbar بکە، لە خوارەوەی شاشە.",
+      at: "#tb-explorer", act: "click" },
+    { show: function () { return at(["Home"], [folder("Desktop"), folder("Downloads"), folder("Documents"), folder("Pictures"), folder("Music"), folder("Videos")], { nav: "Home", title: "Home", icon: SVG.home }); },
+      say: "لە لای چەپ کلیک لە Downloads بکە.",
+      at: "#nav-Downloads", act: "click" },
+    /* a copy of the zip goes to the Desktop, and is opened there */
+    { show: function () { return at(["Downloads"], [ZIP]); },
+      say: "فایلەکە ئایکۆنی WinRAR ی هەیە. ئەگەر پاشگرەکان دیار نەبن، تەنها {" + FD + "} دەنووسرێت، بێ {.zip}. کلیکی لێ بکە و کلیلی {Ctrl+C} دابگرە بۆ کۆپیکردنی.",
+      path: [{ at: hash(ZIP), act: "click", fx: selectEl(hash(ZIP)) }, { key: ["Ctrl", "C"] }] },
+    { show: function () { return at(["Downloads"], [Object.assign({ sel: true }, ZIP)]); },
+      say: "ئێستا لە لای چەپ کلیک لە Desktop بکە.",
+      at: "#nav-Desktop", act: "click" },
+    { show: function () { return at(["Desktop"], []); },
+      say: "ئەمە فۆڵدەری Desktop ـە: ئەوەی لێرە بێت لەسەر دێسکتۆپی شاشەکەشە. کلیلی {Ctrl+V} دابگرە بۆ پەیستکردن.",
+      key: ["Ctrl", "V"] },
+    { show: function () { return at(["Desktop"], [ZIP]); },
+      say: "کۆپییەکی زیپەکە ئێستا لەسەر دێسکتۆپە. کلیکی ڕاستی لێ بکە.",
+      at: hash(ZIP), act: "right" },
+    { show: function () { return at(["Desktop"], [Object.assign({ sel: true }, ZIP)]) + zipMenu(false, false); },
+      say: "ماوس بخەرە سەر WinRAR. ئەگەر لەم مێنیووەدا نەبوو، کلیک لە Show more options بکە و لەوێ دەیدۆزیتەوە.",
+      at: "#m-winrar", act: "hover" },
+    { show: function () { return at(["Desktop"], [Object.assign({ sel: true }, ZIP)]) + zipMenu(true, true); },
+      say: "کلیک لە {Extract to \"" + FD + "\\\"} بکە. Extract Here هەڵمەبژێرە: فایلەکان بێ فۆڵدەر بڵاو دەبنەوە.",
+      at: "#m-extract-to", act: "click" },
+    { show: function () { return at(["Desktop"], [TOPF, ZIP]); },
+      say: "فۆڵدەرێکی نوێ بە هەمان ناو لەسەر دێسکتۆپ دروست بوو، بە ئایکۆنی زەرد. دوو کلیکی لێ بکە.",
+      at: hash(TOPF), act: "dbl" },
+    { show: function () { return at(inTop(), ROOT); },
+      say: "ئێستا فۆڵدەرەکانی ناوی بژمێرە: " + NFOLD + " فۆڵدەرن. شریتی خوارەوە {" + count(NROOT) +
+           "} دەڵێت، چونکە page یش دەژمێرێت، کە فایلە، نەک فۆڵدەر.",
+      count: ".items .it.folder" }
+  ] },
+
+  { name: "فۆڵدەری Boxes", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "لە فۆڵدەری " + FD + " دوو کلیک لە Boxes بکە.",
+      at: "#it-Boxes", act: "dbl" },
+    { show: function () { return at(inTop("Boxes"), [folder(B[0])]); },
+      say: "تەنها یەک فۆڵدەری تێدایە: " + B[0] + ". دوو کلیکی لێ بکە.",
+      at: "#it-" + B[0], act: "dbl" },
+    { show: function () { return at(inTop("Boxes", B[0]), [folder(B[1])]); },
+      say: "لە ناو " + B[0] + " یش یەک فۆڵدەر هەیە: " + B[1] + ". بیکەرەوە.",
+      at: "#it-" + B[1], act: "dbl" },
+    { show: function () { return at(inTop("Boxes", B[0], B[1]), [folder(B[2])]); },
+      say: "بەردەوام بە: دوو کلیک لە " + B[2] + " بکە.",
+      at: "#it-" + B[2], act: "dbl" },
+    { show: function () { return at(inTop("Boxes", B[0], B[1], B[2]), [file(D.file, "txt")]); },
+      say: "گەیشتیتە فایلێک. ناوی فایلەکە " + D.file + " ـە.",
+      mark: hash(file(D.file, "txt")) }
+  ] },
+
+  { name: "وشە نهێنییەکە", steps: [
+    { show: function () { return at(inTop("Boxes", B[0], B[1], B[2]), [file(D.file, "txt")]); },
+      say: "دوو کلیک لە فایلی " + D.file + " بکە. بە Notepad دەکرێتەوە.",
+      at: hash(file(D.file, "txt")), act: "dbl" },
+    { show: function () {
+        return desk(explorer({ path: inTop("Boxes", B[0], B[1], B[2]), items: [file(D.file, "txt")] }) +
+          notepad({ x: 150, y: 70, w: 660, h: 300, name: D.file + ".txt", lines: D.note,
+                    lineId: function (l, i) { return i === D.note.length - 1 ? "np-last" : ""; } }), "notepad"); },
+      say: "دوایین دێڕ دەڵێت: {" + NOTE_LAST + "}. کەواتە وشە نهێنییەکە " + D.secret + " ـە.",
+      mark: "#np-last" }
+  ] },
+
+  { name: "کۆپیکردنی وێنەکان", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "بگەڕێوە بۆ " + FD + " و دوو کلیک لە Mixed بکە.",
+      at: "#it-Mixed", act: "dbl" },
+    { show: function () { return at(inTop("Mixed"), MIXED); },
+      say: "وێنەکان ئایکۆنی ڕەنگاوڕەنگیان هەیە، و فایلە دەقییەکان پەڕەیەکی سپی. دەست لەسەر Ctrl دابنێ و کلیک لە هەر " +
+           PICS.length + " وێنەکە بکە.",
+      hold: ["Ctrl"], path: ctrlClicks(PICS) },
+    { show: function () { return at(inTop("Mixed"), MIXED_PICS); },
+      say: "کۆپییان بکە: {Ctrl+C}",
+      key: ["Ctrl", "C"] },
+    { show: function () { return at(inTop("Mixed"), MIXED_PICS); },
+      say: "بگەڕێوە بۆ " + FD + ": کلیک لە ناوەکەی بکە، لە شریتی ناونیشانی سەرەوە.",
+      at: "#" + cid(FD), act: "click" },
+    { show: function () { return at(inTop(), ROOT); },
+      say: "دوو کلیک لە Photos بکە. " + D.photos + " وێنەی تێدایە.",
+      at: "#it-Photos", act: "dbl" },
+    { show: function () { return at(inTop("Photos"), PHOTOS); },
+      say: "پەیستیان بکە: {Ctrl+V}",
+      key: ["Ctrl", "V"] },
+    { show: function () { return at(inTop("Photos"), PHOTOS_AFTER); },
+      say: "ئێستا " + PHOTOS_AFTER.length + " فایل لە Photos دایە، وەک شریتی خوارەوەش دەڵێت.",
+      count: ".items .it", mark: "#status-count" }
+  ] },
+
+  { name: "بڕینی فایلە دەقییەکان", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "بگەڕێوە بۆ " + FD + " و دوو کلیک لە Mixed بکە. وێنەکان هێشتا لەوێن، چونکە کۆپی کران، نەک بڕین.",
+      at: "#it-Mixed", act: "dbl" },
+    { show: function () { return at(inTop("Mixed"), MIXED); },
+      say: "دەست لەسەر Ctrl دابنێ و کلیک لە هەر " + TEXTS.length + " فایلەکە بکە کە وێنە نین.",
+      hold: ["Ctrl"], path: ctrlClicks(TEXTS) },
+    { show: function () { return at(inTop("Mixed"), MIXED_TEXTS); },
+      say: "Cut یان بکە: {Ctrl+X}. ئایکۆنەکانیان کاڵ دەبنەوە.",
+      key: ["Ctrl", "X"], fx: cutSelected },
+    { show: function () { return at(inTop("Mixed"), MIXED_CUT); },
+      say: "بگەڕێوە بۆ " + FD + ": کلیک لە ناوەکەی بکە، لە شریتی ناونیشانی سەرەوە.",
+      at: "#" + cid(FD), act: "click" },
+    { show: function () { return at(inTop(), ROOT); },
+      say: "دوو کلیک لە Documents بکە. " + D.documents + " فایلی تێدایە.",
+      at: "#it-Documents", act: "dbl" },
+    { show: function () { return at(inTop("Documents"), DOCS); },
+      say: "پەیستیان بکە: {Ctrl+V}",
+      key: ["Ctrl", "V"] },
+    { show: function () { return at(inTop("Documents"), DOCS_AFTER); },
+      say: "ئێستا " + DOCS_AFTER.length + " فایل لە Documents دایە، و فایلە دەقییەکان لە Mixed نەماون.",
+      count: ".items .it", mark: "#status-count" }
+  ] },
+
+  { name: "گەڕاندنەوە لە Recycle Bin", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "بگەڕێوە بۆ " + FD + " و دوو کلیک لە Letters بکە.",
+      at: "#it-Letters", act: "dbl" },
+    { show: function () { return at(inTop("Letters"), LETTERS_ALL); },
+      say: "دەست لەسەر Ctrl دابنێ و کلیک لە هەر فایلێک بکە کە ناوی بە old دەست پێ دەکات: " + OLDS.length + " فایلن.",
+      hold: ["Ctrl"], path: ctrlClicks(OLDS) },
+    { show: function () { return at(inTop("Letters"), sorted(LETTERS.concat(flagged(OLDS, "sel")))); },
+      say: "کلیلی Delete دابگرە. فایلەکان دەچنە Recycle Bin.",
+      key: ["Delete"] },
+    { show: function () { return desk(explorer({ path: inTop("Letters"), items: LETTERS, max: false, x: 250, y: 40, w: 690, h: 470 }), "explorer"); },
+      say: "ئێستا " + LETTERS.length + " فایل لە Letters ماوە. لەسەر دێسکتۆپ دوو کلیک لە Recycle Bin بکە.",
+      at: "#desk-bin", act: "dbl" },
+    { show: function () { return desk(explorer({ path: ["Recycle Bin"], items: OLDS, nav: "", title: "Recycle Bin", icon: SVG.bin, max: false, x: 110, y: 30, w: 760, h: 480 }), "explorer"); },
+      say: "Recycle Bin کرایەوە. کلیکی ڕاست لە " + D.restore + " بکە. ئەگەر فایلی تریش لێرە بوو، دەستیان لێ مەدە.",
+      at: hash(RESTORED), act: "right" },
+    { show: function () {
+        return desk(explorer({ path: ["Recycle Bin"], items: OLDS.map(function (it) { return it.name === D.restore ? Object.assign({ sel: true }, it) : it; }),
+                               nav: "", title: "Recycle Bin", icon: SVG.bin, max: false, x: 110, y: 30, w: 760, h: 480 }), "explorer") + binMenu(); },
+      say: "Restore هەڵبژێرە. فایلەکە دەگەڕێتەوە بۆ ئەو فۆڵدەرەی لێی سڕابووەوە.",
+      at: "#m-restore", act: "click" },
+    { show: function () { return at(inTop("Letters"), LETTERS_AFTER); },
+      say: "بگەڕێوە بۆ Letters: ئێستا " + LETTERS_AFTER.length + " فایلی تێدایە، " + LETTERS.length + " نامەکە و " + D.restore + ".",
+      count: ".items .it", mark: "#status-count" }
+  ] },
+
+  { name: "کلیلی Ctrl+A", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "بگەڕێوە بۆ " + FD + " و دوو کلیک لە Many بکە.",
+      at: "#it-Many", act: "dbl" },
+    { show: function () { return at(inTop("Many"), MANY, { list: true }); },
+      say: "کلیلی {Ctrl+A} دابگرە: هەموو فایلەکان هەڵدەبژێردرێن.",
+      key: ["Ctrl", "A"], fx: selectAll },
+    { show: function () { return at(inTop("Many"), flagged(MANY, "sel"), { list: true }); },
+      say: "شریتی خوارەوەی پەنجەرەکە دەڵێت {" + selected(MANY.length) + "}. کەواتە وەڵامەکە " + MANY.length + " ـە.",
+      mark: "#status-sel" }
+  ] },
+
+  { name: "پەڕەی page.html", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "بگەڕێوە بۆ " + FD + " و دوو کلیک لە page بکە، ئەوەی ئایکۆنی وێبگەڕی هەیە. ناوی تەواوی page.html ـە.",
+      at: "#it-page-html", act: "dbl" },
+    { show: function () {
+        return desk(chrome({ title: "Computer Application", url: "C:/Users/Student/Desktop/" + FD + "/page.html", lock: "File",
+                             body: '<div class="pg"><p>The word on this page:</p><h1 id="pg-word">' + esc(D.page) + "</h1></div>" }), "chrome"); },
+      say: "پەڕەکە لە وێبگەڕەکەدا کرایەوە. وشە گەورەکە " + D.page + " ـە.",
+      mark: "#pg-word" }
+  ] },
+
+  { name: "پاشگری {.png}", steps: [
+    { show: function () { return at(inTop(), ROOT); },
+      say: "لە " + FD + " دوو کلیک لە Types بکە.",
+      at: "#it-Types", act: "dbl" },
+    { show: function () { return at(inTop("Types"), TYPES); },
+      say: "هەر " + TYPES.length + " فایلەکە وێنەن و وەک یەک دەردەکەون. کلیک لە View بکە، لە شریتی سەرەوەی پەنجەرەکە.",
+      at: "#cb-view", act: "click" },
+    { show: function () { return at(inTop("Types"), TYPES, { viewHot: true }) + viewMenu(false); },
+      say: "ماوس بخەرە سەر Show. لە ویندۆز 10، File name extensions لە تابی View دایە.",
+      at: "#m-show", act: "hover" },
+    { show: function () { return at(inTop("Types"), TYPES, { viewHot: true }) + viewMenu(true); },
+      say: "کلیک لە File name extensions بکە.",
+      at: "#m-ext", act: "click" },
+    { show: function () { return at(inTop("Types"), TYPES, { ext: true }); },
+      say: "ئێستا پاشگری هەر فایلێک دیارە. ئەوانەی بە {.png} کۆتاییان دێت بژمێرە: " + PNG + " فایلن.",
+      count: ".items .it.x-png" }
+  ] },
+
+  { name: "لاپتۆپی باش", steps: [
+    { show: function () { return at(inTop(), ROOT, { ext: true }); },
+      say: "لە " + FD + " دوو کلیک لە Shop بکە.",
+      at: "#it-Shop", act: "dbl" },
+    { show: function () { return at(inTop("Shop"), SHOP, { ext: true }); },
+      say: "هەر فایلێک باسی لاپتۆپێک دەکات. هەر چواریان بکەرەوە، یەک لە دوای یەک.",
+      path: SHOP.map(function (it) { return { at: hash(it), act: "dbl" }; }) },
+    { show: function () { return desk(laptops(), "notepad"); },
+      say: "لە هەر فایلێکدا پرۆسێسەر، Installed RAM و Storage بخوێنەوە، و لەگەڵ خشتەی لاپتۆپی وانەی 1 بەراوردیان بکە." },
+    { show: function () { return desk(laptops(), "notepad") + laptopTable(); },
+      say: "تەنها " + D.good + " هەر سێ مەرجەکەی هەیە: پرۆسێسەری نەوەی 8 یان نوێتر، ڕامی 8 GB یان زیاتر، و SSD." }
+  ] },
+
+  { name: "زۆرترین ڕام", steps: [
+    { show: function () { return desk(laptops(), "notepad"); },
+      say: "لە هەمان فایلەکاندا، دێڕی Installed RAM بخوێنەوە.",
+      mark: ".np-ram" },
+    { show: function () { return desk(laptops(), "notepad"); },
+      say: "زۆرترین ڕام لای " + D.most + " ـە: " + RAM_MAX + " GB.",
+      mark: "#np-ram-" + D.most.slice(-1) }
+  ] }
+];
+
+/* ---- the player -------------------------------------------------------- */
+var stage = document.getElementById("stage"), screenEl = document.getElementById("screen");
+var cursorEl = document.getElementById("cursor"), keysEl = document.getElementById("keys");
+var playerEl = document.getElementById("player"), wrapEl = document.getElementById("wrap");
+var startEl = document.getElementById("start"), barEl = document.getElementById("bar"), headEl = document.getElementById("phead");
+var captionEl = document.getElementById("caption"), answerEl = document.getElementById("answer");
+var qEl = document.getElementById("q"), dotsEl = document.getElementById("dots"), tasksEl = document.getElementById("tasks");
+var playEl = document.getElementById("play"), fullEl = document.getElementById("full");
+var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scale = 1, scene = 0, step = 0, playing = false, token = 0, speed = 1, cur = { x: 520, y: 330 };
+var DONE_KEY = "ca-mock-mid-tutorial";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { done = {}; }
+
+function sq(sel) { return screenEl.querySelector(sel); }
+
+/* The screen is as big as the window lets it be with its bar, the head, two
+   lines of what to do and room for the answer all in sight at once: under it,
+   or beside it when that makes it bigger by more than a little, as on a wide,
+   short laptop window. In full screen the window is the whole screen. */
+var MAX_SCALE = 1.25, MIN_HEIGHT = 210, GAP = 16, ANSWER_ROOM = 84;
+var MOST_STEPS = Math.max.apply(null, SCENES.map(function (s) { return s.steps.length; }));
+function isFull() { return playerEl.classList.contains("is-full"); }
+/* the bar as tall as the task with the most steps makes it, so that the
+   screen keeps its size from one task to the next */
+function barHeight() {
+  var keep = dotsEl.innerHTML, more = MOST_STEPS - dotsEl.children.length, h;
+  if (more > 0) { dotsEl.insertAdjacentHTML("beforeend", new Array(more + 1).join('<button type="button" class="dot"></button>')); }
+  h = barEl.offsetHeight;
+  dotsEl.innerHTML = keep;
+  return h;
+}
+function layout(side, s, sideW) {
+  var sw = Math.round(W * s), sh = Math.round(H * s);
+  scale = s;
+  playerEl.classList.toggle("side", side);
+  playerEl.classList.toggle("narrow", sw < 640);
+  playerEl.style.setProperty("--sw", sw + "px");
+  playerEl.style.setProperty("--sh", sh + "px");
+  playerEl.style.setProperty("--side", sideW + "px");
+  stage.style.transform = "scale(" + s + ")";
+}
+function fit() {
+  var cs = getComputedStyle(playerEl), k;
+  var w = playerEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var h = isFull() ? playerEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+                   : window.innerHeight - 24;
+  var sideW = Math.round(Math.max(280, Math.min(400, w * .3)));
+  var under = Math.min(w / W, MAX_SCALE);
+  for (k = 0; k < 2; k++) {
+    layout(false, under, sideW);
+    var rest = headEl.offsetHeight + 8 + barHeight() + 10 +
+               (parseFloat(getComputedStyle(captionEl).minHeight) || 0) + ANSWER_ROOM;
+    under = Math.max(Math.min(w / W, MAX_SCALE, (h - rest) / H), Math.min(w / W, MIN_HEIGHT / H));
+  }
+  var besideW = w - sideW - GAP, beside = 0;
+  if (besideW >= 480) {
+    beside = Math.min(besideW / W, MAX_SCALE);
+    for (k = 0; k < 2; k++) {
+      layout(true, beside, sideW);
+      beside = Math.min(besideW / W, MAX_SCALE, (h - barHeight()) / H);
+    }
+  }
+  if (beside > under * 1.08) { layout(true, beside, sideW); } else { layout(false, under, sideW); }
+}
+function bringIntoView() {
+  if (isFull()) { return; }
+  var r = playerEl.getBoundingClientRect();
+  if (r.top < -2 || r.bottom > window.innerHeight + 2) {
+    window.scrollBy({ top: r.top - 8, behavior: REDUCED ? "auto" : "smooth" });
+  }
+}
+function pos(el) {
+  var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+}
+function targetOf(sel) {
+  var el = sq(sel);
+  if (!el) { return null; }
+  var ic = el.querySelector(".ic");
+  var p = pos(ic || el);
+  if (ic) { return { x: p.x + p.w * .55, y: p.y + p.h * .6 }; }
+  return { x: p.x + Math.min(p.w * .5, 56), y: p.y + p.h * .6 };
+}
+function placeMenus() {
+  screenEl.querySelectorAll(".menu").forEach(function (m) {
+    var w = m.offsetWidth, h = m.offsetHeight, x = 0, y = 0, a;
+    if (m.dataset.at && (a = sq(m.dataset.at))) {
+      var p = pos(a);
+      if (m.dataset.below) { x = p.x; y = p.y + p.h + 3; } else { x = p.x + p.w * .5 + 4; y = p.y + p.h * .55 + 4; }
+    } else if (m.dataset.sub && (a = sq(m.dataset.sub))) {
+      var r = pos(a), parent = pos(a.parentNode);
+      x = parent.x + parent.w + 2; y = r.y - 5;
+      if (x + w > W - 4) { x = parent.x - w - 2; }
+    }
+    m.style.left = Math.max(4, Math.min(x, W - w - 4)) + "px";
+    m.style.top = Math.max(4, Math.min(y, H - TB - h - 4)) + "px";
+  });
+}
+function moveCursor(pt, animate) {
+  cur = pt;
+  cursorEl.style.transitionDuration = animate && !REDUCED ? (.8 * speed) + "s" : "0s";
+  cursorEl.style.left = pt.x + "px";
+  cursorEl.style.top = pt.y + "px";
+}
+var TIP = { click: "کلیک", dbl: "دوو کلیک", right: "کلیکی ڕاست", ctrl: "Ctrl + کلیک" };
+function clickFx(kind) {
+  var r = document.createElement("div");
+  r.className = "ripple" + (kind === "right" ? " right" : "");
+  r.style.left = cur.x + "px"; r.style.top = cur.y + "px";
+  stage.appendChild(r);
+  var t = document.createElement("div");
+  t.className = "tip"; t.innerHTML = ltr(TIP[kind]);
+  t.style.left = Math.min(cur.x + 16, W - 120) + "px"; t.style.top = Math.min(cur.y + 26, H - 40) + "px";
+  stage.appendChild(t);
+  setTimeout(function () { r.remove(); }, 700);
+  setTimeout(function () { t.remove(); }, 1400);
+}
+function showKeys(keys, down) {
+  keysEl.innerHTML = keys.map(function (k) { return '<span class="key' + (down ? " down" : "") + '">' + esc(k) + "</span>"; })
+    .join('<span class="plus">+</span>');
+  keysEl.hidden = false;
+}
+function badge(el, n) {
+  var b = document.createElement("span");
+  b.className = "badge"; b.textContent = n;
+  el.appendChild(b);
+}
+function rings(sel) {
+  if (!sel) { return; }
+  screenEl.querySelectorAll(sel).forEach(function (el) { el.classList.add("ring"); });
+}
+function pathOf(st) {
+  if (st.path) { return st.path; }
+  var p = {};
+  if (st.at) { p.at = st.at; p.act = st.act; }
+  if (st.key) { p.key = st.key; }
+  if (st.fx) { p.fx = st.fx; }
+  return (p.at || p.key || p.fx) ? [p] : [];
+}
+function wait(ms, my) {
+  return new Promise(function (ok, no) { setTimeout(function () { if (my === token) { ok(); } else { no(); } }, ms); });
+}
+function dwell(st) { return Math.min(6500, Math.max(1900, 1100 + st.say.length * 42)); }
+function lastStep() { return step === SCENES[scene].steps.length - 1; }
+
+function render(i) {
+  var st = SCENES[scene].steps[i];
+  step = i;
+  stage.querySelectorAll(".ripple, .tip").forEach(function (n) { n.remove(); });
+  keysEl.hidden = true; keysEl.innerHTML = "";
+  screenEl.innerHTML = st.show();
+  placeMenus();
+  captionEl.innerHTML = '<span class="sn">' + (i + 1) + "</span><span>" + ltr(st.say) + "</span>";
+  answerEl.hidden = true;
+  drawDots();
+  return st;
+}
+function instant(st) {
+  if (st.hold) { showKeys(st.hold, true); }
+  pathOf(st).forEach(function (p) {
+    if (p.at) { var t = targetOf(p.at); if (t) { moveCursor(t, false); } }
+    if (p.key) { showKeys(p.key, true); }
+    if (p.fx) { p.fx(); }
+  });
+  if (st.count) { screenEl.querySelectorAll(st.count).forEach(function (el, n) { badge(el, n + 1); }); }
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+}
+async function animate(st, my) {
+  if (st.hold) { showKeys(st.hold, true); }
+  var path = pathOf(st);
+  for (var k = 0; k < path.length; k++) {
+    var p = path[k];
+    if (p.at) {
+      var t = targetOf(p.at);
+      if (t) { moveCursor(t, true); await wait((REDUCED ? 250 : 860) * speed, my); }
+    }
+    if (p.act && p.act !== "hover") {
+      clickFx(p.act);
+      if (p.act === "dbl") { await wait(170, my); clickFx("dbl"); }
+      await wait(380 * speed, my);
+    }
+    if (p.key) {
+      showKeys(p.key, false); await wait(420 * speed, my);
+      showKeys(p.key, true); await wait(380 * speed, my);
+    }
+    if (p.fx) { p.fx(); }
+    await wait(280 * speed, my);
+  }
+  if (st.count) {
+    var els = screenEl.querySelectorAll(st.count);
+    for (var n = 0; n < els.length; n++) {
+      badge(els[n], n + 1);
+      await wait(Math.max(110, 300 - els.length * 6) * speed, my);
+    }
+  }
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+  await wait(dwell(st) * speed, my);
+}
+
+function go(sc, i, anim) {
+  var my = ++token;
+  if (sc !== scene || !qEl.innerHTML) { scene = sc; drawQuestion(); drawHead(); drawTasks(); }
+  var st = render(i);
+  if (!anim) { instant(st); return; }
+  animate(st, my).then(function () {
+    if (my !== token) { return; }
+    if (playing && !lastStep()) { go(scene, step + 1, true); } else { setPlaying(false); }
+  }, function () {});
+}
+function setPlaying(on) {
+  playing = on;
+  playEl.innerHTML = on
+    ? '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" fill="currentColor"/><rect x="8.4" y="1.5" width="3.6" height="11" fill="currentColor"/></svg><span class="lb">وەستان</span>'
+    : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg><span class="lb">لێدان</span>';
+}
+function play() {
+  startEl.hidden = true;
+  if (playing) { setPlaying(false); go(scene, step, false); return; }
+  setPlaying(true);
+  bringIntoView();
+  go(scene, lastStep() && !answerEl.hidden ? 0 : step, true);
+}
+function stop() { setPlaying(false); startEl.hidden = true; }
+function setHash() { try { history.replaceState(null, "", "#" + (scene + 1)); } catch (e) {} }
+/* one step on, or back, played once; past the last step is the next task */
+function nextStep() {
+  stop();
+  if (!lastStep()) { go(scene, step + 1, true); }
+  else if (scene < SCENES.length - 1) { go(scene + 1, 0, true); setHash(); }
+}
+function prevStep() {
+  stop();
+  if (step > 0) { go(scene, step - 1, true); }
+  else if (scene > 0) { go(scene - 1, SCENES[scene - 1].steps.length - 1, true); setHash(); }
+}
+
+function drawTasks() {
+  tasksEl.innerHTML = SCENES.map(function (s, n) {
+    return '<button type="button" data-task="' + n + '"' + (n === scene ? ' aria-current="true"' : "") +
+      (done[n] ? ' class="done"' : "") + '><span class="n">' + (done[n] && n !== scene ? "&#x2713;" : n + 1) +
+      "</span><span>" + ltr(s.name) + "</span></button>";
+  }).join("");
+}
+function drawQuestion() {
+  var q = QS[scene];
+  qEl.innerHTML = '<p class="meta">کاری ' + (scene + 1) + " لە " + QS.length + " · وانەی " + q.lesson + " · " + q.marks + " نمرە</p>" +
+    "<h2>" + ltr(SCENES[scene].name) + "</h2>" +
+    '<p class="lbl">لە فۆڕمەکەدا:</p><p class="en" dir="ltr" lang="en">' + esc(q.en) + "</p>" +
+    '<p class="lbl">بە کوردی:</p><p class="ku">' + ltr(q.ku) + "</p>";
+}
+function drawHead() {
+  headEl.innerHTML = "کاری " + (scene + 1) + " لە " + QS.length + " · <b>" + ltr(SCENES[scene].name) + "</b>";
+}
+function drawDots() {
+  var n = SCENES[scene].steps.length, html = "";
+  for (var k = 0; k < n; k++) {
+    html += '<button type="button" class="dot' + (k === step ? " on" : (k < step ? " past" : "")) + '" data-step="' + k +
+      '" aria-label="هەنگاوی ' + (k + 1) + '">' + (k + 1) + "</button>";
+  }
+  dotsEl.innerHTML = html;
+}
+function showAnswer() {
+  var q = QS[scene], more = scene < SCENES.length - 1;
+  answerEl.innerHTML = '<span class="ok">&#x2713;</span><div><p class="lbl">وەڵامی ڕاست</p><p class="val">' + esc(q.answer) +
+    '</p><p class="hint">لە فۆڕمەکەدا ئەمە هەڵبژێرە.</p></div>' +
+    (more ? '<button class="btn main" type="button" id="nexttask">کاری داهاتوو &#x2190;</button>'
+          : '<p class="hint">ئەمە دوایین کار بوو. لە میدتێرمدا هەمان هەنگاوەکان دەکەیت، لەسەر فایلێکی تر.</p>');
+  answerEl.hidden = false;
+  if (!done[scene]) {
+    done[scene] = true;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+    drawTasks();
+  }
+}
+/* A task from the list, or the answer's next-task button, plays at once. */
+function openTask(n, autoplay) {
+  stop();
+  if (autoplay) { setPlaying(true); bringIntoView(); }
+  go(n, 0, !!autoplay);
+  setHash();
+}
+
+/* ---- full screen: the browser's, or the whole window where a page cannot
+   have the browser's - an iPhone gives it to videos only. */
+var SVG_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVG_SMALL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function browserFull() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function drawFull(on) {
+  var label = on ? "دەرچوون لە فول سکرین" : "فول سکرین";
+  fullEl.innerHTML = on ? SVG_SMALL : SVG_FULL;
+  fullEl.title = label;
+  fullEl.setAttribute("aria-label", label);
+  fullEl.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function syncFull() {
+  var on = browserFull() === playerEl || playerEl.classList.contains("full");
+  playerEl.classList.toggle("is-full", on);
+  document.documentElement.classList.toggle("noscroll", playerEl.classList.contains("full"));
+  drawFull(on);
+  fit();
+}
+function windowFull() { playerEl.classList.add("full"); syncFull(); }
+function toggleFull() {
+  if (browserFull()) {
+    var out = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    if (out && typeof out.then === "function") { out.then(null, function () {}); }
+    return;
+  }
+  if (playerEl.classList.contains("full")) { playerEl.classList.remove("full"); syncFull(); return; }
+  var ask = playerEl.requestFullscreen || playerEl.webkitRequestFullscreen;
+  if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { windowFull(); return; }
+  try {
+    var p = ask.call(playerEl);
+    if (p && typeof p.then === "function") { p.then(null, windowFull); }
+  } catch (e) { windowFull(); }
+}
+
+tasksEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-task]");
+  if (b) { openTask(Number(b.dataset.task), true); }
+});
+dotsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-step]");
+  if (b) { stop(); go(scene, Number(b.dataset.step), true); }
+});
+answerEl.addEventListener("click", function (e) {
+  if (e.target.closest("#nexttask")) { openTask(scene + 1, true); }
+});
+wrapEl.addEventListener("click", play);          /* the start button, and the screen itself */
+playEl.addEventListener("click", play);
+document.getElementById("next").addEventListener("click", nextStep);
+document.getElementById("prev").addEventListener("click", prevStep);
+document.getElementById("again").addEventListener("click", function () {
+  startEl.hidden = true; setPlaying(true); bringIntoView(); go(scene, 0, true);
+});
+document.getElementById("speed").addEventListener("change", function (e) { speed = Number(e.target.value) || 1; });
+fullEl.addEventListener("click", toggleFull);
+document.addEventListener("fullscreenchange", syncFull);
+document.addEventListener("webkitfullscreenchange", syncFull);
+document.addEventListener("fullscreenerror", windowFull);
+document.addEventListener("webkitfullscreenerror", windowFull);
+/* Space plays or stops; the page reads from the right, so the left arrow is
+   the next step and the right one the step before; F is full screen. */
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) { return; }
+  var t = e.target.tagName;
+  if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA") { return; }
+  if (e.key === "Escape" && playerEl.classList.contains("full")) { toggleFull(); }
+  else if (e.key === " ") { if (t !== "BUTTON") { e.preventDefault(); play(); } }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); nextStep(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); prevStep(); }
+  else if (e.code === "KeyF") { toggleFull(); }
+});
+/* A phone's address bar comes and goes as the page scrolls; only a real
+   change of the window, or of full screen, sizes the screen again. */
+var lastW = 0, lastH = 0;
+window.addEventListener("resize", function () {
+  var w = window.innerWidth, h = window.innerHeight;
+  if (!isFull() && w === lastW && Math.abs(h - lastH) < 120) { return; }
+  lastW = w; lastH = h;
+  fit();
+});
+
+setPlaying(false);
+drawFull(false);
+var first = Math.min(SCENES.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1;
+go(first, 0, false);
+fit();
+lastW = window.innerWidth; lastH = window.innerHeight;
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit, function () {}); }
+
+/* On the student site the page closes for a real paper, with the lesson
+   guide: closed.json beside it says so, the switch the lecturer flips.
+   Opened as a file there is no switch, and it stays open. */
+if (/^https?:$/.test(location.protocol)) {
+  fetch("closed.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (flag) {
+      if (!flag || !flag.closed) { return; }
+      token++;
+      playing = false;
+      document.documentElement.classList.remove("noscroll");
+      document.body.innerHTML = '<div class="wrap shut"><h1>' + esc(flag.message_ku || "لاپەڕەکە لە کاتی تاقیکردنەوەدا داخراوە.") +
+        "</h1><p>" + esc(flag.message_en || "This page is closed during the examination.") + "</p></div>";
+    }, function () {});
+}
+</script>
+</body>
+</html>
