@@ -33,6 +33,9 @@
   --good-wash:  #e3f4ea;
   --task:       #5b3fa8;   /* a lesson's homework, in a box of its own */
   --task-wash:  #f1ecfb;
+  --marks:      #1f5fa6;   /* the midterm's marks by lesson, in a box of its own */
+  --marks-wash: #e8f0fa;
+  --marks-on:   #ffffff;   /* the text on that box's table head */
   --mark:       #e5322d;   /* the numbers on the screenshots */
   --code-bg:    #12303a;
   --code-ink:   #dbe9ee;
@@ -66,6 +69,9 @@
     --good-wash:  #13291e;
     --task:       #b9a3f0;
     --task-wash:  #221c33;
+    --marks:      #8bb8ef;
+    --marks-wash: #15233a;
+    --marks-on:   #0e141a;
     --code-bg:    #0a1a20;
     --code-ink:   #cfe2e8;
     --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
@@ -90,6 +96,9 @@
   --good-wash:  #13291e;
   --task:       #b9a3f0;
   --task-wash:  #221c33;
+  --marks:      #8bb8ef;
+  --marks-wash: #15233a;
+  --marks-on:   #0e141a;
   --code-bg:    #0a1a20;
   --code-ink:   #cfe2e8;
   --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
@@ -681,6 +690,41 @@ bdi.nw { white-space: nowrap; }
 .reader .task-box blockquote { background: var(--surface); }
 .reader .task-box > :last-child { margin-bottom: 0; }
 
+/* the midterm's marks by lesson in the Mock and midterm guide, from
+   "<!-- marks -->" to "<!-- /marks -->" - see render() - in a blue of its
+   own, to catch the eye (the lecturer, 2026-12-01): teal is the page's
+   colour, amber its warnings and the exam day, purple a lesson's homework
+   and green what is done or right, so blue is read as none of them */
+.reader .marks-box {
+  margin: 1.5rem 0;
+  padding: .3rem 1.2rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--marks) 40%, transparent);
+  border-inline-start: 4px solid var(--marks);
+  border-radius: 10px;
+  background: var(--marks-wash);
+}
+.reader .marks-box h3 { margin: .9rem 0 .8rem; color: var(--marks); font-size: 1.12rem; }
+.reader .marks-box .table-wrap { border-radius: 8px; background: var(--surface); }
+.reader .marks-box thead th {
+  border-bottom: 0;
+  background: var(--marks);
+  color: var(--marks-on);
+  font-size: .8rem;
+  white-space: normal;                  /* the last head wraps on a phone */
+}
+.reader .marks-box tbody tr:last-child td {
+  background: color-mix(in srgb, var(--marks) 14%, var(--surface));
+  color: var(--ink);
+}
+.reader .marks-box blockquote { background: var(--surface); border-inline-start-color: var(--marks); }
+.reader .marks-box > :last-child { margin-bottom: 0; }
+/* a phone: less room around the box and its cells, so the table fits
+   without a scroll of its own */
+@media (max-width: 600px) {
+  .reader .marks-box { padding: .2rem .75rem .8rem; }
+  .reader .marks-box th, .reader .marks-box td { padding: .5rem; }
+}
+
 /* --- a list to tick off -------------------------------------------------- */
 .reader ul.checks { padding-inline-start: 0; list-style: none; }
 .reader ul.checks li { margin-bottom: .35rem; }
@@ -1233,6 +1277,21 @@ bdi.nw { white-space: nowrap; }
         i++;
         out.push('<section class="exam-day" id="exam-day">' +
           render(day.join("\n"), headings) + "</section>");
+        continue;
+      }
+
+      /* the midterm's marks by lesson, from "<!-- marks -->" to
+         "<!-- /marks -->": one box in a blue of its own */
+      if (/^<!--\s*marks\s*-->\s*$/.test(line)) {
+        flushPara();
+        i++;
+        var scores = [];
+        while (i < lines.length && !/^<!--\s*\/marks\s*-->\s*$/.test(lines[i])) {
+          scores.push(lines[i]);
+          i++;
+        }
+        i++;
+        out.push('<section class="marks-box">' + render(scores.join("\n"), headings) + "</section>");
         continue;
       }
 

@@ -12,7 +12,8 @@
 | Mock final | 8 | Not counted | Word and PowerPoint |
 | Final | 20 | 40 | Word and PowerPoint |
 
-**The midterm, lesson by lesson:**
+<!-- marks -->
+### 📊 How the midterm's 24 marks are split across the lessons
 
 | Lesson | Tasks | Marks | What to practise |
 |---|---|---|---|
@@ -24,6 +25,7 @@
 
 > 🔑 **Every task is inside the zip file.** Without downloading the file no task can be done, and
 > without **Extract to** only the first one. So lessons 3 and 4 are the key to all 24 marks.
+<!-- /marks -->
 
 [▶ Mock midterm answers, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/mock-midterm-tutorial.html)
 
