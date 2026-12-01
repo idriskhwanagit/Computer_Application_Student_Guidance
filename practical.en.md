@@ -12,6 +12,19 @@
 | Mock final | 8 | Not counted | Word and PowerPoint |
 | Final | 20 | 40 | Word and PowerPoint |
 
+**The midterm, lesson by lesson:**
+
+| Lesson | Tasks | Marks | What to practise |
+|---|---|---|---|
+| 1 | 1 | 2 | Choosing a laptop by the lesson 1 table (Way 5) |
+| 2 | 6 | 12 | Finding your way through folders and opening a file; copying, cutting, deleting and restoring; file extensions (Ways 2, 3 and 4) |
+| 3 | 2 | 4 | Downloading the attachment and reading its name with [[Ctrl+J]]; opening an html page in the browser (Ways 1 and 5) |
+| 4 | 3 | 6 | Opening the zip with **WinRAR** → **Extract to**; counting with [[Ctrl+A]]; the laptop's specifications (Ways 1, 3 and 5) |
+| **In all** | **12** | **24** | 2 marks for each task |
+
+> 🔑 **Every task is inside the zip file.** Without downloading the file no task can be done, and
+> without **Extract to** only the first one. So lessons 3 and 4 are the key to all 24 marks.
+
 [▶ Mock midterm answers, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/mock-midterm-tutorial.html)
 
 > ⚠️ **Every question comes in one of the ways below.** The answer is only in the file, and only
