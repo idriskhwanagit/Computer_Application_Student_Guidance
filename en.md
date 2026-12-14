@@ -502,7 +502,7 @@ https://myaccount.google.com/security
 1. On the password page, click **Forgot password?**.
 2. If you added a phone number or a recovery e-mail, a code comes to you. Type it and choose a new
    password.
-3. If that does not work, go to the office of the institute that gave you the account.
+3. If that does not work, go to the institute's Moodle and ICTS office.
 
 > Whether you can reset the password yourself depends on the university's settings, not on you.
 

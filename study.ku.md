@@ -320,7 +320,7 @@
 
 > **Answer:**
 > 
-> The office of the institute that gave the account
+> The institute's Moodle and ICTS office
 > 
 > ئەکاونتی زانکۆ لە لایەن زانکۆوە بەڕێوە دەبرێت.
 

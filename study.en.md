@@ -315,7 +315,7 @@
 
 > **Answer:**
 > 
-> The office of the institute that gave the account
+> The institute's Moodle and ICTS office
 > 
 > A university account is managed by the university.
 
