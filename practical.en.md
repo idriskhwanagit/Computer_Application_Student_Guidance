@@ -30,10 +30,10 @@
 [▶ Mock midterm answers, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/mock-midterm-tutorial.html)
 
 > ⚠️ **Every question comes in one of the ways below.** The answer is only in the file, and only
-> shows once you do the task. In the quizzes and the final each group and each version has a file of
-> its own, and so does a quiz's make-up: the same tasks, with other answers. So in those papers a
-> friend's answer from another group or another version is no help to you. The midterm is one file for
-> everyone, since both groups sit it together, and so are the two mocks, since they are not marked.
+> shows once you do the task. In the quizzes each group has a file of its own, and so does a quiz's
+> make-up: the same tasks, with other answers. So in a quiz a friend's answer from another group is no
+> help to you. The midterm and the final are one paper for everyone, since both groups sit them
+> together, and the two mocks are one file each, since they are not marked.
 
 > 💻 **On a laptop only** — they cannot be done on a phone.
 
