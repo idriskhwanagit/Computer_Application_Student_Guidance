@@ -70,7 +70,8 @@ university account.
 **2.** When the teacher says so, open the e-mail in the university Gmail: open the form's link and
 download the attached file.
 
-**3.** Do the tasks in order, and tick what you see.
+**3.** Do the tasks in order, and tick what you see. Open a zip file with **WinRAR** → **Extract to**,
+not **Extract Here**.
 
 **4.** Before the closing time written at the top of the form, press **Submit**.
 
