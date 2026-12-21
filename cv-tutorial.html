@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سی ڤییەکەت لە Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* ---------------------------------------------------------------------------
+   Lesson 5's CV, played step by step: written by docs/cv_tutorial.py from
+   this template and the sample CV's facts. Edit this file, not the page it
+   writes. The page around the screen is the student guide's, as the mock
+   midterm's tutorial is; the screen inside is Word as it looks, light,
+   whatever the page's theme.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper:      #f7f9fb;
+  --surface:    #ffffff;
+  --surface-2:  #eef2f6;
+  --ink:        #16202b;
+  --ink-soft:   #4a5a6b;
+  --ink-faint:  #7d8b99;
+  --rule:       #dde5ec;
+  --accent:     #0d6e6e;
+  --accent-ink: #0a5757;
+  --accent-wash:#e2f1f0;
+  --warn:       #9c5410;
+  --warn-wash:  #fbf1e3;
+  --good:       #1d7a4c;
+  --good-wash:  #e3f4ea;
+  --shadow:     0 1px 2px rgba(18, 40, 56, .06), 0 8px 24px -16px rgba(18, 40, 56, .35);
+  --f-ui:   "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --f-la:   "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0e141a;
+    --surface:    #151d25;
+    --surface-2:  #1c262f;
+    --ink:        #e4ecf2;
+    --ink-soft:   #a6b4c1;
+    --ink-faint:  #7d8b99;
+    --rule:       #25313c;
+    --accent:     #56c4bd;
+    --accent-ink: #7ad6cf;
+    --accent-wash:#122e30;
+    --warn:       #e0a464;
+    --warn-wash:  #2c2317;
+    --good:       #6fd3a0;
+    --good-wash:  #13291e;
+    --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0e141a;
+  --surface:    #151d25;
+  --surface-2:  #1c262f;
+  --ink:        #e4ecf2;
+  --ink-soft:   #a6b4c1;
+  --ink-faint:  #7d8b99;
+  --rule:       #25313c;
+  --accent:     #56c4bd;
+  --accent-ink: #7ad6cf;
+  --accent-wash:#122e30;
+  --warn:       #e0a464;
+  --warn-wash:  #2c2317;
+  --good:       #6fd3a0;
+  --good-wash:  #13291e;
+  --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-ui);
+       line-height: 1.75; font-size: 16px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 6px 16px 56px; }
+header.wrap { padding-top: 22px; padding-bottom: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header .kicker { margin: 0; color: var(--accent); font-weight: 700; font-size: .9rem; }
+header h1 { margin: .15rem 0 .5rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); line-height: 1.35; }
+header .lede { margin: 0 0 .6rem; color: var(--ink-soft); max-width: 80ch; }
+.note { margin: 0; background: var(--accent-wash); border-inline-start: 4px solid var(--accent);
+        padding: .65rem .95rem; border-radius: 8px; max-width: 80ch; }
+.how { margin: 0 0 1.1rem; color: var(--ink-faint); font-size: .92rem; }
+
+.tasks-h { margin: 1.6rem 0 0; font-size: 1.05rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .45rem;
+         margin: .55rem 0 0; }
+.tasks button { display: flex; align-items: center; gap: .55rem; text-align: start; min-height: 44px;
+                padding: .4rem .6rem; border: 1px solid var(--rule); border-radius: 10px;
+                background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem;
+                line-height: 1.4; cursor: pointer; }
+.tasks button:hover { border-color: var(--accent); }
+.tasks .n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid;
+            place-items: center; background: var(--surface-2); font-weight: 700; font-size: .85rem; }
+.tasks button[aria-current="true"] { border-color: var(--accent); background: var(--accent-wash); }
+.tasks button[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+.tasks button.done .n { background: var(--good-wash); color: var(--good); }
+.tasks button.done[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+
+.q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+     padding: .9rem 1.1rem 1rem; box-shadow: var(--shadow); }
+.q .meta { margin: 0; color: var(--ink-faint); font-size: .85rem; }
+.q h2 { margin: .1rem 0 .4rem; font-size: 1.25rem; }
+.q .ku { margin: 0; }
+
+/* ---- the player: the screen with its bar of buttons, then the head and the
+   line that says what to do - under the screen, or beside it when that makes
+   the screen bigger. fit() sets --sw and --sh, the size of the screen. */
+.player { --sw: min(960px, calc(100vw - 32px)); --sh: calc(var(--sw) * .625); --side: 360px;
+          display: grid; grid-template-columns: var(--sw);
+          justify-content: center; align-items: start; margin: 14px 0 12px; padding: 0 16px; }
+.p-side { display: contents; }
+.p-head { order: 1; margin: 0 0 8px; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.p-head b { color: var(--ink); font-size: 1.05rem; }
+.p-screen { order: 2; width: var(--sw); overflow: hidden; border-radius: 10px; background: #16202b;
+            box-shadow: var(--shadow); }
+.player.side { grid-template-columns: var(--sw) var(--side); column-gap: 16px; }
+.player.side .p-screen { order: 1; }
+.player.side .p-side { order: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player.side .p-head, .player.side .caption, .player.side .answer { margin: 0; }
+.stagewrap { position: relative; width: var(--sw); height: var(--sh); direction: ltr; overflow: hidden; cursor: pointer; }
+.start { position: absolute; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center;
+         gap: .5rem; border: 0; background: rgba(8, 18, 28, .42); color: #fff;
+         font: 700 1.05rem var(--f-ui); cursor: pointer; }
+.start .disc { width: 76px; height: 76px; border-radius: 50%; background: #0d6e6e; display: grid;
+               place-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .35); }
+.start .disc svg { width: 30px; height: 30px; margin-left: 5px; }
+.start[hidden] { display: none; }
+
+.caption { order: 3; display: flex; gap: .75rem; align-items: flex-start; min-height: 4.4em; margin: 10px 0 0;
+           background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+           padding: .7rem 1rem; font-size: 1.08rem; line-height: 1.8; }
+.caption .sn { flex: none; width: 1.9rem; height: 1.9rem; margin-top: .15rem; border-radius: 50%;
+               display: grid; place-items: center; background: var(--accent); color: var(--surface);
+               font-weight: 700; font-size: .9rem; line-height: 1; }
+
+/* the bar under the screen, dark as a video player's, in both themes. The
+   page reads from the right, so previous is on the right and next on the left */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 8px; color: #fff; }
+.pb { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 40px; min-height: 40px;
+      padding: 0 .7rem; border: 0; border-radius: 8px; background: transparent; color: #fff;
+      font: 500 .92rem/1 var(--f-ui); cursor: pointer; }
+.pb:hover { background: rgba(255, 255, 255, .13); }
+.pb.main { padding: 0 .95rem; background: #0d6e6e; font-weight: 700; }
+.pb.main:hover { background: #108080; }
+.pb svg { width: 16px; height: 16px; flex: none; }
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 auto; }
+.dot { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
+       background: transparent; color: #d5dee6; font: 500 .8rem var(--f-ui); cursor: pointer; }
+.dot:hover { border-color: #fff; }
+.dot.past { background: rgba(255, 255, 255, .16); }
+.dot.on { background: #fff; border-color: #fff; color: #16202b; font-weight: 700; }
+.speed { display: inline-flex; align-items: center; gap: .35rem; color: #c9d4de; font-size: .85rem; }
+.speed select { min-height: 34px; padding: 0 .35rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px;
+                background: #223040; color: #fff; font: inherit; }
+.bar :focus-visible { outline-color: #7ad6cf; }
+.player.narrow .bar { gap: 4px; padding: 6px; }
+.player.narrow .pb:not(.main) .lb, .player.narrow .speed .lb { display: none; }
+.player.narrow .pb:not(.main) { padding: 0; }
+.player.narrow .pb.main { padding: 0 .7rem; }
+.player.narrow .steps { order: -1; flex-basis: 100%; margin: 0 0 2px; gap: 5px; }
+.player.narrow .dot { width: 30px; height: 30px; }
+.player.narrow #again { margin-inline-start: auto; }
+
+.player.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 12px; overflow: auto;
+                  align-content: center; background: #0b1117; }
+.player.is-full .p-head { color: #b9c6d2; }
+.player.is-full .p-head b { color: #fff; }
+html.noscroll, html.noscroll body { overflow: hidden; }
+
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .95rem;
+       border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink);
+       font: inherit; font-size: .95rem; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+
+.answer { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 10px;
+          background: var(--good-wash); border: 1px solid var(--good); border-radius: 12px; padding: .8rem 1.1rem; }
+.answer[hidden] { display: none; }
+.answer .ok { width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+              background: var(--good); color: var(--surface); font-weight: 700; font-size: 1.2rem; }
+.answer .hint { margin: 0; font-size: .95rem; }
+.answer .btn { margin-inline-start: auto; }
+
+.shut { padding-top: 18vh; text-align: center; }
+.shut h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+.shut p { color: var(--ink-soft); direction: ltr; }
+footer { margin-top: 2.2rem; color: var(--ink-faint); font-size: .85rem; border-top: 1px solid var(--rule);
+         padding-top: .8rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .caption { font-size: 1rem; }
+  .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 520px) {
+  header.wrap { padding-top: 10px; }
+  header .kicker { font-size: .8rem; }
+  header h1 { margin: 0 0 .35rem; font-size: 1.25rem; }
+  header .lede { display: none; }
+  .note { padding: .45rem .8rem; font-size: .85rem; line-height: 1.6; }
+}
+
+/* ---- the screen: drawn at 960 x 600 and scaled to the page ------------- */
+.stage { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0;
+         overflow: hidden; direction: ltr; text-align: left;
+         font: 12.5px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: #1b1b1b; background: #1d4f9c; -webkit-user-select: none; user-select: none; }
+#screen { position: absolute; inset: 0; }
+.desk { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(70% 80% at 62% 108%, #b9d6ff 0%, #5b97f0 26%, #2a64c9 52%, #163f8f 76%, #0e2b66 100%); }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center;
+           justify-content: center; gap: 4px; background: rgba(238, 242, 248, .96); border-top: 1px solid #cfd6df; z-index: 15; }
+.tb { width: 38px; height: 36px; border-radius: 6px; display: grid; place-items: center; position: relative; }
+.tb svg { width: 22px; height: 22px; display: block; }
+.tb.on { background: rgba(255, 255, 255, .75); }
+.tb.on::after { content: ""; position: absolute; bottom: 2px; left: 15px; width: 8px; height: 3px;
+                border-radius: 2px; background: #0067c0; }
+.tray { position: absolute; right: 10px; top: 4px; display: flex; align-items: center; gap: 10px; }
+.lang { min-width: 34px; padding: 2px 5px; border-radius: 4px; font-size: 11.5px; font-weight: 600; text-align: center; }
+.clock { font-size: 11.5px; text-align: right; line-height: 1.35; }
+
+.win { position: absolute; display: flex; flex-direction: column; overflow: hidden; background: #fff; }
+.win.max { left: 0; top: 0; width: 960px; height: 556px; }
+.ctl { width: 44px; align-self: stretch; display: grid; place-items: center; font-size: 12px; }
+
+/* Word */
+.wd-title { height: 30px; flex: none; display: flex; align-items: center; gap: 10px; padding-left: 10px;
+            background: #2b579a; color: #fff; font-size: 12px; white-space: nowrap; }
+.wd-title .auto { display: flex; align-items: center; gap: 6px; opacity: .95; }
+.wd-title .sw { width: 30px; height: 14px; border: 1.3px solid #fff; border-radius: 8px; position: relative; }
+.wd-title .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.wd-title .qa { display: flex; gap: 8px; opacity: .95; }
+.wd-title .qa svg { width: 15px; height: 15px; display: block; }
+.wd-title .name { margin-left: 70px; font-size: 12.5px; padding: 1px 4px; border-radius: 3px; }
+.wd-title .find { margin-left: 22px; width: 250px; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+                  border-radius: 4px; background: rgba(255, 255, 255, .28); color: #fff; font-size: 11.5px; }
+.wd-title .sp { flex: 1; }
+.wd-title .ctl { color: #fff; }
+.wd-tabs { height: 28px; flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 6px; background: #f3f2f1; font-size: 12.5px; }
+.wd-tabs span { padding: 4px 9px 5px; border-radius: 3px 3px 0 0; }
+.wd-tabs .on { color: #2b579a; font-weight: 600; box-shadow: inset 0 -3px 0 #2b579a; }
+.wd-tabs .file { color: #1b1b1b; }
+.wd-tabs .file.hot { background: #2b579a; color: #fff; }
+.wd-rb { height: 92px; flex: none; display: flex; background: #f3f2f1; border-bottom: 1px solid #dad8d6; padding: 4px 4px 0; }
+.grp { position: relative; display: flex; flex-direction: column; padding: 2px 8px 0; border-right: 1px solid #dad8d6; }
+.grp .gl { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; color: #555; font-size: 11px; }
+.row { display: flex; align-items: center; gap: 3px; height: 28px; }
+.paste { width: 46px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; padding-top: 2px; }
+.paste svg { width: 30px; height: 32px; display: block; }
+.box { height: 22px; display: flex; align-items: center; background: #fff; border: 1px solid #c8c6c4; border-radius: 2px; font-size: 12px; }
+.box .v { flex: 1; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+.box .dd { width: 16px; height: 100%; display: grid; place-items: center; border-left: 1px solid transparent; color: #444; font-size: 9px; }
+.box.hot { border-color: #2b579a; }
+.box.hot .dd { background: #c7e0f4; border-left-color: #c8c6c4; }
+.b { min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 2px; font-size: 13.5px; color: #222; }
+.b svg { width: 16px; height: 16px; display: block; }
+.b.on { background: #c8c6c4; }
+.b.hot { background: #c7e0f4; }
+.split { display: flex; align-items: center; border-radius: 2px; }
+.split .dd { width: 12px; height: 24px; display: grid; place-items: center; font-size: 8px; color: #444; }
+.split.hot { background: #c7e0f4; }
+.bsep { width: 1px; height: 18px; margin: 0 3px; background: #d0cecc; }
+.styles { display: flex; gap: 4px; padding-top: 4px; }
+.style { width: 84px; height: 54px; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px;
+         background: #fff; border: 1px solid #e1dfdd; font: 14px Cambria, Georgia, serif; }
+.style.on { border-color: #2b579a; }
+.style.h1 { color: #2f5496; font: 17px "Calibri Light", Calibri, sans-serif; }
+
+.wd-doc { flex: 1; position: relative; overflow: hidden; background: #e8e8e8; }
+.wd-page { position: absolute; left: 50%; top: 14px; width: 680px; min-height: 962px; margin-left: -340px;
+           background: #fff; box-shadow: 0 0 0 1px #d6d6d6, 0 2px 6px rgba(0, 0, 0, .12); transition: transform .35s ease; }
+.dp { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp .lnk { color: var(--link); text-decoration: underline; }
+.hl { background: #c9d9ef; }
+.caret { display: inline-block; width: 1.5px; height: 1.15em; margin: 0 1px; vertical-align: -.2em; background: #000;
+         animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.wd-status { height: 22px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 12px; background: #f3f2f1;
+             border-top: 1px solid #e1dfdd; color: #333; font-size: 11.5px; }
+.wd-status .r { margin-left: auto; display: flex; gap: 22px; }
+
+/* the Word start screen and File */
+.ws { flex: 1; display: flex; min-height: 0; }
+.ws-side { width: 170px; flex: none; padding: 14px 0; background: #2b579a; color: #fff; }
+.ws-side .t { padding: 0 18px 16px; font-size: 20px; font-weight: 600; }
+.ws-side .i { padding: 9px 18px; font-size: 13px; }
+.ws-side .i.on { background: rgba(255, 255, 255, .18); }
+.ws-main { flex: 1; padding: 22px 30px; background: #fff; }
+.ws-main h2 { margin: 0 0 18px; font: 400 26px "Segoe UI", system-ui, sans-serif; }
+.tiles { display: flex; gap: 18px; }
+.tile { width: 118px; text-align: center; font-size: 12px; padding: 3px; border-radius: 3px; }
+.tile .pg { height: 150px; margin-bottom: 6px; background: #fff; border: 1px solid #c8c6c4; }
+.tile .pg.blue { background: linear-gradient(#2b579a 0 40%, #fff 40%); }
+.bs-main { flex: 1; padding: 22px 30px; background: #fff; }
+.bs-main h2 { margin: 0 0 16px; font: 400 28px "Segoe UI", system-ui, sans-serif; }
+.places { display: flex; flex-direction: column; gap: 4px; width: 300px; }
+.place { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 3px; font-size: 13.5px; }
+.place svg { width: 26px; height: 26px; display: block; }
+.place.hot { background: #dbe7f5; }
+
+/* the Save As window of Windows */
+.dlg { position: absolute; left: 150px; top: 62px; z-index: 20; width: 660px; height: 420px; display: flex; flex-direction: column;
+       background: #fff; border: 1px solid #9aa4ae; box-shadow: 0 18px 50px rgba(0, 0, 0, .38); }
+.dlg-t { height: 30px; flex: none; display: flex; align-items: center; padding-left: 12px; font-size: 12px; }
+.dlg-t .sp { flex: 1; }
+.dlg-bar { height: 34px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.dlg-bar .addr { flex: 1; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; font-size: 12px; }
+.dlg-bar .srch { width: 170px; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; color: #777; font-size: 12px; }
+.dlg-main { flex: 1; display: flex; min-height: 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.dlg-nav { width: 150px; flex: none; padding: 6px 0; border-right: 1px solid #eee; font-size: 12px; }
+.dlg-nav div { display: flex; align-items: center; gap: 8px; padding: 4px 12px; }
+.dlg-nav svg { width: 15px; height: 15px; display: block; }
+.dlg-nav .on { background: #cce8ff; }
+.dlg-list { flex: 1; padding: 6px 10px; font-size: 12px; color: #444; }
+.dlg-list .hd { display: flex; padding: 2px 0 6px; color: #4d6082; border-bottom: 1px solid #eee; }
+.dlg-list .hd span { width: 200px; }
+.dlg-list .none { padding-top: 22px; text-align: center; color: #6b6b6b; }
+.dlg-f { flex: none; padding: 8px 12px 10px; font-size: 12px; }
+.fld { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fld label { width: 86px; text-align: right; }
+.fld .in { flex: 1; height: 24px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #7a7a7a; background: #fff; }
+.fld .in .val { white-space: pre; }
+.fld .in.sel { justify-content: space-between; }
+.fld .in.hot { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.opts { display: flex; gap: 26px; margin: 4px 0 2px 96px; color: #333; }
+.opts .ck { display: inline-grid; place-items: center; width: 13px; height: 13px; margin-right: 5px; border: 1px solid #333;
+            font-size: 10px; line-height: 1; vertical-align: -2px; }
+.dlg-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.dlg-b span { min-width: 84px; padding: 4px 12px; text-align: center; border: 1px solid #adadad; background: #e1e1e1; }
+.dlg-b .main { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+
+/* menus: placed under what opens them after drawing */
+.menu { position: absolute; z-index: 25; min-width: 150px; padding: 4px 0; background: #fff;
+        border: 1px solid #c8c6c4; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); font-size: 12.5px; }
+.mh { padding: 5px 10px 3px; color: #2b579a; font-weight: 600; font-size: 11.5px; background: #f3f2f1; }
+.mi { height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 10px; white-space: nowrap; }
+.mi .g { width: 14px; flex: none; color: #333; text-align: center; }
+.mi.hot { background: #c7e0f4; }
+.msep { height: 1px; margin: 4px 0; background: #e1dfdd; }
+.sizes .mi { height: 21px; padding-left: 12px; }
+.pal { padding: 2px 8px 6px; }
+.pal .rw { display: flex; gap: 4px; margin-top: 3px; }
+.pal .rw.first { margin-bottom: 4px; }
+.pal .s { width: 16px; height: 16px; border: 1px solid rgba(0, 0, 0, .18); position: relative; }
+.pal .s.hot { outline: 2px solid #f29436; outline-offset: 0; }
+.pal .tipc { position: absolute; left: 6px; top: 22px; z-index: 2; padding: 2px 8px; background: #fff; border: 1px solid #c8c6c4;
+             box-shadow: 0 2px 6px rgba(0, 0, 0, .2); white-space: nowrap; font-size: 11.5px; }
+
+/* Start */
+.startm { position: absolute; left: 50%; bottom: 52px; z-index: 18; width: 540px; height: 470px; margin-left: -270px;
+          padding: 22px 30px; background: rgba(243, 245, 249, .97); border: 1px solid #d0d6de; border-radius: 10px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.startm .find { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 16px;
+                background: #fff; border: 1px solid #d6dbe1; color: #6b6b6b; }
+.startm .find svg { width: 14px; height: 14px; }
+.startm h4 { margin: 20px 0 10px; font-size: 13px; }
+.apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 4px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 6px; font-size: 11.5px; }
+.app .ai { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; color: #fff; font: 700 17px "Segoe UI", sans-serif; }
+
+/* Edge, with the PDF */
+.edge .ch-strip { height: 36px; flex: none; display: flex; align-items: flex-end; padding-left: 8px; background: #e3e6ea; }
+.edge .tab { height: 30px; width: 230px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff;
+             border-radius: 8px 8px 0 0; font-size: 12px; }
+.edge .tab .pdf { width: 16px; height: 16px; border-radius: 2px; background: #c4314b; color: #fff; display: grid; place-items: center; font-size: 7px; font-weight: 700; }
+.edge .omni { height: 36px; flex: none; display: flex; align-items: center; padding: 0 12px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+.edge .omni span { flex: 1; height: 26px; display: flex; align-items: center; padding: 0 12px; border-radius: 13px; background: #eef1f5; font-size: 12px; }
+.edge .tools { height: 32px; flex: none; display: flex; align-items: center; justify-content: center; gap: 22px; background: #fff;
+               border-bottom: 1px solid #e3e6ea; font-size: 12px; color: #444; }
+.edge .pdfbody { flex: 1; position: relative; overflow: hidden; background: #e9e9ea; }
+/* with the check beside it, the page moves to the left */
+.edge.checking .pdfpage { left: 27%; }
+.edge .pdfpage { position: absolute; left: 50%; top: 12px; width: 680px; min-height: 962px; margin-left: -340px; background: #fff;
+                 box-shadow: 0 1px 6px rgba(0, 0, 0, .2); transform: scale(.43); transform-origin: 50% 0; }
+
+/* the check at the end */
+.panel { position: absolute; left: 71%; top: 46%; z-index: 30; width: 500px; transform: translate(-50%, -50%);
+         padding: 18px 22px 14px; background: #fff; border-radius: 12px; box-shadow: 0 18px 54px rgba(0, 0, 0, .4);
+         direction: rtl; text-align: right; font: 14px/1.6 "Vazirmatn", "Segoe UI", Tahoma, sans-serif; color: #16202b; }
+.panel h3 { margin: 0 0 8px; font-size: 17px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { padding: 6px 10px; border-bottom: 1px solid #e6e9ee; text-align: right; }
+.panel th { color: #4a5a6b; font-weight: 500; font-size: 13px; }
+.panel .ok { color: #1d7a4c; font-weight: 700; }
+.panel .m { white-space: nowrap; font-weight: 700; }
+
+.ring { border-radius: 4px; box-shadow: 0 0 0 3px #e5322d, 0 0 0 7px rgba(229, 50, 45, .25) !important;
+        animation: ring 1.4s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 3px #e5322d, 0 0 0 12px rgba(229, 50, 45, .06) !important; } }
+
+#cursor { position: absolute; left: 520px; top: 330px; z-index: 50; width: 22px; height: 30px; pointer-events: none;
+          transition-property: left, top; transition-duration: .8s; transition-timing-function: cubic-bezier(.45, .05, .25, 1); }
+#cursor svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.ripple { position: absolute; z-index: 49; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+          border: 3px solid #0d6e6e; pointer-events: none; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(3.4); opacity: 0; } }
+.tip { position: absolute; z-index: 51; padding: 2px 11px; border-radius: 12px; background: #16202b; color: #fff;
+       direction: rtl; white-space: nowrap; pointer-events: none; font: 500 13px/1.7 "Vazirmatn", "Segoe UI", sans-serif;
+       animation: tip 1.3s ease-out forwards; }
+@keyframes tip { 0% { opacity: 0; transform: translateY(4px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+#keys { position: absolute; left: 50%; bottom: 64px; z-index: 52; display: flex; align-items: center; gap: 8px;
+        transform: translateX(-50%); pointer-events: none; }
+#keys[hidden] { display: none; }
+.key { min-width: 48px; height: 44px; display: grid; place-items: center; padding: 0 14px; background: #fff;
+       border: 1px solid #b9bec5; border-bottom-width: 5px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+       font: 600 17px "Segoe UI", Arial, sans-serif; color: #1b1b1b; transition: transform .12s, border-bottom-width .12s; }
+.key.down { transform: translateY(3px); border-bottom-width: 2px; }
+#keys .plus { color: #fff; font: 700 20px "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor, .wd-page { transition: none; }
+  .ring, .tip, .ripple, .caret { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">قۆناغی یەکەم · <bdi dir="ltr">Computer Application</bdi> · وانەی 5</p>
+  <h1>سی ڤییەکەت لە Word، هەنگاو بە هەنگاو</h1>
+  <p class="lede">سی ڤییەکی سادە و ڕێکوپێک لەسەر شاشەیەکی Word دروست دەکرێت، هەنگاو بە هەنگاو و بە کوردی. تەنها ئەو
+    شتانە بەکار دێن کە لە وانەی 5 فێریان دەبیت.</p>
+  <p class="note"><b>تێبینی:</b> ئەمە سی ڤی قوتابییەکی خەیاڵییە. لە سی ڤییەکەی خۆتدا ناو و ژمارە و ئیمەیل و
+    خوێندن و توانای خۆت بنووسە، و هەمان هەنگاوەکان بکە.</p>
+</header>
+
+<section class="player" id="player" aria-label="فێرکارییەکە">
+  <div class="p-screen">
+    <div class="stagewrap" id="wrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div id="screen"></div>
+        <div id="cursor"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 2 L2 24.5 L7.6 19.2 L11.6 28.2 L15.4 26.6 L11.5 17.7 L19.2 17.7 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div id="keys" hidden></div>
+      </div>
+      <button class="start" id="start" type="button">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg></span>
+        <span>دەستپێکردن</span>
+      </button>
+    </div>
+    <div class="bar" id="bar">
+      <button class="pb" id="prev" type="button" title="هەنگاوی پێشوو" aria-label="هەنگاوی پێشوو"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lb">پێشوو</span></button>
+      <button class="pb main" id="play" type="button"></button>
+      <button class="pb" id="next" type="button" title="هەنگاوی دواتر" aria-label="هەنگاوی دواتر"><span class="lb">دواتر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="steps" id="dots" aria-label="هەنگاوەکان"></div>
+      <button class="pb" id="again" type="button" title="دووبارە لە سەرەتاوە" aria-label="دووبارە"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 1.4v3.3H9.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="speed"><span class="lb">خێرایی</span>
+        <select id="speed" aria-label="خێرایی">
+          <option value="1.6">هێواش</option>
+          <option value="1" selected>ئاسایی</option>
+          <option value="0.65">خێرا</option>
+        </select>
+      </label>
+      <button class="pb" id="full" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="p-side">
+    <p class="p-head" id="phead"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <section class="answer" id="answer" aria-live="polite" hidden></section>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="how">کلیک لەسەر شاشەکە، یان کلیلی <bdi dir="ltr">Space</bdi>، لێدەدات یان دەوەستێنێت. کلیلی ← هەنگاوی
+    دواترە و کلیلی → هەنگاوی پێشوو. لە مۆبایل، مۆبایلەکە بە پاڵ بگرە.</p>
+  <section class="q" id="q"></section>
+  <h2 class="tasks-h">هەموو هەنگاوەکان</h2>
+  <nav class="tasks" id="tasks" aria-label="هەنگاوەکان"></nav>
+  <footer>قۆناغی یەکەمی <bdi dir="ltr">Computer Application</bdi> — ئامادەکردنی مامۆستا ادریس قادر</footer>
+</div>
+
+<script>
+"use strict";
+var D = {"cv": {"name_en": "Rebin Kamal Aziz", "name_ku": "ڕێبین کەمال عەزیز", "phone": "0750 000 0000", "email": "name.surname@epu.edu.iq", "education": ["Erbil Polytechnic University, first stage, 2026-2027", "Secondary school certificate, 2026"], "skills": ["Windows, Word and PowerPoint", "Typing in Kurdish and English", "Languages: Kurdish, Arabic and English"]}, "contact": "Phone: 0750 000 0000 | E-mail: name.surname@epu.edu.iq", "paras": [["name", "Rebin Kamal Aziz"], ["kurdish", "ڕێبین کەمال عەزیز"], ["contact", "Phone: 0750 000 0000 | E-mail: name.surname@epu.edu.iq"], ["blank", ""], ["heading", "EDUCATION"], ["body", "Erbil Polytechnic University, first stage, 2026-2027"], ["body", "Secondary school certificate, 2026"], ["blank", ""], ["heading", "SKILLS"], ["body", "Windows, Word and PowerPoint"], ["body", "Typing in Kurdish and English"], ["body", "Languages: Kurdish, Arabic and English"]], "font": "Segoe UI", "sizes": {"body": 11, "name": 26, "kurdish": 16, "heading": 14}, "spacing": 1.5, "dark_blue": "#002060", "blue": "#0070C0", "link": "#0563C1"};
+var W = 960, H = 600, TB = 44;
+/* the drawn page: A4, 595 points wide, at 680 pixels, with 1 inch margins */
+var K = 680 / 595, MARGIN = Math.round(72 * K), PAGE_TOP = 14;
+var TEXTS = D.paras.map(function (p) { return p[1]; });
+var KINDS = D.paras.map(function (p) { return p[0]; });
+var SEGOE = D.font, SIZES = D.sizes;
+document.documentElement.style.setProperty("--link", D.link);
+
+/* ---- text ---------------------------------------------------------------
+   A Kurdish line with English inside: {...} is one English piece, and any
+   other run of Latin letters is found and kept left to right. */
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+var LATIN = /(?:\d+(?:\.\d+)?\s)?[A-Za-z@"](?:[\w@.+\-"\\\/:|]|\s(?=[A-Za-z0-9@"]))*/g;
+function autoLtr(s) {
+  var out = "", last = 0, m;
+  LATIN.lastIndex = 0;
+  while ((m = LATIN.exec(s))) {
+    var word = m[0].replace(/[.:,;]+$/, "");
+    out += esc(s.slice(last, m.index)) + '<bdi dir="ltr">' + esc(word) + "</bdi>";
+    last = m.index + word.length;
+    LATIN.lastIndex = last;
+  }
+  return out + esc(s.slice(last));
+}
+function ltr(t) {
+  return String(t).split(/(\{[^}]*\})/).map(function (part) {
+    return /^\{[^}]*\}$/.test(part) ? '<bdi dir="ltr">' + esc(part.slice(1, -1)) + "</bdi>" : autoLtr(part);
+  }).join("");
+}
+
+/* ---- pictures ---------------------------------------------------------- */
+var SVG = {
+  start: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#0f6cbd"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#4aa0e6"/></svg>',
+  search: '<svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#444" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#444" stroke-width="1.6"/></svg>',
+  searchW: '<svg viewBox="0 0 16 16" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#fff" stroke-width="1.6"/></svg>',
+  folder: '<svg viewBox="0 0 48 40"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h12.2l3.6 4.4h21.2A2.5 2.5 0 0 1 45 10.9v22.6a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#e0a100"/><path d="M3 13.5A2.5 2.5 0 0 1 5.5 11h37a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#ffca3a"/></svg>',
+  word: '<svg viewBox="0 0 24 24"><rect x="5" y="2" width="17" height="20" rx="2" fill="#41a5ee"/><rect x="5" y="2" width="17" height="7" rx="2" fill="#2b7cd3"/><rect x="2" y="6" width="12" height="12" rx="1.5" fill="#185abd"/><path d="M4.4 9h1.5l1 4.2L8 9h1.3l1.1 4.2 1-4.2H12.8l-1.7 6H9.7L8.6 11l-1 4H6.1z" fill="#fff"/></svg>',
+  edge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1e8cd4"/><path d="M5 14c1-5 6-8 11-6 3 1.3 4 4 3 6H9c.3 2.6 3.6 4 7 2.6-3 3.4-10.3 2.6-11-2.6z" fill="#3fd17c"/></svg>',
+  save: '<svg viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="5" y="2.5" width="5" height="3.5" fill="none" stroke="#fff" stroke-width="1.1"/><rect x="4.5" y="9" width="7" height="4.5" fill="none" stroke="#fff" stroke-width="1.1"/></svg>',
+  undo: '<svg viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2.5 7H10a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="#fff" stroke-width="1.2"/></svg>',
+  paste: '<svg viewBox="0 0 30 32"><rect x="3" y="4" width="18" height="24" rx="2" fill="#d6a253"/><rect x="8" y="1.5" width="8" height="5" rx="1.2" fill="#666"/><rect x="11" y="11" width="17" height="19" rx="1" fill="#fff" stroke="#777"/><g stroke="#888"><line x1="14" y1="17" x2="25" y2="17"/><line x1="14" y1="21" x2="25" y2="21"/><line x1="14" y1="25" x2="22" y2="25"/></g></svg>',
+  ltrB: '<svg viewBox="0 0 16 16"><path d="M8.5 2v11M11 2v11M8.5 2H7a2.5 2.5 0 0 0 0 5h1.5M7 2h6" fill="none" stroke="#222" stroke-width="1.1"/><path d="M1.5 11h4.5M4.5 9.5 6.3 11l-1.8 1.5" fill="none" stroke="#222" stroke-width="1.1"/></svg>',
+  rtlB: '<svg viewBox="0 0 16 16"><path d="M5.5 2v11M8 2v11M5.5 2H4a2.5 2.5 0 0 0 0 5h1.5M4 2h6" fill="none" stroke="#222" stroke-width="1.1"/><path d="M14.5 11H10M11.5 9.5 9.7 11l1.8 1.5" fill="none" stroke="#222" stroke-width="1.1"/></svg>',
+  alL: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="10" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="10" y2="12.5"/></g></svg>',
+  alC: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="4" y1="6.5" x2="12" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="4" y1="12.5" x2="12" y2="12.5"/></g></svg>',
+  alR: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="6" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="6" y1="12.5" x2="14" y2="12.5"/></g></svg>',
+  alJ: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="14" y2="12.5"/></g></svg>',
+  ls: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="7" y1="3.5" x2="14" y2="3.5"/><line x1="7" y1="6.5" x2="14" y2="6.5"/><line x1="7" y1="9.5" x2="14" y2="9.5"/><line x1="7" y1="12.5" x2="14" y2="12.5"/></g><path d="M3.5 2v12M2 4l1.5-2L5 4M2 12l1.5 2L5 12" fill="none" stroke="#2b579a" stroke-width="1.1"/></svg>',
+  bul: '<svg viewBox="0 0 16 16"><g fill="#222"><circle cx="3" cy="4" r="1.2"/><circle cx="3" cy="8" r="1.2"/><circle cx="3" cy="12" r="1.2"/></g><g stroke="#222" stroke-width="1.1"><line x1="6" y1="4" x2="14" y2="4"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/></g></svg>',
+  num: '<svg viewBox="0 0 16 16"><g fill="#222" font-size="5" font-family="Segoe UI"><text x="1" y="6">1</text><text x="1" y="10">2</text><text x="1" y="14">3</text></g><g stroke="#222" stroke-width="1.1"><line x1="6" y1="4" x2="14" y2="4"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/></g></svg>',
+  pc: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1" fill="#3d8fe0"/><rect x="5" y="12" width="6" height="1.5" fill="#666"/></svg>',
+  doc: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#777"/><g stroke="#2b7cd3"><line x1="5.5" y1="7" x2="10.5" y2="7"/><line x1="5.5" y1="9.5" x2="10.5" y2="9.5"/><line x1="5.5" y1="12" x2="9" y2="12"/></g></svg>',
+  browse: '<svg viewBox="0 0 26 26"><path d="M2 6a2 2 0 0 1 2-2h6l2.5 3H22a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ffca3a" stroke="#c99400"/></svg>',
+  cloud: '<svg viewBox="0 0 26 26"><path d="M7 20a5 5 0 0 1-.6-10A7 7 0 0 1 20 9.5 5.3 5.3 0 0 1 19.5 20z" fill="#0f78d4"/></svg>',
+  clock: '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#555" stroke-width="1.6"/><path d="M13 7v6l4 2.5" fill="none" stroke="#555" stroke-width="1.6"/></svg>',
+  pcBig: '<svg viewBox="0 0 26 26"><rect x="2" y="4" width="22" height="14" rx="1.5" fill="#3d8fe0"/><rect x="9" y="19.5" width="8" height="2" fill="#666"/></svg>'
+};
+
+/* ---- the state of the screen ---------------------------------------------
+   A step draws the screen from `before`, what was there when it began, and
+   then does what it shows: each move of its path may change the state
+   (patch), which is drawn again. Built in order, so each step begins where
+   the one before it ended. */
+function newPara(dir) { return { t: "", f: "Calibri", s: 11, b: false, c: "", al: "", ls: 1.08, dir: dir || "ltr" }; }
+function initial() {
+  return { app: "desk", wstart: false, name: "Document1", lang: "ENG", paras: [], sel: null, caret: -1,
+           link: false, ui: "", hot: "", dlg: null, check: false };
+}
+function clone(s) { return JSON.parse(JSON.stringify(s)); }
+function indexes(s) {
+  if (s.sel === "all") { return s.paras.map(function (p, i) { return i; }); }
+  return s.sel || [];
+}
+function isSel(s, i) { return indexes(s).indexOf(i) > -1; }
+
+/* the changes a step makes */
+/* a copy each time: a later step changes the state it is given */
+function set(props) { return function (s) { Object.keys(props).forEach(function (k) { s[k] = clone(props[k]); }); }; }
+function menu(name, hot) { return function (s) { s.ui = name; s.hot = hot || ""; }; }
+function fmt(props) {
+  return function (s) {
+    indexes(s).forEach(function (i) { Object.keys(props).forEach(function (k) { s.paras[i][k] = props[k]; }); });
+    s.ui = ""; s.hot = "";
+  };
+}
+function select(list) { return function (s) { s.sel = list; s.caret = -1; s.ui = ""; }; }
+function enter(dir) {
+  return function (s) {
+    var last = s.paras[s.paras.length - 1];
+    var p = newPara(dir || (last ? last.dir : "ltr"));
+    if (last) { p.f = last.f; p.s = last.s; }
+    s.paras.push(p);
+    s.caret = s.paras.length - 1;
+  };
+}
+function dirOf(d) { return function (s) { s.paras[s.caret].dir = d; }; }
+
+/* ---- drawing ------------------------------------------------------------ */
+function fam(p) {
+  /* single quotes: this goes inside a style="..." */
+  if (p.f === SEGOE) { return "'Segoe UI', Vazirmatn, system-ui, sans-serif"; }
+  if (p.dir === "rtl") { return "Arial, Vazirmatn, sans-serif"; }
+  return "Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+}
+function lineHeight(p) { return ((p.f === SEGOE ? 1.33 : 1.22) * p.ls).toFixed(3); }
+function align(p) { return p.al || (p.dir === "rtl" ? "right" : "left"); }
+
+function paraHtml(s, p, i) {
+  var st = "font-family:" + fam(p) + ";font-size:" + (p.s * K).toFixed(2) + "px;line-height:" + lineHeight(p) +
+    ";margin:0 0 " + (8 * K).toFixed(1) + "px;font-weight:" + (p.b ? 700 : 400) + ";color:" + (p.c || "#000") +
+    ";text-align:" + align(p);
+  var text = esc(p.t);
+  if (KINDS[i] === "contact" && s.link && p.t.indexOf(D.cv.email) > -1) {
+    var at = p.t.indexOf(D.cv.email);
+    text = esc(p.t.slice(0, at)) + '<span class="lnk">' + esc(D.cv.email) + "</span>" + esc(p.t.slice(at + D.cv.email.length));
+  }
+  var sel = isSel(s, i);
+  var caret = s.caret === i && !s.ui;
+  return '<p class="dp" id="dp-' + i + '" dir="' + p.dir + '" style="' + st + '"><span class="tx' + (sel ? " hl" : "") + '">' +
+    (sel && !p.t ? "&nbsp;" : text) + "</span>" + (caret ? '<span class="caret"></span>' : (!p.t && !sel ? "<br>" : "")) + "</p>";
+}
+function pageHtml(s, cls, id) {
+  return '<div class="' + cls + '"' + (id ? ' id="' + id + '"' : "") + ' style="padding:' + MARGIN + 'px">' +
+    s.paras.map(function (p, i) { return paraHtml(s, p, i); }).join("") + "</div>";
+}
+
+function taskbar(s) {
+  function tb(icon, id, on) { return '<span class="tb' + (on ? " on" : "") + '" id="' + id + '">' + icon + "</span>"; }
+  return '<div class="taskbar">' + tb(SVG.start, "tb-start", s.ui === "start") + tb(SVG.search, "tb-search") +
+    tb(SVG.folder, "tb-explorer") + tb(SVG.edge, "tb-edge", s.app === "pdf") + tb(SVG.word, "tb-word", s.app !== "desk") +
+    '<div class="tray"><span class="lang" id="tb-lang">' + s.lang + '</span><span class="clock">10:30 AM<br>12/21/2026</span></div></div>';
+}
+function startMenu() {
+  function app(name, bg, letter, id) {
+    return '<div class="app"' + (id ? ' id="' + id + '"' : "") + '><span class="ai" style="background:' + bg + '">' + letter +
+      "</span><span>" + name + "</span></div>";
+  }
+  return '<div class="startm"><div class="find">' + SVG.search + "<span>Search for apps, settings, and documents</span></div>" +
+    '<h4>Pinned</h4><div class="apps">' +
+    app("Edge", "#1e8cd4", "e") + app("Word", "#185abd", "W", "sm-word") + app("Excel", "#107c41", "X") +
+    app("PowerPoint", "#c43e1c", "P") + app("File Explorer", "#e0a100", "&#x25A4;") + app("Settings", "#6b7785", "&#x2699;") +
+    app("Notepad", "#2f7fd6", "N") + app("Calculator", "#444", "=") + app("Photos", "#0b6fbf", "&#x25A3;") +
+    app("Paint", "#d1871b", "&#x270E;") + app("Clock", "#3b3f45", "&#x25F7;") + app("Store", "#2e6fd4", "&#x25A6;") +
+    "</div></div>";
+}
+function controls() { return '<span class="ctl">&#x2014;</span><span class="ctl">&#x25A2;</span><span class="ctl">&#x2715;</span>'; }
+function wordTitle(s) {
+  return '<div class="wd-title"><span class="auto">AutoSave <span class="sw"></span> Off</span><span class="qa">' + SVG.save + SVG.undo +
+    '</span><span class="name" id="wd-name">' + (s.name ? esc(s.name) + " - Word" : "Word") + '</span><span class="find">' + SVG.searchW +
+    "<span>Search</span></span><span class=\"sp\"></span>" + controls() + "</div>";
+}
+function wordTabs(s) {
+  var tabs = ["Home", "Insert", "Draw", "Design", "Layout", "References", "Mailings", "Review", "View", "Help"];
+  return '<div class="wd-tabs"><span class="file' + (s.ui === "backstage" ? " hot" : "") + '" id="tab-file">File</span>' +
+    tabs.map(function (t) { return '<span' + (t === "Home" ? ' class="on" id="tab-home"' : "") + ">" + t + "</span>"; }).join("") + "</div>";
+}
+/* what the Font group shows: the font and size of the text the caret is in,
+   or of the selection, blank when it holds more than one */
+function shown(s, key) {
+  var list = indexes(s);
+  if (!list.length) { list = s.caret > -1 ? [s.caret] : []; }
+  var vals = list.map(function (i) { return s.paras[i][key]; });
+  if (!vals.length) { return key === "f" ? "Calibri (Body)" : "11"; }
+  var same = vals.every(function (v) { return v === vals[0]; });
+  if (!same) { return ""; }
+  return key === "f" ? (vals[0] === "Calibri" ? "Calibri (Body)" : vals[0]) : String(vals[0]);
+}
+function focusPara(s) {
+  var list = indexes(s);
+  return s.paras[list.length ? list[0] : s.caret] || null;
+}
+function ribbon(s) {
+  var p = focusPara(s) || newPara();
+  function b(inner, id, on, hot) { return '<span class="b' + (on ? " on" : "") + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + inner + "</span>"; }
+  var al = p.al || "left";
+  var font = '<div class="grp" style="width:262px"><div class="row">' +
+    '<span class="box' + (s.ui === "font" ? " hot" : "") + '" id="rb-font" style="width:132px"><span class="v">' + esc(shown(s, "f")) +
+    '</span><span class="dd" id="rb-font-dd">&#x25BC;</span></span>' +
+    '<span class="box' + (s.ui === "size" ? " hot" : "") + '" id="rb-size" style="width:46px"><span class="v">' + esc(shown(s, "s")) +
+    '</span><span class="dd" id="rb-size-dd">&#x25BC;</span></span>' + b("A<sup>^</sup>") + b("A<sup>&#x02C5;</sup>") + "</div>" +
+    '<div class="row">' + b("<b>B</b>", "rb-b", p.b && !!(indexes(s).length || s.caret > -1)) + b("<i style=\"font-family:Georgia,serif\">I</i>", "rb-i") +
+    b("<u>U</u>", "rb-u") + '<span class="bsep"></span>' + b("<s>ab</s>") + b("x<sub>2</sub>") + b("x<sup>2</sup>") + '<span class="bsep"></span>' +
+    '<span class="split' + (s.ui === "color" ? " hot" : "") + '" id="rb-color"><span class="b" style="flex-direction:column;line-height:1"><span style="font-weight:600">A</span>' +
+    '<span style="width:15px;height:4px;background:#e00"></span></span><span class="dd" id="rb-color-dd">&#x25BC;</span></span></div>' +
+    '<span class="gl">Font</span></div>';
+  var para = '<div class="grp" style="width:232px"><div class="row">' + b(SVG.bul) + b(SVG.num) + '<span class="bsep"></span>' +
+    b(SVG.ltrB, "rb-ltr", p.dir === "ltr") + b(SVG.rtlB, "rb-rtl", p.dir === "rtl") + '<span class="bsep"></span>' + b("&#xB6;") + "</div>" +
+    '<div class="row">' + b(SVG.alL, "rb-al-l", al === "left" && p.dir === "ltr") + b(SVG.alC, "rb-al-c", al === "center") +
+    b(SVG.alR, "rb-al-r", al === "left" && p.dir === "rtl") + b(SVG.alJ, "rb-al-j") + '<span class="bsep"></span>' +
+    '<span class="split' + (s.ui === "spacing" ? " hot" : "") + '" id="rb-ls"><span class="b">' + SVG.ls + '</span><span class="dd">&#x25BC;</span></span></div>' +
+    '<span class="gl">Paragraph</span></div>';
+  var styles = '<div class="grp" style="width:290px"><div class="styles"><span class="style on">Normal</span>' +
+    '<span class="style">No Spacing</span><span class="style h1">Heading 1</span></div><span class="gl">Styles</span></div>';
+  return '<div class="wd-rb"><div class="grp" style="width:62px"><span class="paste">' + SVG.paste + "<span>Paste</span></span>" +
+    '<span class="gl">Clipboard</span></div>' + font + para + styles + "</div>";
+}
+function words(s) {
+  function count(list) {
+    return list.reduce(function (n, i) { var t = s.paras[i].t.trim(); return n + (t ? t.split(/\s+/).length : 0); }, 0);
+  }
+  var all = count(s.paras.map(function (p, i) { return i; }));
+  var sel = indexes(s);
+  return sel.length ? count(sel) + " of " + all + " words" : all + " words";
+}
+function wordWindow(s) {
+  if (s.wstart) {
+    return '<div class="win max">' + wordTitle({ name: "" }) +
+      '<div class="ws"><div class="ws-side"><div class="t">Word</div><div class="i on">Home</div><div class="i">New</div>' +
+      '<div class="i">Open</div></div><div class="ws-main"><h2>Good morning</h2><div class="tiles">' +
+      '<div class="tile" id="ws-blank"><div class="pg"></div>Blank document</div>' +
+      '<div class="tile"><div class="pg blue"></div>Welcome to Word</div>' +
+      '<div class="tile"><div class="pg"></div>Single spaced (blank)</div></div></div></div></div>';
+  }
+  if (s.ui === "backstage") {
+    return '<div class="win max">' + wordTitle(s) + '<div class="ws"><div class="ws-side"><div class="i">&#x2190;</div>' +
+      '<div class="i">Home</div><div class="i">New</div><div class="i">Open</div><div class="i">Info</div><div class="i">Save</div>' +
+      '<div class="i' + (s.hot === "saveas" ? " on" : "") + '" id="bs-saveas">Save As</div><div class="i">Print</div>' +
+      '<div class="i">Share</div><div class="i">Export</div><div class="i">Close</div></div>' +
+      '<div class="bs-main"><h2>Save As</h2><div class="places">' +
+      '<div class="place">' + SVG.clock + "Recent</div>" + '<div class="place">' + SVG.cloud + "OneDrive</div>" +
+      '<div class="place">' + SVG.pcBig + "This PC</div>" + '<div class="place" id="bs-browse">' + SVG.browse + "Browse</div>" +
+      "</div></div></div></div>";
+  }
+  return '<div class="win max">' + wordTitle(s) + wordTabs(s) + ribbon(s) +
+    '<div class="wd-doc" id="wd-doc">' + pageHtml(s, "wd-page", "wd-page") + "</div>" +
+    '<div class="wd-status"><span>Page 1 of 1</span><span id="wd-words">' + words(s) + '</span><span class="r"><span>Focus</span><span>100%</span></span></div></div>';
+}
+
+/* menus under the Ribbon, placed after drawing */
+function mi(text, id, hot, style) {
+  return '<div class="mi' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + (style ? ' style="' + style + '"' : "") + ">" + text + "</div>";
+}
+function fontMenu() {
+  var fonts = ["Arial", "Bahnschrift", "Calibri", "Cambria", "Candara", "Consolas", "Georgia", "Segoe UI", "Tahoma", "Times New Roman", "Verdana"];
+  return '<div class="menu" data-at="#rb-font" data-below="1" style="width:230px"><div class="mh">Theme Fonts</div>' +
+    mi("Calibri Light <span style=\"margin-left:auto;color:#777\">(Headings)</span>", "", false, "font-family:'Calibri Light',Calibri,sans-serif") +
+    mi("Calibri <span style=\"margin-left:auto;color:#777\">(Body)</span>", "", false, "font-family:Calibri,Carlito,sans-serif") +
+    '<div class="mh">All Fonts</div>' +
+    fonts.map(function (f) { return mi(f, f === SEGOE ? "fm-segoe" : "", false, "font-family:'" + f + "',sans-serif"); }).join("") + "</div>";
+}
+function sizeMenu() {
+  var sizes = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72];
+  return '<div class="menu sizes" data-at="#rb-size" data-below="1" style="min-width:56px">' +
+    sizes.map(function (n) { return mi(String(n), "sz-" + String(n).replace(".", "-")); }).join("") + "</div>";
+}
+var THEME = ["FFFFFF", "000000", "E7E6E6", "44546A", "4472C4", "ED7D31", "A5A5A5", "FFC000", "5B9BD5", "70AD47"];
+var STANDARD = [["C00000", "Dark Red"], ["FF0000", "Red"], ["FFC000", "Orange"], ["FFFF00", "Yellow"], ["92D050", "Light Green"],
+                ["00B050", "Green"], ["00B0F0", "Light Blue"], ["0070C0", "Blue"], ["002060", "Dark Blue"], ["7030A0", "Purple"]];
+function mix(hex, to, k) {
+  var n = parseInt(hex, 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  function m(v) { return Math.round(v + (to - v) * k); }
+  return "#" + ((1 << 24) + (m(r) << 16) + (m(g) << 8) + m(b)).toString(16).slice(1);
+}
+function colorMenu(s) {
+  function sw(c, id, name) {
+    var hot = id && s.hot === id;
+    return '<span class="s' + (hot ? " hot" : "") + '"' + (id ? ' id="cl-' + id + '"' : "") + ' style="background:' + c + '">' +
+      (hot ? '<span class="tipc">' + esc(name) + "</span>" : "") + "</span>";
+  }
+  var rows = '<div class="rw first">' + THEME.map(function (c) { return sw("#" + c); }).join("") + "</div>";
+  [.8, .6, .4, -.25, -.5].forEach(function (k) {
+    rows += '<div class="rw">' + THEME.map(function (c) { return sw(k > 0 ? mix(c, 255, k) : mix(c, 0, -k)); }).join("") + "</div>";
+  });
+  var std = '<div class="rw">' + STANDARD.map(function (c) { return sw("#" + c[0], c[1].toLowerCase().replace(/ /g, ""), c[1]); }).join("") + "</div>";
+  return '<div class="menu" data-at="#rb-color" data-below="1" style="width:214px">' + mi("<span style=\"width:14px;height:14px;background:#000;display:inline-block\"></span> Automatic") +
+    '<div class="mh">Theme Colors</div><div class="pal">' + rows + '</div><div class="mh">Standard Colors</div><div class="pal">' + std + "</div>" +
+    '<div class="msep"></div>' + mi("More Colors...") + mi("Gradient") + "</div>";
+}
+function spacingMenu() {
+  return '<div class="menu" data-at="#rb-ls" data-below="1" style="width:250px">' +
+    ["1.0", "1.15", "1.5", "2.0", "2.5", "3.0"].map(function (v) { return mi(v, "ls-" + v.replace(".", "")); }).join("") +
+    '<div class="msep"></div>' + mi("Line Spacing Options...") + mi("Add Space Before Paragraph") + mi("Remove Space After Paragraph") + "</div>";
+}
+var TYPES = ["Word Document (*.docx)", "Word Macro-Enabled Document (*.docm)", "Word 97-2003 Document (*.doc)",
+             "Word Template (*.dotx)", "PDF (*.pdf)", "XPS Document (*.xps)", "Web Page (*.htm;*.html)", "Rich Text Format (*.rtf)", "Plain Text (*.txt)"];
+function saveAs(s) {
+  var d = s.dlg, pdf = d.type === "pdf";
+  var nav = [["Desktop", SVG.pc], ["Downloads", SVG.folder], ["Documents", SVG.folder], ["Pictures", SVG.folder], ["This PC", SVG.pc]]
+    .map(function (n) { return '<div' + (n[0] === "Documents" ? ' class="on"' : "") + ">" + n[1] + "<span>" + n[0] + "</span></div>"; }).join("");
+  var html = '<div class="dlg" id="dlg"><div class="dlg-t">' + SVG.word.replace("<svg", '<svg width="16" height="16"') +
+    '&nbsp; Save As<span class="sp"></span><span class="ctl">&#x2715;</span></div>' +
+    '<div class="dlg-bar"><span>&#x2190;</span><span>&#x2192;</span><span>&#x2191;</span><span class="addr">This PC &#x203A; Documents &#x203A; ' +
+    esc(D.cv.name_en.split(" ")[0]) + '</span><span class="srch">Search</span></div>' +
+    '<div class="dlg-main"><div class="dlg-nav">' + nav + '</div><div class="dlg-list"><div class="hd"><span>Name</span><span>Date modified</span></div>' +
+    '<div class="none">No items match your search.</div></div></div>' +
+    '<div class="dlg-f"><div class="fld"><label>File name:</label><span class="in' + (s.hot === "name" ? " hot" : "") + '" id="dlg-name"><span class="val">' +
+    esc(d.name) + "</span>" + (s.hot === "name" ? '<span class="caret"></span>' : "") + "</span></div>" +
+    '<div class="fld"><label>Save as type:</label><span class="in sel" id="dlg-type"><span>' + (pdf ? TYPES[4] : TYPES[0]) + "</span><span>&#x25BC;</span></span></div>" +
+    (pdf ? '<div class="opts"><span><span class="ck">&#x2713;</span>Open file after publishing</span><span>Optimize for: Standard</span></div>' : "") +
+    '<div class="dlg-b"><span>Tools &#x25BE;</span><span class="main" id="dlg-save">Save</span><span>Cancel</span></div></div></div>';
+  if (s.ui === "saveas-type") {
+    html += '<div class="menu" data-at="#dlg-type" data-below="1" style="width:' + 520 + 'px">' +
+      TYPES.map(function (t, i) { return mi(t, i === 4 ? "ty-pdf" : (i === 0 ? "ty-docx" : ""), i === 0); }).join("") + "</div>";
+  }
+  return html;
+}
+function edge(s) {
+  var name = s.name + ".pdf";
+  return '<div class="win max edge' + (s.check ? " checking" : "") + '"><div class="ch-strip"><div class="tab"><span class="pdf">PDF</span><span>' + esc(name) +
+    '</span><span style="margin-left:auto">&#x2715;</span></div><span style="flex:1"></span>' + controls() + "</div>" +
+    '<div class="omni"><span>File &nbsp; C:/Users/Student/Documents/' + esc(D.cv.name_en.split(" ")[0]) + "/" + esc(name) + "</span></div>" +
+    '<div class="tools"><span>&#x2630;</span><span>1 of 1</span><span>&#x2212; &nbsp;+</span><span>Draw</span><span>Highlight</span><span>Erase</span></div>' +
+    '<div class="pdfbody" id="pdf">' + pageHtml(s, "pdfpage") + "</div></div>";
+}
+function checkPanel() {
+  var rows = [["ناو، ژمارەی مۆبایل، ئیمەیلی زانکۆ، خوێندن و تواناکان هەموویان تێدان", "4"],
+              ["ناوەکەت گەورە و ئەستوورە", "2"],
+              ["فایلەکە وەک Word و وەک PDF لە فۆڵدەرەکەی خۆتدا پاشەکەوت کراوە", "4"]];
+  return '<div class="panel" id="check"><h3>پێش ناردن بیپشکنە</h3><table><tr><th></th><th>چی</th><th>نمرە</th></tr>' +
+    rows.map(function (r) { return '<tr><td class="ok">&#x2713;</td><td>' + ltr(r[0]) + '</td><td class="m">' + r[1] + "</td></tr>"; }).join("") +
+    '<tr><td></td><td><b>کۆی گشتی</b></td><td class="m">10</td></tr></table></div>';
+}
+function screenHtml(s) {
+  var inner = "";
+  if (s.app === "word") {
+    inner = wordWindow(s);
+    if (s.ui === "font") { inner += fontMenu(); }
+    if (s.ui === "size") { inner += sizeMenu(); }
+    if (s.ui === "color") { inner += colorMenu(s); }
+    if (s.ui === "spacing") { inner += spacingMenu(); }
+    if (s.ui === "saveas" || s.ui === "saveas-type") { inner += saveAs(s); }
+  }
+  if (s.app === "pdf") { inner = edge(s) + (s.check ? checkPanel() : ""); }
+  return '<div class="desk">' + inner + (s.ui === "start" ? startMenu() : "") + taskbar(s) + "</div>";
+}
+
+/* ---- the thirteen steps of the guide ------------------------------------
+   say: what to do; path: what the mouse and the keys do - at and act (a
+   click), key, type (a paragraph's text, typed letter by letter), drag
+   (paragraphs selected with the mouse) and patch (what the screen does
+   then); mark: what is ringed at the end. */
+var CUR = initial();
+function step(say, path, more) {
+  var st = Object.assign({ say: say, path: path || [], before: clone(CUR) }, more || {});
+  st.path.forEach(function (p) {
+    if (p.type !== undefined) { typed(CUR, p); }
+    if (p.patch) { p.patch(CUR); }
+  });
+  return st;
+}
+function typed(s, p) {
+  if (p.type === "dlg") { s.dlg.name = p.text; }
+  else { s.paras[p.type].t = TEXTS[p.type]; }
+}
+function T(i) { return { type: i }; }
+function click(sel, patch) { return { at: sel, act: "click", patch: patch }; }
+function hover(sel, patch) { return { at: sel, act: "hover", patch: patch }; }
+function key(keys, patch) { return { key: keys, patch: patch }; }
+function drag(a, b) { return { drag: [a, b], patch: select(a === b ? [a] : [a, b]) }; }
+function size(n) {
+  return [click("#rb-size-dd", menu("size")), click("#sz-" + String(n).replace(".", "-"), fmt({ s: n }))];
+}
+function colour(id, hex) {
+  return [click("#rb-color-dd", menu("color")), hover("#cl-" + id, menu("color", id)), click("#cl-" + id, fmt({ c: hex }))];
+}
+function flat() { return [].concat.apply([], [].slice.call(arguments)); }
+
+var SCENES = [];
+SCENES.push({ name: "کردنەوە و پاشەکەوتکردن", part: "بەشی 1 و 6",
+  learn: "Word دەکەیتەوە و پێش نووسین فایلەکەت بە ناوی CV لە فۆڵدەرەکەی خۆتدا پاشەکەوت دەکەیت، تا ون نەبێت.",
+  steps: [
+    step("کلیک لە دوگمەی Start بکە، لە خوارەوەی شاشە.", [click("#tb-start", menu("start"))]),
+    step("لە بەشی Pinned، کلیک لە Word بکە. ئەگەر لێرە نەبوو، بنووسە Word و کلیلی {Enter} دابگرە.",
+         [click("#sm-word", set({ ui: "", app: "word", wstart: true }))]),
+    step("Word کرایەوە. کلیک لە Blank document بکە.",
+         [click("#ws-blank", function (s) { s.wstart = false; s.paras = [newPara()]; s.caret = 0; })]),
+    step("پەڕەیەکی سپی کرایەوە. پێش نووسین پاشەکەوتی بکە: کلیلی {Ctrl+S} دابگرە.",
+         [key(["Ctrl", "S"], set({ ui: "saveas", dlg: { name: "Document1", type: "docx" } }))]),
+    step("پەنجەرەی Save As کرایەوە. کلیک لە خانەی File name بکە و ناوی فایلەکە بنووسە: {CV}. ئەگەر پەنجەرەیەکی بچووکتر دەرکەوت، ناوەکە لەوێ بنووسە.",
+         [click("#dlg-name", function (s) { s.dlg.name = ""; s.hot = "name"; }), { type: "dlg", text: "CV" }]),
+    step("شوێنەکە فۆڵدەرەکەی خۆتە لە Documents. کلیک لە Save بکە.",
+         [click("#dlg-save", set({ ui: "", hot: "", name: "CV" }))]),
+    step("ناوی فایلەکە لە سەرەوە بوو بە CV. لەمەودوا {Ctrl+S} بە بێدەنگی پاشەکەوتی دەکات.", [], { mark: "#wd-name" })
+  ] });
+SCENES.push({ name: "ناوی ئینگلیزی", part: "بەشی 3",
+  learn: "ناوی خۆت بە ئینگلیزی دەنووسیت. پێش نووسین سەیری زمانی کیبۆرد دەکەیت لە Taskbar.",
+  steps: [
+    step("سەیری Taskbar بکە: ENG واتە کیبۆردەکە ئینگلیزییە. ناوی خۆت بە ئینگلیزی بنووسە.", [T(0)], { mark: "#tb-lang" }),
+    step("کلیلی {Enter} دابگرە تا بچیتە دێڕی نوێ.", [key(["Enter"], enter())])
+  ] });
+SCENES.push({ name: "ناوی کوردی", part: "بەشی 3",
+  learn: "بە کیبۆردی کوردی و دوگمەی Right-to-Left دێڕێکی کوردی دەنووسیت، پاشان دەگەڕێیتەوە بۆ ئینگلیزی.",
+  steps: [
+    step("کلیلی {Win+Space} دابگرە تا کیبۆردەکە ببێت بە کوردی. لە Taskbar ئیتر ENG نانووسرێت.",
+         [key(["Win", "Space"], set({ lang: "KUR" }))], { mark: "#tb-lang" }),
+    step("لە تابی Home، کلیک لە دوگمەی Right-to-Left بکە، تا دێڕەکە لە لای ڕاستەوە دەست پێ بکات.",
+         [click("#rb-rtl", dirOf("rtl"))]),
+    step("ناوی خۆت بە کوردی بنووسە.", [T(1)]),
+    step("{Enter} دابگرە. دێڕە نوێیەکەش لە ڕاستەوەیە: {Win+Space} دابگرە بۆ ئینگلیزی، و کلیک لە Left-to-Right بکە.",
+         [key(["Enter"], enter()), key(["Win", "Space"], set({ lang: "ENG" })), click("#rb-ltr", dirOf("ltr"))])
+  ] });
+SCENES.push({ name: "ژمارەی مۆبایل و ئیمەیل", part: "بەشی 3",
+  learn: "ژمارەی مۆبایل و ئیمەیلی زانکۆ لە یەک دێڕدا دەنووسیت. Word خۆی ئیمەیلەکە دەکات بە لینک.",
+  steps: [
+    step("ژمارەی مۆبایل و ئیمەیلی زانکۆکەت لە یەک دێڕدا بنووسە. هێڵی ستوونی | بە {Shift+\\} دەنووسرێت.", [T(2)]),
+    step("{Enter} دابگرە. Word ئیمەیلەکە دەکات بە لینک، بە شین و هێڵێک بە ژێریدا. ئەمە ئاساییە.",
+         [key(["Enter"], function (s) { s.link = true; enter()(s); })], { mark: "#dp-2 .lnk" }),
+    step("جارێکی تر {Enter} دابگرە. دێڕێکی بەتاڵ بەشەکان لە یەک جیا دەکاتەوە.", [key(["Enter"], enter())])
+  ] });
+SCENES.push({ name: "خوێندن", part: "بەشی 3",
+  learn: "سەردێڕێک و دوو دێڕی خوێندن دەنووسیت: زانکۆ و قۆناغ، پاشان قوتابخانە.",
+  steps: [
+    step("سەردێڕی EDUCATION بنووسە، و {Enter} دابگرە.", [T(4), key(["Enter"], enter())]),
+    step("خوێندنەکەت بنووسە: زانکۆ و قۆناغ، پاشان قوتابخانە. لە کۆتایی هەر دێڕێک {Enter} دابگرە.",
+         [T(5), key(["Enter"], enter()), T(6), key(["Enter"], enter())]),
+    step("{Enter} یەکی تر دابگرە بۆ دێڕێکی بەتاڵ.", [key(["Enter"], enter())])
+  ] });
+SCENES.push({ name: "تواناکان", part: "بەشی 3",
+  learn: "سەردێڕێک و سێ توانا دەنووسیت. دواتر هەموو دەقەکە پێکەوە جوان دەکەیت.",
+  steps: [
+    step("سەردێڕی SKILLS بنووسە، و {Enter} دابگرە.", [T(8), key(["Enter"], enter())]),
+    step("سێ لە تواناکانت بنووسە، هەر یەکەیان لە دێڕێکدا.",
+         [T(9), key(["Enter"], enter()), T(10), key(["Enter"], enter()), T(11)]),
+    step("هەموو دەقەکە نووسرا. {Ctrl+S} دابگرە بۆ پاشەکەوتکردن. ئێستا جوانی دەکەین: لە Word، سەرەتا دەقەکە هەڵدەبژێریت، ئینجا دەیگۆڕیت.",
+         [key(["Ctrl", "S"])])
+  ] });
+SCENES.push({ name: "فۆنتی هەموو پەڕەکە", part: "بەشی 4",
+  learn: "هەموو دەقەکە هەڵدەبژێریت و فۆنتێک دەدەیتێ کە پیتی کوردی و ئینگلیزی هەردووکی جوان دەنووسێت.",
+  steps: [
+    step("کلیلی {Ctrl+A} دابگرە تا هەموو دەقەکە هەڵبژێردرێت.", [key(["Ctrl", "A"], select("all"))]),
+    step("کلیک لە تیری لای ناوی فۆنتەکە بکە، و Segoe UI هەڵبژێرە. ئەم فۆنتە هەموو پیتە کوردییەکانی تێدایە.",
+         [click("#rb-font-dd", menu("font")), click("#fm-segoe", fmt({ f: SEGOE }))]),
+    step("کلیک لە تیری قەبارەکە بکە، و " + SIZES.body + " هەڵبژێرە.", size(SIZES.body))
+  ] });
+SCENES.push({ name: "ناوە ئینگلیزییەکە", part: "بەشی 4 و 5",
+  learn: "ناوەکەت دەکەیت بە گەورەترین شتی پەڕەکە: گەورە، ئەستوور، شینی تۆخ و لە ناوەڕاست.",
+  steps: [
+    step("بە ماوس بەسەر ناوە ئینگلیزییەکەدا ڕابکێشە تا هەڵبژێردرێت.", [drag(0, 0)]),
+    step("کلیک لە تیری قەبارەکە بکە، و " + SIZES.name + " هەڵبژێرە.", size(SIZES.name)),
+    step("کلیلی {Ctrl+B} دابگرە بۆ ئەستوورکردن.", [key(["Ctrl", "B"], fmt({ b: true }))]),
+    step("کلیک لە تیری لای دوگمەی A بکە، کە ڕەنگی پیتە. لە Standard Colors، Dark Blue هەڵبژێرە.", colour("darkblue", D.dark_blue)),
+    step("کلیلی {Ctrl+E} دابگرە تا ناوەکە بچێتە ناوەڕاست.", [key(["Ctrl", "E"], fmt({ al: "center" }))])
+  ] });
+SCENES.push({ name: "ناوی کوردی و ژمارە", part: "بەشی 4 و 5",
+  learn: "دێڕی ناوی کوردی و دێڕی ژمارە دەخەیتە ناوەڕاست، و ناوە کوردییەکە کەمێک گەورە و شین دەکەیت.",
+  steps: [
+    step("هەردوو دێڕی ناوی کوردی و ژمارە هەڵبژێرە، و {Ctrl+E} دابگرە تا بچنە ناوەڕاست.",
+         [drag(1, 2), key(["Ctrl", "E"], fmt({ al: "center" }))]),
+    step("ئێستا تەنها ناوە کوردییەکە هەڵبژێرە، و قەبارەکەی بکە بە " + SIZES.kurdish + ".", flat([drag(1, 1)], size(SIZES.kurdish))),
+    step("ڕەنگەکەی بکە بە Blue، لە Standard Colors.", colour("blue", D.blue))
+  ] });
+SCENES.push({ name: "سەردێڕەکان", part: "بەشی 4",
+  learn: "سەردێڕەکان گەورە و ئەستوور و شین دەکەیت، تا بەشەکانی سی ڤییەکە بە ئاسانی دیار بن.",
+  steps: [
+    step("سەردێڕی EDUCATION هەڵبژێرە، قەبارەکەی بکە بە " + SIZES.heading + "، و {Ctrl+B} دابگرە.",
+         flat([drag(4, 4)], size(SIZES.heading), [key(["Ctrl", "B"], fmt({ b: true }))])),
+    step("ڕەنگەکەی بکە بە Blue.", colour("blue", D.blue)),
+    step("هەمان شت بۆ SKILLS بکە: قەبارەی " + SIZES.heading + "، ئەستوور، و Blue.",
+         flat([drag(8, 8)], size(SIZES.heading), [key(["Ctrl", "B"], fmt({ b: true }))], colour("blue", D.blue)))
+  ] });
+SCENES.push({ name: "بۆشایی نێوان دێڕەکان", part: "بەشی 5",
+  learn: "بۆشایی نێوان دێڕەکان زیاد دەکەیت تا سی ڤییەکە ڕێکوپێک و ئاسان بخوێندرێتەوە.",
+  steps: [
+    step("کلیلی {Ctrl+A} دابگرە.", [key(["Ctrl", "A"], select("all"))]),
+    step("کلیک لە دوگمەی Line and Paragraph Spacing بکە، و " + D.spacing.toFixed(1) + " هەڵبژێرە.",
+         [click("#rb-ls", menu("spacing")), click("#ls-" + D.spacing.toFixed(1).replace(".", ""), fmt({ ls: D.spacing }))]),
+    step("کلیک لە ناو پەڕەکە بکە تا هەڵبژاردنەکە نەمێنێت. سی ڤییەکەت ئامادەیە.",
+         [click("#dp-" + (TEXTS.length - 1) + " .tx", set({ sel: null, caret: TEXTS.length - 1 }))])
+  ] });
+SCENES.push({ name: "پاشەکەوتکردن و PDF", part: "بەشی 6 و 7",
+  learn: "گۆڕانکارییەکان پاشەکەوت دەکەیت، و وەشانێکی PDF دروست دەکەیت کە لە هەموو کۆمپیوتەر و مۆبایلێکدا وەک یەک دەردەکەوێت.",
+  steps: [
+    step("کلیلی {Ctrl+S} دابگرە تا گۆڕانکارییەکان پاشەکەوت بن.", [key(["Ctrl", "S"])]),
+    step("ئێستا وەشانی PDF: کلیک لە File بکە، لە سەرەوەی لای چەپ.", [click("#tab-file", menu("backstage"))]),
+    step("کلیک لە Save As بکە، پاشان لە Browse.",
+         [click("#bs-saveas", menu("backstage", "saveas")), click("#bs-browse", set({ ui: "saveas", hot: "", dlg: { name: "CV", type: "docx" } }))]),
+    step("لە Save as type دا، PDF هەڵبژێرە.",
+         [click("#dlg-type", menu("saveas-type")), click("#ty-pdf", function (s) { s.dlg.type = "pdf"; s.ui = "saveas"; })]),
+    step("کلیک لە Save بکە.", [click("#dlg-save", set({ app: "pdf", ui: "", hot: "", caret: -1 }))]),
+    step("PDF ـەکە دروست بوو و کرایەوە. ئێستا لە فۆڵدەرەکەتدا دوو فایل هەن: {CV.docx} و {CV.pdf}.", [])
+  ] });
+SCENES.push({ name: "پشکنینی کۆتایی", part: "ئەرکی وانەی 5",
+  learn: "پێش ئەوەی سی ڤییەکەت بنێریت، بەم لیستە دەیپشکنیت. هەر خاڵێک نمرەی خۆی هەیە.",
+  steps: [
+    step("پێش ناردن، سی ڤییەکەت بەم لیستە بپشکنە.", [], { show: set({ check: true }) })
+  ] });
+/* a step that only shows something: its patch is part of what it draws */
+SCENES.forEach(function (sc) {
+  sc.steps.forEach(function (st) { if (st.show) { st.show(st.before); } });
+});
+
+/* ---- the player -------------------------------------------------------- */
+var stage = document.getElementById("stage"), screenEl = document.getElementById("screen");
+var cursorEl = document.getElementById("cursor"), keysEl = document.getElementById("keys");
+var playerEl = document.getElementById("player"), wrapEl = document.getElementById("wrap");
+var startEl = document.getElementById("start"), barEl = document.getElementById("bar"), headEl = document.getElementById("phead");
+var captionEl = document.getElementById("caption"), answerEl = document.getElementById("answer");
+var qEl = document.getElementById("q"), dotsEl = document.getElementById("dots"), tasksEl = document.getElementById("tasks");
+var playEl = document.getElementById("play"), fullEl = document.getElementById("full");
+var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scale = 1, scene = 0, step_ = 0, playing = false, token = 0, speed = 1, cur = { x: 520, y: 330 };
+var LIVE = null;
+var DONE_KEY = "ca-cv-tutorial";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { done = {}; }
+
+function sq(sel) { return screenEl.querySelector(sel); }
+
+var MAX_SCALE = 1.25, MIN_HEIGHT = 210, GAP = 16, ANSWER_ROOM = 84;
+var MOST_STEPS = Math.max.apply(null, SCENES.map(function (s) { return s.steps.length; }));
+function isFull() { return playerEl.classList.contains("is-full"); }
+function barHeight() {
+  var keep = dotsEl.innerHTML, more = MOST_STEPS - dotsEl.children.length, h;
+  if (more > 0) { dotsEl.insertAdjacentHTML("beforeend", new Array(more + 1).join('<button type="button" class="dot"></button>')); }
+  h = barEl.offsetHeight;
+  dotsEl.innerHTML = keep;
+  return h;
+}
+function layout(side, s, sideW) {
+  var sw = Math.round(W * s), sh = Math.round(H * s);
+  scale = s;
+  playerEl.classList.toggle("side", side);
+  playerEl.classList.toggle("narrow", sw < 640);
+  playerEl.style.setProperty("--sw", sw + "px");
+  playerEl.style.setProperty("--sh", sh + "px");
+  playerEl.style.setProperty("--side", sideW + "px");
+  stage.style.transform = "scale(" + s + ")";
+}
+function fit() {
+  var cs = getComputedStyle(playerEl), k;
+  var w = playerEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var h = isFull() ? playerEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+                   : window.innerHeight - 24;
+  var sideW = Math.round(Math.max(280, Math.min(400, w * .3)));
+  var under = Math.min(w / W, MAX_SCALE);
+  for (k = 0; k < 2; k++) {
+    layout(false, under, sideW);
+    var rest = headEl.offsetHeight + 8 + barHeight() + 10 +
+               (parseFloat(getComputedStyle(captionEl).minHeight) || 0) + ANSWER_ROOM;
+    under = Math.max(Math.min(w / W, MAX_SCALE, (h - rest) / H), Math.min(w / W, MIN_HEIGHT / H));
+  }
+  var besideW = w - sideW - GAP, beside = 0;
+  if (besideW >= 480) {
+    beside = Math.min(besideW / W, MAX_SCALE);
+    for (k = 0; k < 2; k++) {
+      layout(true, beside, sideW);
+      beside = Math.min(besideW / W, MAX_SCALE, (h - barHeight()) / H);
+    }
+  }
+  if (beside > under * 1.08) { layout(true, beside, sideW); } else { layout(false, under, sideW); }
+}
+function bringIntoView() {
+  if (isFull()) { return; }
+  var r = playerEl.getBoundingClientRect();
+  if (r.top < -2 || r.bottom > window.innerHeight + 2) {
+    window.scrollBy({ top: r.top - 8, behavior: REDUCED ? "auto" : "smooth" });
+  }
+}
+function pos(el) {
+  var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+}
+function targetOf(sel) {
+  var el = sq(sel);
+  if (!el) { return null; }
+  var p = pos(el);
+  return { x: p.x + Math.min(p.w * .5, 56), y: p.y + p.h * .6 };
+}
+/* the two ends of what is dragged over: from the start of the first
+   paragraph's text to the end of the last's - the start of a Kurdish line
+   is on its right */
+function dragEnds(d) {
+  var a = sq("#dp-" + d[0] + " .tx"), b = sq("#dp-" + d[1] + " .tx");
+  if (!a || !b) { return null; }
+  var ra = pos(a), rb = pos(b), pa = LIVE.paras[d[0]], pb = LIVE.paras[d[1]];
+  return {
+    from: { x: pa.dir === "rtl" ? ra.x + ra.w + 3 : ra.x - 3, y: ra.y + ra.h * .5 },
+    to: { x: pb.dir === "rtl" ? rb.x - 3 : rb.x + rb.w + 3, y: rb.y + rb.h * .5 }
+  };
+}
+function placeMenus() {
+  screenEl.querySelectorAll(".menu").forEach(function (m) {
+    var w = m.offsetWidth, h = m.offsetHeight, x = 0, y = 0, a;
+    if (m.dataset.at && (a = sq(m.dataset.at))) {
+      var p = pos(a);
+      x = p.x; y = p.y + p.h + 2;
+    }
+    m.style.left = Math.max(4, Math.min(x, W - w - 4)) + "px";
+    m.style.top = Math.max(4, Math.min(y, H - TB - h - 4)) + "px";
+  });
+}
+/* the page scrolls, as Word's does, so that the paragraph being worked on
+   is in sight */
+function keepInView() {
+  var doc = sq("#wd-doc"), page = sq("#wd-page");
+  if (!doc || !page || !LIVE) { return; }
+  var list = indexes(LIVE);
+  var f = LIVE.sel === "all" ? 0 : (list.length ? list[list.length - 1] : LIVE.caret);
+  var el = f > -1 ? sq("#dp-" + f) : null, y = 0;
+  if (el) { y = Math.max(0, PAGE_TOP + el.offsetTop + el.offsetHeight + 22 - doc.clientHeight); }
+  page.style.transform = "translateY(" + (-y) + "px)";
+}
+function redraw() {
+  screenEl.innerHTML = screenHtml(LIVE);
+  placeMenus();
+  keepInView();
+}
+function moveCursor(pt, animate, slow) {
+  if (!pt) { return; }
+  cur = pt;
+  cursorEl.style.transitionDuration = animate && !REDUCED ? ((slow ? 1.2 : .8) * speed) + "s" : "0s";
+  cursorEl.style.left = pt.x + "px";
+  cursorEl.style.top = pt.y + "px";
+}
+var TIP = { click: "کلیک", drag: "ڕاکێشان" };
+function clickFx(kind) {
+  var t = document.createElement("div");
+  t.className = "tip"; t.innerHTML = ltr(TIP[kind]);
+  t.style.left = Math.min(cur.x + 16, W - 120) + "px"; t.style.top = Math.min(cur.y + 26, H - 40) + "px";
+  stage.appendChild(t);
+  setTimeout(function () { t.remove(); }, 1400);
+  if (kind !== "click") { return; }
+  var r = document.createElement("div");
+  r.className = "ripple";
+  r.style.left = cur.x + "px"; r.style.top = cur.y + "px";
+  stage.appendChild(r);
+  setTimeout(function () { r.remove(); }, 700);
+}
+function showKeys(keys, down) {
+  keysEl.innerHTML = keys.map(function (k) { return '<span class="key' + (down ? " down" : "") + '">' + esc(k) + "</span>"; })
+    .join('<span class="plus">+</span>');
+  keysEl.hidden = false;
+}
+function rings(sel) {
+  if (!sel) { return; }
+  screenEl.querySelectorAll(sel).forEach(function (el) { el.classList.add("ring"); });
+}
+function wait(ms, my) {
+  return new Promise(function (ok, no) { setTimeout(function () { if (my === token) { ok(); } else { no(); } }, ms); });
+}
+function dwell(st) { return Math.min(6500, Math.max(1900, 1100 + st.say.length * 38)); }
+function lastStep() { return step_ === SCENES[scene].steps.length - 1; }
+function textOf(p) { return p.type === "dlg" ? p.text : TEXTS[p.type]; }
+function typeTarget(p) { return p.type === "dlg" ? sq("#dlg-name .val") : sq("#dp-" + p.type + " .tx"); }
+
+function render(i) {
+  var st = SCENES[scene].steps[i];
+  step_ = i;
+  stage.querySelectorAll(".ripple, .tip").forEach(function (n) { n.remove(); });
+  keysEl.hidden = true; keysEl.innerHTML = "";
+  LIVE = clone(st.before);
+  redraw();
+  captionEl.innerHTML = '<span class="sn">' + (i + 1) + "</span><span>" + ltr(st.say) + "</span>";
+  answerEl.hidden = true;
+  drawDots();
+  return st;
+}
+function instant(st) {
+  st.path.forEach(function (p) {
+    if (p.at) { moveCursor(targetOf(p.at), false); }
+    if (p.drag) { var e = dragEnds(p.drag); if (e) { moveCursor(e.to, false); } }
+    /* the keys stay in sight only when they were the last thing done */
+    if (p.key) { showKeys(p.key, true); } else { keysEl.hidden = true; }
+    if (p.type !== undefined) { typed(LIVE, p); redraw(); }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+  });
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+}
+async function animate(st, my) {
+  for (var k = 0; k < st.path.length; k++) {
+    var p = st.path[k];
+    if (p.at) {
+      var t = targetOf(p.at);
+      if (t) { moveCursor(t, true); await wait((REDUCED ? 250 : 860) * speed, my); }
+    }
+    if (p.drag) {
+      var e = dragEnds(p.drag);
+      if (e) {
+        moveCursor(e.from, true); await wait((REDUCED ? 250 : 860) * speed, my);
+        clickFx("drag");
+        moveCursor(e.to, true, true); await wait((REDUCED ? 300 : 1250) * speed, my);
+      }
+    }
+    if (p.act === "click") { clickFx("click"); await wait(380 * speed, my); }
+    if (p.key) {
+      showKeys(p.key, false); await wait(420 * speed, my);
+      showKeys(p.key, true); await wait(380 * speed, my);
+    }
+    if (p.type !== undefined) {
+      var full = textOf(p), el = typeTarget(p);
+      var each = Math.max(26, Math.min(70, 1700 / full.length)) * speed;
+      for (var n = 1; n <= full.length; n++) {
+        if (el) { el.textContent = full.slice(0, n); }
+        await wait(REDUCED ? 5 : each, my);
+      }
+      typed(LIVE, p); redraw();
+    }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+    await wait(280 * speed, my);
+  }
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+  await wait(dwell(st) * speed, my);
+}
+
+function go(sc, i, anim) {
+  var my = ++token;
+  if (sc !== scene || !qEl.innerHTML) { scene = sc; drawInfo(); drawHead(); drawTasks(); }
+  var st = render(i);
+  if (!anim) { instant(st); return; }
+  animate(st, my).then(function () {
+    if (my !== token) { return; }
+    if (playing && !lastStep()) { go(scene, step_ + 1, true); } else { setPlaying(false); }
+  }, function () {});
+}
+function setPlaying(on) {
+  playing = on;
+  playEl.innerHTML = on
+    ? '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" fill="currentColor"/><rect x="8.4" y="1.5" width="3.6" height="11" fill="currentColor"/></svg><span class="lb">وەستان</span>'
+    : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg><span class="lb">لێدان</span>';
+}
+function play() {
+  startEl.hidden = true;
+  if (playing) { setPlaying(false); go(scene, step_, false); return; }
+  setPlaying(true);
+  bringIntoView();
+  go(scene, lastStep() && !answerEl.hidden ? 0 : step_, true);
+}
+function stop() { setPlaying(false); startEl.hidden = true; }
+function setHash() { try { history.replaceState(null, "", "#" + (scene + 1)); } catch (e) {} }
+function nextStep() {
+  stop();
+  if (!lastStep()) { go(scene, step_ + 1, true); }
+  else if (scene < SCENES.length - 1) { go(scene + 1, 0, true); setHash(); }
+}
+function prevStep() {
+  stop();
+  if (step_ > 0) { go(scene, step_ - 1, true); }
+  else if (scene > 0) { go(scene - 1, SCENES[scene - 1].steps.length - 1, true); setHash(); }
+}
+
+function drawTasks() {
+  tasksEl.innerHTML = SCENES.map(function (s, n) {
+    return '<button type="button" data-task="' + n + '"' + (n === scene ? ' aria-current="true"' : "") +
+      (done[n] ? ' class="done"' : "") + '><span class="n">' + (done[n] && n !== scene ? "&#x2713;" : n + 1) +
+      "</span><span>" + ltr(s.name) + "</span></button>";
+  }).join("");
+}
+function drawInfo() {
+  var sc = SCENES[scene];
+  qEl.innerHTML = '<p class="meta">هەنگاوی ' + (scene + 1) + " لە " + SCENES.length + " · وانەی 5، " + esc(sc.part) + "</p>" +
+    "<h2>" + ltr(sc.name) + '</h2><p class="ku">' + ltr(sc.learn) + "</p>";
+}
+function drawHead() {
+  headEl.innerHTML = "هەنگاوی " + (scene + 1) + " لە " + SCENES.length + " · <b>" + ltr(SCENES[scene].name) + "</b>";
+}
+function drawDots() {
+  var n = SCENES[scene].steps.length, html = "";
+  for (var k = 0; k < n; k++) {
+    html += '<button type="button" class="dot' + (k === step_ ? " on" : (k < step_ ? " past" : "")) + '" data-step="' + k +
+      '" aria-label="بەشی ' + (k + 1) + '">' + (k + 1) + "</button>";
+  }
+  dotsEl.innerHTML = html;
+}
+function showAnswer() {
+  var more = scene < SCENES.length - 1;
+  answerEl.innerHTML = '<span class="ok">&#x2713;</span>' +
+    (more ? '<p class="hint">هەنگاوی ' + (scene + 1) + " تەواو بوو.</p>" +
+            '<button class="btn main" type="button" id="nexttask">هەنگاوی داهاتوو &#x2190;</button>'
+          : '<p class="hint">سی ڤییەکەت تەواو بوو. ئەمە نموونە تەواوەکەیە، وەک PDF:</p>' +
+            '<a class="btn main" href="CV_Sample.pdf" target="_blank" rel="noopener">' + ltr("CV_Sample.pdf") + "</a>");
+  answerEl.hidden = false;
+  if (!done[scene]) {
+    done[scene] = true;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+    drawTasks();
+  }
+}
+function openTask(n, autoplay) {
+  stop();
+  if (autoplay) { setPlaying(true); bringIntoView(); }
+  go(n, 0, !!autoplay);
+  setHash();
+}
+
+/* ---- full screen: the browser's, or the whole window where a page cannot
+   have the browser's - an iPhone gives it to videos only. */
+var SVG_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVG_SMALL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function browserFull() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function drawFull(on) {
+  var label = on ? "دەرچوون لە فول سکرین" : "فول سکرین";
+  fullEl.innerHTML = on ? SVG_SMALL : SVG_FULL;
+  fullEl.title = label;
+  fullEl.setAttribute("aria-label", label);
+  fullEl.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function syncFull() {
+  var on = browserFull() === playerEl || playerEl.classList.contains("full");
+  playerEl.classList.toggle("is-full", on);
+  document.documentElement.classList.toggle("noscroll", playerEl.classList.contains("full"));
+  drawFull(on);
+  fit();
+}
+function windowFull() { playerEl.classList.add("full"); syncFull(); }
+function toggleFull() {
+  if (browserFull()) {
+    var out = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    if (out && typeof out.then === "function") { out.then(null, function () {}); }
+    return;
+  }
+  if (playerEl.classList.contains("full")) { playerEl.classList.remove("full"); syncFull(); return; }
+  var ask = playerEl.requestFullscreen || playerEl.webkitRequestFullscreen;
+  if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { windowFull(); return; }
+  try {
+    var p = ask.call(playerEl);
+    if (p && typeof p.then === "function") { p.then(null, windowFull); }
+  } catch (e) { windowFull(); }
+}
+
+tasksEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-task]");
+  if (b) { openTask(Number(b.dataset.task), true); }
+});
+dotsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-step]");
+  if (b) { stop(); go(scene, Number(b.dataset.step), true); }
+});
+answerEl.addEventListener("click", function (e) {
+  if (e.target.closest("#nexttask")) { openTask(scene + 1, true); }
+});
+wrapEl.addEventListener("click", play);
+playEl.addEventListener("click", play);
+document.getElementById("next").addEventListener("click", nextStep);
+document.getElementById("prev").addEventListener("click", prevStep);
+document.getElementById("again").addEventListener("click", function () {
+  startEl.hidden = true; setPlaying(true); bringIntoView(); go(scene, 0, true);
+});
+document.getElementById("speed").addEventListener("change", function (e) { speed = Number(e.target.value) || 1; });
+fullEl.addEventListener("click", toggleFull);
+document.addEventListener("fullscreenchange", syncFull);
+document.addEventListener("webkitfullscreenchange", syncFull);
+document.addEventListener("fullscreenerror", windowFull);
+document.addEventListener("webkitfullscreenerror", windowFull);
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) { return; }
+  var t = e.target.tagName;
+  if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA") { return; }
+  if (e.key === "Escape" && playerEl.classList.contains("full")) { toggleFull(); }
+  else if (e.key === " ") { if (t !== "BUTTON") { e.preventDefault(); play(); } }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); nextStep(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); prevStep(); }
+  else if (e.code === "KeyF") { toggleFull(); }
+});
+var lastW = 0, lastH = 0;
+window.addEventListener("resize", function () {
+  var w = window.innerWidth, h = window.innerHeight;
+  if (!isFull() && w === lastW && Math.abs(h - lastH) < 120) { return; }
+  lastW = w; lastH = h;
+  fit();
+});
+
+/* #8 opens step 8; #8.3 its third part, as it ends */
+setPlaying(false);
+drawFull(false);
+var hashParts = location.hash.slice(1).split(".");
+var first = Math.min(SCENES.length, Math.max(1, parseInt(hashParts[0], 10) || 1)) - 1;
+var firstPart = Math.min(SCENES[first].steps.length, Math.max(1, parseInt(hashParts[1], 10) || 1)) - 1;
+go(first, firstPart, false);
+fit();
+go(scene, step_, false);
+lastW = window.innerWidth; lastH = window.innerHeight;
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () { fit(); if (!playing) { go(scene, step_, false); } }, function () {});
+}
+
+/* On the student site the page closes for a real paper, with the lesson
+   guide: closed.json beside it says so, the switch the lecturer flips.
+   Opened as a file there is no switch, and it stays open. */
+if (/^https?:$/.test(location.protocol)) {
+  fetch("closed.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (flag) {
+      if (!flag || !flag.closed) { return; }
+      token++;
+      playing = false;
+      document.documentElement.classList.remove("noscroll");
+      document.body.innerHTML = '<div class="wrap shut"><h1>' + esc(flag.message_ku || "لاپەڕەکە لە کاتی تاقیکردنەوەدا داخراوە.") +
+        "</h1><p>" + esc(flag.message_en || "This page is closed during the examination.") + "</p></div>";
+    }, function () {});
+}
+</script>
+</body>
+</html>

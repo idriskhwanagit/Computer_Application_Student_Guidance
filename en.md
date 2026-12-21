@@ -863,6 +863,78 @@ your name big and bold. Save it in your own folder, as Word and as PDF.
 
 > **Quiz 1:** at the start of lesson 6, on this lesson: online, in English, on a Word file you download.
 
+[▶ Your CV in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/cv-tutorial.html)
+
+This tutorial makes the CV of a made-up student on a Word screen, step by step. Do the same steps, but write
+your own name, phone number, e-mail, studies and skills. It uses only what this lesson teaches. The finished
+CV looks like this: [CV_Sample.pdf](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/CV_Sample.pdf)
+
+<!-- collapse -->
+### The steps, with pictures
+
+**Word's rule:** type all the text first, then make it look good. To change anything, select the text first.
+
+**1. Open and save** (parts 1 and 6): **Start** → **Word** → **Blank document**. Before typing, press
+[[Ctrl+S]], name the file **CV**, choose your own folder in **Documents** and click **Save**.
+
+**2. Your name in English** (part 3): the taskbar must say **ENG**. Type your name in English and press [[Enter]].
+
+![After step 2](img/screens-lesson5-cv-02.webp)
+
+**3. Your name in Kurdish** (part 3): press [[Win+Space]] for the Kurdish keyboard, click **Right-to-Left**
+and type your name in Kurdish. Then press [[Enter]], [[Win+Space]] to go back to English, and click
+**Left-to-Right**.
+
+![After step 3](img/screens-lesson5-cv-03.webp)
+
+**4. Phone and e-mail** (part 3): type both on one line. The | is [[Shift+\]]. When you press [[Enter]],
+Word turns the e-mail into a blue link: that is fine. Press [[Enter]] once more for an empty line.
+
+![After step 4](img/screens-lesson5-cv-04.webp)
+
+**5. Studies** (part 3): type **EDUCATION**, then your university and stage, and your school, each on a line
+of its own. Leave an empty line at the end.
+
+![After step 5](img/screens-lesson5-cv-05.webp)
+
+**6. Skills** (part 3): type **SKILLS**, then three of your skills, each on a line of its own. Press [[Ctrl+S]].
+
+![After step 6: all the text is typed](img/screens-lesson5-cv-06.webp)
+
+**7. One font for the page** (part 4): [[Ctrl+A]] → font **Segoe UI** → size **11**. This font has every
+Kurdish letter.
+
+![After step 7](img/screens-lesson5-cv-07.webp)
+
+**8. Your name in English** (parts 4 and 5): select it with the mouse → size **26** → [[Ctrl+B]] → the arrow
+beside **A** → under **Standard Colors**, **Dark Blue** → [[Ctrl+E]].
+
+![After step 8](img/screens-lesson5-cv-08.webp)
+
+**9. The Kurdish name and the contact line** (parts 4 and 5): select both lines and press [[Ctrl+E]]. Then
+select the Kurdish name alone: size **16**, colour **Blue**.
+
+![After step 9](img/screens-lesson5-cv-09.webp)
+
+**10. The headings** (part 4): select **EDUCATION** → size **14** → [[Ctrl+B]] → colour **Blue**. Do the same
+for **SKILLS**.
+
+![After step 10](img/screens-lesson5-cv-10.webp)
+
+**11. Line spacing** (part 5): [[Ctrl+A]] → **Line and Paragraph Spacing** → **1.5**. Then click inside the
+page.
+
+![After step 11: the CV is ready](img/screens-lesson5-cv-11.webp)
+
+**12. Save, and a PDF** (parts 6 and 7): press [[Ctrl+S]]. Then **File** → **Save As** → **Browse** →
+**Save as type**: **PDF** → **Save**. Your folder now holds **CV.docx** and **CV.pdf**.
+
+**13. Check it before you send it:**
+
+- [ ] Name, phone number, university e-mail, studies and skills are all there (4 marks)
+- [ ] My name is big and bold (2 marks)
+- [ ] It is saved in my folder as Word and as PDF (4 marks)
+
 ## Check yourself — lesson 5
 
 - [ ] I can type Kurdish and English in Word
