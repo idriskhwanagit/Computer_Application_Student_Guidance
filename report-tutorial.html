@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ڕاپۆرتەکەت لە Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* ---------------------------------------------------------------------------
+   The report homework's Word part, played step by step: written by
+   docs/report_tutorial.py from this template and the sample report's facts.
+   Its Word, its player and its look come from _cv_tutorial_template.html.
+   Edit this file, not the page it writes. The page around the screen is the student guide's, as the mock
+   midterm's tutorial is; the screen inside is Word as it looks, light,
+   whatever the page's theme.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper:      #f7f9fb;
+  --surface:    #ffffff;
+  --surface-2:  #eef2f6;
+  --ink:        #16202b;
+  --ink-soft:   #4a5a6b;
+  --ink-faint:  #7d8b99;
+  --rule:       #dde5ec;
+  --accent:     #0d6e6e;
+  --accent-ink: #0a5757;
+  --accent-wash:#e2f1f0;
+  --warn:       #9c5410;
+  --warn-wash:  #fbf1e3;
+  --good:       #1d7a4c;
+  --good-wash:  #e3f4ea;
+  --shadow:     0 1px 2px rgba(18, 40, 56, .06), 0 8px 24px -16px rgba(18, 40, 56, .35);
+  --f-ui:   "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --f-la:   "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0e141a;
+    --surface:    #151d25;
+    --surface-2:  #1c262f;
+    --ink:        #e4ecf2;
+    --ink-soft:   #a6b4c1;
+    --ink-faint:  #7d8b99;
+    --rule:       #25313c;
+    --accent:     #56c4bd;
+    --accent-ink: #7ad6cf;
+    --accent-wash:#122e30;
+    --warn:       #e0a464;
+    --warn-wash:  #2c2317;
+    --good:       #6fd3a0;
+    --good-wash:  #13291e;
+    --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0e141a;
+  --surface:    #151d25;
+  --surface-2:  #1c262f;
+  --ink:        #e4ecf2;
+  --ink-soft:   #a6b4c1;
+  --ink-faint:  #7d8b99;
+  --rule:       #25313c;
+  --accent:     #56c4bd;
+  --accent-ink: #7ad6cf;
+  --accent-wash:#122e30;
+  --warn:       #e0a464;
+  --warn-wash:  #2c2317;
+  --good:       #6fd3a0;
+  --good-wash:  #13291e;
+  --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-ui);
+       line-height: 1.75; font-size: 16px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 6px 16px 56px; }
+header.wrap { padding-top: 22px; padding-bottom: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header .kicker { margin: 0; color: var(--accent); font-weight: 700; font-size: .9rem; }
+header h1 { margin: .15rem 0 .5rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); line-height: 1.35; }
+header .lede { margin: 0 0 .6rem; color: var(--ink-soft); max-width: 80ch; }
+.note { margin: 0; background: var(--accent-wash); border-inline-start: 4px solid var(--accent);
+        padding: .65rem .95rem; border-radius: 8px; max-width: 80ch; }
+.note + .note { margin-top: .5rem; }
+.how { margin: 0 0 1.1rem; color: var(--ink-faint); font-size: .92rem; }
+
+.tasks-h { margin: 1.6rem 0 0; font-size: 1.05rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .45rem;
+         margin: .55rem 0 0; }
+.tasks button { display: flex; align-items: center; gap: .55rem; text-align: start; min-height: 44px;
+                padding: .4rem .6rem; border: 1px solid var(--rule); border-radius: 10px;
+                background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem;
+                line-height: 1.4; cursor: pointer; }
+.tasks button:hover { border-color: var(--accent); }
+.tasks .n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid;
+            place-items: center; background: var(--surface-2); font-weight: 700; font-size: .85rem; }
+.tasks button[aria-current="true"] { border-color: var(--accent); background: var(--accent-wash); }
+.tasks button[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+.tasks button.done .n { background: var(--good-wash); color: var(--good); }
+.tasks button.done[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+
+/* what to write, and the common problems: under the steps */
+.help { margin: 1.8rem 0 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+        padding: .9rem 1.2rem 1rem; box-shadow: var(--shadow); }
+.help h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.help p { margin: .3rem 0; }
+.help ol, .help ul { margin: .4rem 0 .2rem; padding-inline-start: 1.4rem; }
+.help li { margin: .4rem 0; }
+.help li > b:first-child bdi { font-family: var(--f-la); font-weight: 600; }
+.help .sub { color: var(--ink-soft); font-size: .92rem; }
+.help .rule { margin-top: .75rem; padding: .55rem .85rem; border-radius: 8px; background: var(--warn-wash);
+              border-inline-start: 4px solid var(--warn); }
+
+.q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+     padding: .9rem 1.1rem 1rem; box-shadow: var(--shadow); }
+.q .meta { margin: 0; color: var(--ink-faint); font-size: .85rem; }
+.q h2 { margin: .1rem 0 .4rem; font-size: 1.25rem; }
+.q .ku { margin: 0; }
+
+/* ---- the player: the screen with its bar of buttons, then the head and the
+   line that says what to do - under the screen, or beside it when that makes
+   the screen bigger. fit() sets --sw and --sh, the size of the screen. */
+.player { --sw: min(960px, calc(100vw - 32px)); --sh: calc(var(--sw) * .625); --side: 360px;
+          display: grid; grid-template-columns: var(--sw);
+          justify-content: center; align-items: start; margin: 14px 0 12px; padding: 0 16px; }
+.p-side { display: contents; }
+.p-head { order: 1; margin: 0 0 8px; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.p-head b { color: var(--ink); font-size: 1.05rem; }
+.p-screen { order: 2; width: var(--sw); overflow: hidden; border-radius: 10px; background: #16202b;
+            box-shadow: var(--shadow); }
+.player.side { grid-template-columns: var(--sw) var(--side); column-gap: 16px; }
+.player.side .p-screen { order: 1; }
+.player.side .p-side { order: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player.side .p-head, .player.side .caption, .player.side .answer { margin: 0; }
+.stagewrap { position: relative; width: var(--sw); height: var(--sh); direction: ltr; overflow: hidden; cursor: pointer; }
+.start { position: absolute; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center;
+         gap: .5rem; border: 0; background: rgba(8, 18, 28, .42); color: #fff;
+         font: 700 1.05rem var(--f-ui); cursor: pointer; }
+.start .disc { width: 76px; height: 76px; border-radius: 50%; background: #0d6e6e; display: grid;
+               place-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .35); }
+.start .disc svg { width: 30px; height: 30px; margin-left: 5px; }
+.start[hidden] { display: none; }
+
+.caption { order: 3; display: flex; gap: .75rem; align-items: flex-start; min-height: 4.4em; margin: 10px 0 0;
+           background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+           padding: .7rem 1rem; font-size: 1.08rem; line-height: 1.8; }
+.caption .sn { flex: none; width: 1.9rem; height: 1.9rem; margin-top: .15rem; border-radius: 50%;
+               display: grid; place-items: center; background: var(--accent); color: var(--surface);
+               font-weight: 700; font-size: .9rem; line-height: 1; }
+/* a short English piece is never broken over two lines: a break inside it
+   puts its parts in the wrong order. A long example stands on its own line */
+bdi.nw, .help bdi { white-space: nowrap; }
+.ex { display: block; margin: .25em 0; padding: .1em .45em; border-radius: 6px; background: var(--surface-2);
+      border: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: .86em; overflow-wrap: anywhere; }
+
+/* the bar under the screen, dark as a video player's, in both themes. The
+   page reads from the right, so previous is on the right and next on the left */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 8px; color: #fff; }
+.pb { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 40px; min-height: 40px;
+      padding: 0 .7rem; border: 0; border-radius: 8px; background: transparent; color: #fff;
+      font: 500 .92rem/1 var(--f-ui); cursor: pointer; }
+.pb:hover { background: rgba(255, 255, 255, .13); }
+.pb.main { padding: 0 .95rem; background: #0d6e6e; font-weight: 700; }
+.pb.main:hover { background: #108080; }
+.pb svg { width: 16px; height: 16px; flex: none; }
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 auto; }
+.dot { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
+       background: transparent; color: #d5dee6; font: 500 .8rem var(--f-ui); cursor: pointer; }
+.dot:hover { border-color: #fff; }
+.dot.past { background: rgba(255, 255, 255, .16); }
+.dot.on { background: #fff; border-color: #fff; color: #16202b; font-weight: 700; }
+.speed { display: inline-flex; align-items: center; gap: .35rem; color: #c9d4de; font-size: .85rem; }
+.speed select { min-height: 34px; padding: 0 .35rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px;
+                background: #223040; color: #fff; font: inherit; }
+.bar :focus-visible { outline-color: #7ad6cf; }
+.player.narrow .bar { gap: 4px; padding: 6px; }
+.player.narrow .pb:not(.main) .lb, .player.narrow .speed .lb { display: none; }
+.player.narrow .pb:not(.main) { padding: 0; }
+.player.narrow .pb.main { padding: 0 .7rem; }
+.player.narrow .steps { order: -1; flex-basis: 100%; margin: 0 0 2px; gap: 5px; }
+.player.narrow .dot { width: 30px; height: 30px; }
+.player.narrow #again { margin-inline-start: auto; }
+
+.player.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 12px; overflow: auto;
+                  align-content: center; background: #0b1117; }
+.player.is-full .p-head { color: #b9c6d2; }
+.player.is-full .p-head b { color: #fff; }
+html.noscroll, html.noscroll body { overflow: hidden; }
+
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .95rem;
+       border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink);
+       font: inherit; font-size: .95rem; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+
+.answer { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 10px;
+          background: var(--good-wash); border: 1px solid var(--good); border-radius: 12px; padding: .8rem 1.1rem; }
+.answer[hidden] { display: none; }
+.answer .ok { width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+              background: var(--good); color: var(--surface); font-weight: 700; font-size: 1.2rem; }
+.answer .hint { margin: 0; font-size: .95rem; }
+.answer .btn { margin-inline-start: auto; }
+
+.shut { padding-top: 18vh; text-align: center; }
+.shut h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+.shut p { color: var(--ink-soft); direction: ltr; }
+footer { margin-top: 2.2rem; color: var(--ink-faint); font-size: .85rem; border-top: 1px solid var(--rule);
+         padding-top: .8rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .caption { font-size: 1rem; }
+  .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 520px) {
+  header.wrap { padding-top: 10px; }
+  header .kicker { font-size: .8rem; }
+  header h1 { margin: 0 0 .35rem; font-size: 1.25rem; }
+  header .lede { display: none; }
+  .note { padding: .45rem .8rem; font-size: .85rem; line-height: 1.6; }
+}
+
+/* ---- the screen: drawn at 960 x 600 and scaled to the page ------------- */
+.stage { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0;
+         overflow: hidden; direction: ltr; text-align: left;
+         font: 12.5px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: #1b1b1b; background: #1d4f9c; -webkit-user-select: none; user-select: none; }
+#screen { position: absolute; inset: 0; }
+.desk { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(70% 80% at 62% 108%, #b9d6ff 0%, #5b97f0 26%, #2a64c9 52%, #163f8f 76%, #0e2b66 100%); }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center;
+           justify-content: center; gap: 4px; background: rgba(238, 242, 248, .96); border-top: 1px solid #cfd6df; z-index: 15; }
+.tb { width: 38px; height: 36px; border-radius: 6px; display: grid; place-items: center; position: relative; }
+.tb svg { width: 22px; height: 22px; display: block; }
+.tb.on { background: rgba(255, 255, 255, .75); }
+.tb.on::after { content: ""; position: absolute; bottom: 2px; left: 15px; width: 8px; height: 3px;
+                border-radius: 2px; background: #0067c0; }
+.tray { position: absolute; right: 10px; top: 4px; display: flex; align-items: center; gap: 10px; }
+.lang { min-width: 34px; padding: 2px 5px; border-radius: 4px; font-size: 11.5px; font-weight: 600; text-align: center; }
+.clock { font-size: 11.5px; text-align: right; line-height: 1.35; }
+
+.win { position: absolute; display: flex; flex-direction: column; overflow: hidden; background: #fff; }
+.win.max { left: 0; top: 0; width: 960px; height: 556px; }
+.ctl { width: 44px; align-self: stretch; display: grid; place-items: center; font-size: 12px; }
+
+/* Word */
+.wd-title { height: 30px; flex: none; display: flex; align-items: center; gap: 10px; padding-left: 10px;
+            background: #2b579a; color: #fff; font-size: 12px; white-space: nowrap; }
+.wd-title .auto { display: flex; align-items: center; gap: 6px; opacity: .95; }
+.wd-title .sw { width: 30px; height: 14px; border: 1.3px solid #fff; border-radius: 8px; position: relative; }
+.wd-title .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.wd-title .qa { display: flex; gap: 8px; opacity: .95; }
+.wd-title .qa svg { width: 15px; height: 15px; display: block; }
+.wd-title .name { margin-left: 70px; font-size: 12.5px; padding: 1px 4px; border-radius: 3px; }
+.wd-title .find { margin-left: 22px; width: 250px; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+                  border-radius: 4px; background: rgba(255, 255, 255, .28); color: #fff; font-size: 11.5px; }
+.wd-title .sp { flex: 1; }
+.wd-title .ctl { color: #fff; }
+.wd-tabs { height: 28px; flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 6px; background: #f3f2f1; font-size: 12.5px; }
+.wd-tabs span { padding: 4px 9px 5px; border-radius: 3px 3px 0 0; }
+.wd-tabs .on { color: #2b579a; font-weight: 600; box-shadow: inset 0 -3px 0 #2b579a; }
+.wd-tabs .file { color: #1b1b1b; }
+.wd-tabs .file.hot { background: #2b579a; color: #fff; }
+.wd-rb { height: 92px; flex: none; display: flex; background: #f3f2f1; border-bottom: 1px solid #dad8d6; padding: 4px 4px 0; }
+.grp { position: relative; display: flex; flex-direction: column; padding: 2px 8px 0; border-right: 1px solid #dad8d6; }
+.grp .gl { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; color: #555; font-size: 11px; }
+.row { display: flex; align-items: center; gap: 3px; height: 28px; }
+.paste { width: 46px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; padding-top: 2px; }
+.paste svg { width: 30px; height: 32px; display: block; }
+.box { height: 22px; display: flex; align-items: center; background: #fff; border: 1px solid #c8c6c4; border-radius: 2px; font-size: 12px; }
+.box .v { flex: 1; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+.box .dd { width: 16px; height: 100%; display: grid; place-items: center; border-left: 1px solid transparent; color: #444; font-size: 9px; }
+.box.hot { border-color: #2b579a; }
+.box.hot .dd { background: #c7e0f4; border-left-color: #c8c6c4; }
+.b { min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 2px; font-size: 13.5px; color: #222; }
+.b svg { width: 16px; height: 16px; display: block; }
+.b.on { background: #c8c6c4; }
+.b.hot { background: #c7e0f4; }
+.split { display: flex; align-items: center; border-radius: 2px; }
+.split .dd { width: 12px; height: 24px; display: grid; place-items: center; font-size: 8px; color: #444; }
+.split.hot { background: #c7e0f4; }
+.bsep { width: 1px; height: 18px; margin: 0 3px; background: #d0cecc; }
+.styles { display: flex; gap: 4px; padding-top: 4px; }
+.style { width: 84px; height: 54px; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px;
+         background: #fff; border: 1px solid #e1dfdd; font: 14px Cambria, Georgia, serif; }
+.style.on { border-color: #2b579a; }
+.style.h1 { color: #2f5496; font: 17px "Calibri Light", Calibri, sans-serif; }
+
+.wd-doc { flex: 1; position: relative; overflow: hidden; background: #e8e8e8; }
+.dp { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp .lnk { color: var(--link); text-decoration: underline; }
+.hl { background: #c9d9ef; }
+.caret { display: inline-block; width: 1.5px; height: 1.15em; margin: 0 1px; vertical-align: -.2em; background: #000;
+         animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.wd-status { height: 22px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 12px; background: #f3f2f1;
+             border-top: 1px solid #e1dfdd; color: #333; font-size: 11.5px; }
+.wd-status .r { margin-left: auto; display: flex; gap: 22px; }
+
+/* the Word start screen and File */
+.ws { flex: 1; display: flex; min-height: 0; }
+.ws-side { width: 170px; flex: none; padding: 14px 0; background: #2b579a; color: #fff; }
+.ws-side .t { padding: 0 18px 16px; font-size: 20px; font-weight: 600; }
+.ws-side .i { padding: 9px 18px; font-size: 13px; }
+.ws-side .i.on { background: rgba(255, 255, 255, .18); }
+.ws-main { flex: 1; padding: 22px 30px; background: #fff; }
+.ws-main h2 { margin: 0 0 18px; font: 400 26px "Segoe UI", system-ui, sans-serif; }
+.tiles { display: flex; gap: 18px; }
+.tile { width: 118px; text-align: center; font-size: 12px; padding: 3px; border-radius: 3px; }
+.tile .pg { height: 150px; margin-bottom: 6px; background: #fff; border: 1px solid #c8c6c4; }
+.tile .pg.blue { background: linear-gradient(#2b579a 0 40%, #fff 40%); }
+.bs-main { flex: 1; padding: 22px 30px; background: #fff; }
+.bs-main h2 { margin: 0 0 16px; font: 400 28px "Segoe UI", system-ui, sans-serif; }
+.places { display: flex; flex-direction: column; gap: 4px; width: 300px; }
+.place { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 3px; font-size: 13.5px; }
+.place svg { width: 26px; height: 26px; display: block; }
+.place.hot { background: #dbe7f5; }
+
+/* the Save As window of Windows */
+.dlg { position: absolute; left: 150px; top: 62px; z-index: 20; width: 660px; height: 420px; display: flex; flex-direction: column;
+       background: #fff; border: 1px solid #9aa4ae; box-shadow: 0 18px 50px rgba(0, 0, 0, .38); }
+.dlg-t { height: 30px; flex: none; display: flex; align-items: center; padding-left: 12px; font-size: 12px; }
+.dlg-t .sp { flex: 1; }
+.dlg-bar { height: 34px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.dlg-bar .addr { flex: 1; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; font-size: 12px; }
+.dlg-bar .srch { width: 170px; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; color: #777; font-size: 12px; }
+.dlg-main { flex: 1; display: flex; min-height: 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.dlg-nav { width: 150px; flex: none; padding: 6px 0; border-right: 1px solid #eee; font-size: 12px; }
+.dlg-nav div { display: flex; align-items: center; gap: 8px; padding: 4px 12px; }
+.dlg-nav svg { width: 15px; height: 15px; display: block; }
+.dlg-nav .on { background: #cce8ff; }
+.dlg-list { flex: 1; padding: 6px 10px; font-size: 12px; color: #444; }
+.dlg-list .hd { display: flex; padding: 2px 0 6px; color: #4d6082; border-bottom: 1px solid #eee; }
+.dlg-list .hd span { width: 200px; }
+.dlg-list .none { padding-top: 22px; text-align: center; color: #6b6b6b; }
+.dlg-f { flex: none; padding: 8px 12px 10px; font-size: 12px; }
+.fld { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fld label { width: 86px; text-align: right; }
+.fld .in { flex: 1; height: 24px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #7a7a7a; background: #fff; }
+.fld .in .val { white-space: pre; }
+.fld .in.sel { justify-content: space-between; }
+.fld .in.hot { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.opts { display: flex; gap: 26px; margin: 4px 0 2px 96px; color: #333; }
+.opts .ck { display: inline-grid; place-items: center; width: 13px; height: 13px; margin-right: 5px; border: 1px solid #333;
+            font-size: 10px; line-height: 1; vertical-align: -2px; }
+.dlg-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.dlg-b span { min-width: 84px; padding: 4px 12px; text-align: center; border: 1px solid #adadad; background: #e1e1e1; }
+.dlg-b .main { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+
+/* menus: placed under what opens them after drawing */
+.menu { position: absolute; z-index: 25; min-width: 150px; padding: 4px 0; background: #fff;
+        border: 1px solid #c8c6c4; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); font-size: 12.5px; }
+.mh { padding: 5px 10px 3px; color: #2b579a; font-weight: 600; font-size: 11.5px; background: #f3f2f1; }
+.mi { height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 10px; white-space: nowrap; }
+.mi .g { width: 14px; flex: none; color: #333; text-align: center; }
+.mi.hot { background: #c7e0f4; }
+.msep { height: 1px; margin: 4px 0; background: #e1dfdd; }
+.sizes .mi { height: 21px; padding-left: 12px; }
+.pal { padding: 2px 8px 6px; }
+.pal .rw { display: flex; gap: 4px; margin-top: 3px; }
+.pal .rw.first { margin-bottom: 4px; }
+.pal .s { width: 16px; height: 16px; border: 1px solid rgba(0, 0, 0, .18); position: relative; }
+.pal .s.hot { outline: 2px solid #f29436; outline-offset: 0; }
+.pal .tipc { position: absolute; left: 6px; top: 22px; z-index: 2; padding: 2px 8px; background: #fff; border: 1px solid #c8c6c4;
+             box-shadow: 0 2px 6px rgba(0, 0, 0, .2); white-space: nowrap; font-size: 11.5px; }
+
+/* Start */
+.startm { position: absolute; left: 50%; bottom: 52px; z-index: 18; width: 540px; height: 470px; margin-left: -270px;
+          padding: 22px 30px; background: rgba(243, 245, 249, .97); border: 1px solid #d0d6de; border-radius: 10px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.startm .find { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 16px;
+                background: #fff; border: 1px solid #d6dbe1; color: #6b6b6b; }
+.startm .find svg { width: 14px; height: 14px; }
+.startm h4 { margin: 20px 0 10px; font-size: 13px; }
+.apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 4px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 6px; font-size: 11.5px; }
+.app .ai { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; color: #fff; font: 700 17px "Segoe UI", sans-serif; }
+
+/* Edge, with the PDF */
+.edge .ch-strip { height: 36px; flex: none; display: flex; align-items: flex-end; padding-left: 8px; background: #e3e6ea; }
+.edge .tab { height: 30px; width: 230px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff;
+             border-radius: 8px 8px 0 0; font-size: 12px; }
+.edge .tab .pdf { width: 16px; height: 16px; border-radius: 2px; background: #c4314b; color: #fff; display: grid; place-items: center; font-size: 7px; font-weight: 700; }
+.edge .omni { height: 36px; flex: none; display: flex; align-items: center; padding: 0 12px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+.edge .omni span { flex: 1; height: 26px; display: flex; align-items: center; padding: 0 12px; border-radius: 13px; background: #eef1f5; font-size: 12px; }
+.edge .tools { height: 32px; flex: none; display: flex; align-items: center; justify-content: center; gap: 22px; background: #fff;
+               border-bottom: 1px solid #e3e6ea; font-size: 12px; color: #444; }
+.edge .pdfbody { flex: 1; position: relative; overflow: hidden; background: #e9e9ea; }
+
+/* the check at the end */
+.panel { position: absolute; left: 71%; top: 46%; z-index: 30; width: 520px; transform: translate(-50%, -50%);
+         padding: 18px 22px 14px; background: #fff; border-radius: 12px; box-shadow: 0 18px 54px rgba(0, 0, 0, .4);
+         direction: rtl; text-align: right; font: 14px/1.6 "Vazirmatn", "Segoe UI", Tahoma, sans-serif; color: #16202b; }
+.panel h3 { margin: 0 0 8px; font-size: 17px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { padding: 6px 10px; border-bottom: 1px solid #e6e9ee; text-align: right; }
+.panel th { color: #4a5a6b; font-weight: 500; font-size: 13px; }
+.panel .ok { color: #1d7a4c; font-weight: 700; }
+.panel .m { white-space: nowrap; font-weight: 700; }
+
+.ring { border-radius: 4px; box-shadow: 0 0 0 3px #e5322d, 0 0 0 7px rgba(229, 50, 45, .25) !important;
+        animation: ring 1.4s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 3px #e5322d, 0 0 0 12px rgba(229, 50, 45, .06) !important; } }
+
+#cursor { position: absolute; left: 520px; top: 330px; z-index: 50; width: 22px; height: 30px; pointer-events: none;
+          transition-property: left, top; transition-duration: .8s; transition-timing-function: cubic-bezier(.45, .05, .25, 1); }
+#cursor svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.ripple { position: absolute; z-index: 49; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+          border: 3px solid #0d6e6e; pointer-events: none; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(3.4); opacity: 0; } }
+.tip { position: absolute; z-index: 51; padding: 2px 11px; border-radius: 12px; background: #16202b; color: #fff;
+       direction: rtl; white-space: nowrap; pointer-events: none; font: 500 13px/1.7 "Vazirmatn", "Segoe UI", sans-serif;
+       animation: tip 1.3s ease-out forwards; }
+@keyframes tip { 0% { opacity: 0; transform: translateY(4px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+#keys { position: absolute; left: 50%; bottom: 64px; z-index: 52; display: flex; align-items: center; gap: 8px;
+        transform: translateX(-50%); pointer-events: none; }
+#keys[hidden] { display: none; }
+.key { min-width: 48px; height: 44px; display: grid; place-items: center; padding: 0 14px; background: #fff;
+       border: 1px solid #b9bec5; border-bottom-width: 5px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+       font: 600 17px "Segoe UI", Arial, sans-serif; color: #1b1b1b; transition: transform .12s, border-bottom-width .12s; }
+.key.down { transform: translateY(3px); border-bottom-width: 2px; }
+#keys .plus { color: #fff; font: 700 20px "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+/* ---- the report's Word: pages under each other, as Word's Print Layout -- */
+.wd-pages { position: absolute; left: 50%; top: 14px; width: 680px; margin-left: -340px; transition: transform .35s ease; }
+.wd-page { position: relative; width: 680px; height: 962px; margin: 0 0 14px; background: #fff;
+           box-shadow: 0 0 0 1px #d6d6d6, 0 2px 6px rgba(0, 0, 0, .12); overflow: hidden; }
+.wd-page .body { position: relative; max-height: 798px; overflow: hidden; }
+.hfmode .body { opacity: .42; }
+.hf { position: absolute; left: 82px; right: 82px; min-height: 18px; font: 13.7px/1.3 Calibri, Carlito, "Segoe UI", sans-serif; color: #000; }
+.hf .tx { white-space: pre; }
+.hf.h { top: 41px; }
+.hf.f { bottom: 30px; }
+.hf.on.h { border-bottom: 1px dashed #2b579a; padding-bottom: 4px; }
+.hf.on.f { border-top: 1px dashed #2b579a; padding-top: 4px; }
+.hft, .hfs { position: absolute; padding: 0 6px; background: #dfe9f5; color: #2b579a; font: 10.5px/1.6 "Segoe UI", sans-serif; white-space: nowrap; }
+.hf.h .hft { left: -60px; bottom: -18px; }
+.hf.f .hft { left: -60px; top: -18px; }
+.hf.h .hfs { right: -60px; bottom: -18px; }
+.hf.f .hfs { right: -60px; top: -18px; }
+.hf .pn { margin-left: 2px; }
+.dt { width: 100%; border-collapse: collapse; margin: 0 0 9px; font-family: Calibri, Carlito, "Segoe UI", sans-serif; }
+.dt td { border: 1px solid #000; padding: 1px 6px; height: 19px; line-height: 1.22; vertical-align: top; }
+.dt td:first-child { width: 50%; }
+.dt td.hl { background: #c9d9ef; }
+.pic .pw { position: relative; display: inline-block; line-height: 0; }
+.pic img { display: block; }
+.pw.picked { outline: 1px solid #5b9bd5; }
+.pw .hd { position: absolute; right: -5px; bottom: -5px; width: 9px; height: 9px; border: 1px solid #5b9bd5; background: #fff; }
+.toc { font: 13.7px/1.75 Calibri, Carlito, "Segoe UI", sans-serif; }
+.toc .toch { margin: 0 0 6px; color: #2f5496; font: 18.3px/1.3 "Calibri Light", Calibri, Carlito, sans-serif; }
+.tl { display: flex; align-items: baseline; }
+.tl.l2 { padding-left: 13px; }
+.tl .lead { flex: 1; margin: 0 3px; border-bottom: 1.6px dotted #333; transform: translateY(-4px); }
+.toc.picked { outline: 1px solid #5b9bd5; }
+
+/* the Ribbon's big and small buttons */
+.wd-rb .grp { height: 86px; }
+.gin { display: flex; align-items: flex-start; gap: 2px; height: 66px; }
+.bb { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 44px; max-width: 76px; padding: 2px 4px;
+      border-radius: 2px; font-size: 11px; line-height: 1.15; text-align: center; color: #222; }
+.bb svg { width: 28px; height: 28px; display: block; }
+.bb.hot { background: #c7e0f4; }
+.stack { display: flex; flex-direction: column; gap: 1px; padding-top: 1px; }
+.stack.sp { padding: 4px 6px 0; font-size: 11px; color: #444; line-height: 1.55; }
+.sb { display: flex; align-items: center; gap: 4px; height: 21px; padding: 0 5px 0 3px; border-radius: 2px; font-size: 11.5px; white-space: nowrap; }
+.sb svg { width: 15px; height: 15px; display: block; }
+.sb.on { background: #c8c6c4; }
+.sb.hot { background: #c7e0f4; }
+.wd-tabs .ctx { color: #2b579a; }
+.styles .style { width: 80px; height: 56px; flex-direction: column; align-items: center; padding-top: 6px; gap: 2px;
+                 font: 14px Calibri, Carlito, sans-serif; color: #000; }
+.styles .style small { font: 11px "Segoe UI", sans-serif; color: #333; }
+.styles .style.h1 { color: #2f5496; font: 15px "Calibri Light", Calibri, sans-serif; }
+.styles .style.h2 { color: #2f5496; font: 13.5px "Calibri Light", Calibri, sans-serif; }
+.styles .style.ti { font: 19px "Calibri Light", Calibri, sans-serif; }
+.styles .style.hot { background: #c7e0f4; }
+
+/* menus with a line under each name, the table's squares, galleries */
+.menu.rich .ri { display: flex; flex-direction: column; padding: 5px 12px; }
+.ri b { font-weight: 600; }
+.ri span { color: #555; font-size: 11px; white-space: normal; line-height: 1.35; }
+.ri.hot { background: #c7e0f4; }
+.menu .grid { display: grid; grid-template-columns: repeat(10, 18px); gap: 3px; padding: 6px 10px; }
+.gc { width: 18px; height: 18px; border: 1px solid #b5b5b5; background: #fff; }
+.gc.on { border-color: #f29436; background: #fde9d9; }
+.gal { margin: 6px 10px 8px; padding: 6px 8px 10px; border: 1px solid #c8c6c4; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gal small { align-self: flex-start; color: #444; }
+.gal span { width: 140px; padding-top: 8px; border-top: 1px dashed #999; text-align: center; }
+.tg { padding: 6px 10px; }
+.tg b { display: block; font-weight: 600; margin-bottom: 3px; }
+.tp { display: flex; flex-direction: column; padding: 6px 8px; border: 1px solid #c8c6c4; font-size: 10.5px; line-height: 1.5; }
+.tp i { color: #2f5496; font-style: normal; font-size: 13px; }
+.tp .l2 { padding-left: 12px; }
+
+/* Word's own small windows */
+.wdlg { position: absolute; left: 50%; top: 104px; z-index: 22; transform: translateX(-50%); background: #fff;
+        border: 1px solid #9aa4ae; box-shadow: 0 18px 50px rgba(0, 0, 0, .38); font-size: 12px; }
+.wdlg .wt { height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+.wdlg .wr { display: flex; align-items: center; gap: 8px; padding: 4px 14px; }
+.wdlg .wr label { width: 86px; flex: none; }
+.wdlg .in { flex: 1; height: 22px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #7a7a7a; background: #fff; white-space: pre; }
+.wdlg .in.sel { justify-content: space-between; }
+.wdlg .in.hot { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.wdlg .in.num { flex: none; width: 64px; }
+.wdlg .ckb { width: 13px; height: 13px; flex: none; border: 1px solid #333; }
+.wdlg .rd { width: 13px; height: 13px; flex: none; border: 1px solid #333; border-radius: 50%; }
+.wdlg .rd.on { background: radial-gradient(circle, #222 0 3px, transparent 3.5px); }
+.wdlg .wh { padding: 6px 14px 0; color: #2b579a; }
+.wdlg .wb { display: flex; justify-content: flex-end; gap: 8px; padding: 6px 14px 10px; }
+.wdlg .wb span { min-width: 78px; padding: 3px 10px; text-align: center; border: 1px solid #adadad; background: #e1e1e1; }
+.wdlg .wb .main { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.dlg-list.grid { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+.dlg-list .file { width: 112px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 3px; }
+.dlg-list .file img { width: 92px; height: 70px; object-fit: cover; object-position: left top; border: 1px solid #ddd; }
+.dlg-list .file span { font-size: 11px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+.dlg-list .file.folder svg { width: 62px; height: 52px; display: block; }
+.dlg-list .file.on { background: #cce8ff; }
+.wdlg .ckb.on { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") center/11px no-repeat; }
+.wdlg .wr .b { min-width: 24px; height: 22px; }
+.msprev { margin: 4px 14px 6px; height: 64px; padding: 8px 10px; border: 1px solid #c8c6c4; overflow: hidden;
+          font-family: Calibri, Carlito, sans-serif; color: #000; line-height: 1.3; }
+.wdlg .desc { display: block; color: #444; font-size: 11px; line-height: 1.45; }
+
+/* View: the Navigation Pane, on the left of the pages */
+.navp { position: absolute; left: 0; top: 0; bottom: 0; z-index: 6; width: 220px; padding: 8px 10px; background: #fff;
+        border-right: 1px solid #d6d6d6; font-size: 12px; overflow: hidden; }
+.nvh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 15px; }
+.nvh .x { font-size: 12px; padding: 0 4px; }
+.nvs { height: 24px; display: flex; align-items: center; margin-bottom: 8px; padding: 0 8px; border: 1px solid #c8c6c4; color: #777; }
+.nvt { display: flex; gap: 14px; margin-bottom: 6px; border-bottom: 1px solid #e1dfdd; }
+.nvt span { padding: 2px 0 5px; }
+.nvt .on { color: #2b579a; font-weight: 600; box-shadow: inset 0 -2px 0 #2b579a; }
+.nvi { padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 2px; }
+.nvi.l2 { padding-left: 22px; }
+.nvi.on { background: #c7e0f4; }
+.wd-doc.nav .wd-pages { margin-left: -230px; }
+
+/* Settings, System, About; Win+Shift+S */
+.set { background: #f3f3f3; }
+.set-t { height: 32px; flex: none; display: flex; align-items: center; padding-left: 14px; font-size: 12px; color: #1b1b1b; }
+.set-t .sp { flex: 1; }
+.set-main { flex: 1; display: flex; min-height: 0; }
+.set-nav { width: 250px; flex: none; padding: 4px 10px; font-size: 13px; }
+.set-find { height: 30px; display: flex; align-items: center; margin: 4px 4px 10px; padding: 0 10px; background: #fbfbfb;
+            border: 1px solid #e5e5e5; border-bottom-color: #868686; border-radius: 4px; color: #5f5f5f; font-size: 12.5px; }
+.set-nav .ni { position: relative; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 4px; }
+.set-nav .ni.on { background: #eaeaea; }
+.set-nav .ni.on::before { content: ""; position: absolute; left: 0; top: 9px; width: 3px; height: 16px; border-radius: 2px; background: #005fb8; }
+.nic { width: 16px; height: 16px; flex: none; border-radius: 4px; }
+.set-page { flex: 1; padding: 6px 28px 0 18px; overflow: hidden; }
+.set-page h1 { margin: 4px 0 14px; font: 600 26px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #1b1b1b; }
+.set-page h1 .dim { color: #5f5f5f; }
+.srow, .scard { display: flex; align-items: center; gap: 14px; min-height: 54px; margin-bottom: 3px; padding: 6px 16px;
+                background: #fbfbfb; border: 1px solid #e5e5e5; border-radius: 5px; }
+.srow .sic { width: 18px; height: 18px; flex: none; border: 1.5px solid #444; border-radius: 4px; }
+.stx { display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; }
+.stx b { font-weight: 400; }
+.stx small { color: #5f5f5f; font-size: 11.5px; }
+.srow .chev { margin-left: auto; color: #5f5f5f; font-size: 18px; }
+.scard { min-height: 84px; margin-bottom: 8px; }
+.scard .dev { width: 70px; height: 46px; flex: none; border-radius: 4px; background: linear-gradient(135deg, #2b7cd3, #8fc3f5); }
+.scard .sbtn { margin-left: auto; padding: 4px 14px; border: 1px solid #e5e5e5; border-radius: 4px; background: #fdfdfd; font-size: 12.5px; }
+#about-img { display: block; width: 600px; }
+.snipdim { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, .45); }
+.snipdim.clear { background: transparent; }
+.sniphole { position: absolute; z-index: 41; border: 1px solid #fff; box-shadow: 0 0 0 3000px rgba(0, 0, 0, .45); }
+.sniptb { position: absolute; left: 50%; top: 10px; z-index: 42; display: flex; gap: 2px; padding: 4px; transform: translateX(-50%);
+          background: #f9f9f9; border: 1px solid #d6d6d6; border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.sniptb span { width: 34px; height: 30px; display: grid; place-items: center; border-radius: 4px; }
+.sniptb span.on { background: #e0e9f5; }
+.sniptb svg { width: 18px; height: 18px; display: block; }
+.toast { position: absolute; right: 12px; bottom: 56px; z-index: 30; width: 330px; padding: 10px 12px 12px; background: #f9f9f9;
+         border: 1px solid #d6d6d6; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font-size: 12px; line-height: 1.45; }
+.toast .th { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.toast .tb2 { display: flex; gap: 10px; align-items: flex-start; }
+.toast img { width: 110px; flex: none; border: 1px solid #ddd; }
+.toast small { color: #5f5f5f; }
+
+/* the PDF: all its pages, small, three to a row */
+.pdfbody .wd-pages { display: grid; grid-template-columns: repeat(3, 680px); gap: 24px; width: 2088px; margin-left: -230px;
+                     top: 10px; transform: scale(.22); transform-origin: 0 0; transition: none; }
+.pdfbody .wd-page { margin: 0; }
+.edge.checking .pdfbody .wd-pages { left: 3%; margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor, .wd-pages { transition: none; }
+  .ring, .tip, .ripple, .caret { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">قۆناغی یەکەم · <bdi dir="ltr">Computer Application</bdi> · وانەی 6 · ئەرکی ڕاپۆرت</p>
+  <h1>ڕاپۆرتەکەت لە Word، هەنگاو بە هەنگاو</h1>
+  <p class="lede">ڕاپۆرتێکی تەواو لەسەر شاشەیەکی Word دروست دەکرێت، هەنگاو بە هەنگاو و بە کوردی: فۆنتی 12، بەرگ، سێکشن،
+    سەردێڕ، وێنەی پەڕەی About، خشتە، هێدەر و فووتەر، ژمارەی پەڕە لە 1، خشتەی ناوەڕۆک و PDF. بابەتەکە بۆ هەمووان
+    یەکە، لاپتۆپی خۆت:<br>
+    <bdi dir="ltr"><b>My Laptop: Its Parts and How I Use It</b></bdi></p>
+  <p class="note"><b>تێبینی:</b> ئەمە ڕاپۆرتی قوتابییەکی خەیاڵییە. لە ڕاپۆرتەکەی خۆتدا ناو، بەروار، ئیمەیل، وێنەی
+    پەڕەی About و تایبەتمەندییەکانی لاپتۆپی خۆت دابنێ، و دەقەکە بە وشەی خۆت بنووسە: لە خوارەوەی هەنگاوەکان،
+    «چی بنووسیت؟» یارمەتیت دەدات. سکریپتەکە ئیمەیلی ناو ڕاپۆرتەکەت لەگەڵ ئیمەیلی ناردنەکەت بەراورد دەکات، و
+    ئەگەر دوو ڕاپۆرت وەک یەک بن، هەردووکیان دیار دەبن.</p>
+  <p class="note sample">نموونەی تەواو، وەک PDF: <a href="Report_Sample.pdf" target="_blank" rel="noopener"><bdi dir="ltr">Report_Sample.pdf</bdi></a></p>
+</header>
+
+<section class="player" id="player" aria-label="فێرکارییەکە">
+  <div class="p-screen">
+    <div class="stagewrap" id="wrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div id="screen"></div>
+        <div id="cursor"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 2 L2 24.5 L7.6 19.2 L11.6 28.2 L15.4 26.6 L11.5 17.7 L19.2 17.7 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div id="keys" hidden></div>
+      </div>
+      <button class="start" id="start" type="button">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg></span>
+        <span>دەستپێکردن</span>
+      </button>
+    </div>
+    <div class="bar" id="bar">
+      <button class="pb" id="prev" type="button" title="هەنگاوی پێشوو" aria-label="هەنگاوی پێشوو"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lb">پێشوو</span></button>
+      <button class="pb main" id="play" type="button"></button>
+      <button class="pb" id="next" type="button" title="هەنگاوی دواتر" aria-label="هەنگاوی دواتر"><span class="lb">دواتر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="steps" id="dots" aria-label="هەنگاوەکان"></div>
+      <button class="pb" id="again" type="button" title="دووبارە لە سەرەتاوە" aria-label="دووبارە"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 1.4v3.3H9.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="speed"><span class="lb">خێرایی</span>
+        <select id="speed" aria-label="خێرایی">
+          <option value="1.6">هێواش</option>
+          <option value="1" selected>ئاسایی</option>
+          <option value="0.65">خێرا</option>
+        </select>
+      </label>
+      <button class="pb" id="full" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="p-side">
+    <p class="p-head" id="phead"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <section class="answer" id="answer" aria-live="polite" hidden></section>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="how">کلیک لەسەر شاشەکە، یان کلیلی <bdi dir="ltr">Space</bdi>، لێدەدات یان دەوەستێنێت. کلیلی ← هەنگاوی
+    دواترە و کلیلی → هەنگاوی پێشوو. لە مۆبایل، مۆبایلەکە بە پاڵ بگرە.</p>
+  <section class="q" id="q"></section>
+  <h2 class="tasks-h">هەموو هەنگاوەکان</h2>
+  <nav class="tasks" id="tasks" aria-label="هەنگاوەکان"></nav>
+
+  <section class="help" id="what" aria-labelledby="what-h">
+    <h2 id="what-h">چی بنووسیت؟</h2>
+    <p>ڕاپۆرتەکەت ئەم حەوت سەردێڕە سەرەکییەی هەبێت، بەم ڕیزبەندییە و بە ئینگلیزی، هەر یەکەیان بە
+      <bdi dir="ltr">Heading 1</bdi>. لە ژێر هەر یەکەیاندا وەڵامی پرسیارەکانی بدەرەوە، دەربارەی لاپتۆپی خۆت:</p>
+    <ol>
+      <li><b><bdi dir="ltr">Introduction</bdi></b>: لاپتۆپ چییە؟ کەی و بۆچی لاپتۆپەکەت کڕی؟ ڕاپۆرتەکە باسی چی دەکات؟</li>
+      <li><b><bdi dir="ltr">The Parts of My Laptop</bdi></b>: پرۆسێسەر و RAM چین و چی دەکەن؟ لاپتۆپەکەت چ جۆرە
+        Storage ێکی هەیە، SSD یان HDD؟ شاشە، کیبۆرد، تەچپاد و دەرگاکانی چین؟
+        <span class="sub">بۆ هەر پارچەیەک سەردێڕێکی <bdi dir="ltr">Heading 2</bdi> دابنێ.</span></li>
+      <li><b><bdi dir="ltr">My Laptop's Specifications</bdi></b>: لە <bdi dir="ltr">Settings</bdi> ←
+        <bdi dir="ltr">System</bdi> ← <bdi dir="ltr">About</bdi> چی نووسراوە؟ وێنەی ئەو پەڕەیە
+        (<bdi dir="ltr">Figure 1</bdi>) و خشتەکەی (<bdi dir="ltr">Table 1</bdi>) لێرەن. ئایا لاپتۆپەکەت بۆ
+        Windows 11 و Office بەسە؟</li>
+      <li><b><bdi dir="ltr">Windows on My Laptop</bdi></b>: چۆن بە کوردی دەنووسیت؟ چ ڕێکخستنێکت گۆڕیوە، وەک کات،
+        دەنگ و شاشە؟ پرۆگرامێکت چۆن دامەزراندووە؟</li>
+      <li><b><bdi dir="ltr">How I Use My Laptop</bdi></b>: بۆ خوێندن چی لەسەر دەکەیت؟ ئیمەیلی زانکۆ و ئینتەرنێت چۆن
+        بەکار دێنیت؟ چۆن فایلەکانت پارێزراو دەهێڵیتەوە؟</li>
+      <li><b><bdi dir="ltr">Conclusion</bdi></b>: لاپتۆپەکەت چەند گرنگە بۆت؟ لەم ڕاپۆرتەدا چیت فێر بوو؟</li>
+      <li><b><bdi dir="ltr">Sources</bdi></b>: زانیارییەکانت لە کوێوە هێنا؟ بۆ نموونە ئەم کۆرسە، پەڕەی
+        <bdi dir="ltr">About</bdi> ی لاپتۆپەکەت، یان ماڵپەڕێک.</li>
+    </ol>
+    <p class="rule">بە ئینگلیزی و بە وشەی خۆت بنووسە. ناوەڕۆکی ڕاپۆرتەکە، بێ بەرگ و خشتەی ناوەڕۆک، 4 بۆ 6 پەڕە بێت.
+      لە نموونەکە یان لە هاوڕێکەت کۆپی مەکە: ڕاپۆرتی وەک یەک دیار دەبن.</p>
+  </section>
+
+  <section class="help" id="problems" aria-labelledby="problems-h">
+    <h2 id="problems-h">کێشە باوەکان و چارەسەرەکانیان</h2>
+    <ul>
+      <li><b>سێکشن دروست نەبوو:</b> لە <bdi dir="ltr">Breaks</bdi> دا <bdi dir="ltr">Page</bdi> ت هەڵبژاردووە، نەک
+        <bdi dir="ltr">Next Page</bdi>. لە تابی <bdi dir="ltr">Home</bdi> کلیک لە دوگمەی ¶ بکە: دەبێت
+        <bdi dir="ltr">Section Break (Next Page)</bdi> ببینیت. ئەگەر <bdi dir="ltr">Page Break</bdi> بوو، بیسڕەوە و
+        <bdi dir="ltr">Next Page</bdi> دابنێ.</li>
+      <li><b>دەقەکە 11 ە نەک 12:</b> کلیکی ڕاست لە <bdi dir="ltr">Normal</bdi> ← <bdi dir="ltr">Modify</bdi> ← 12 ←
+        <bdi dir="ltr">OK</bdi>.</li>
+      <li><b>وێنەکە دەقەکە تێک دەدات:</b> کلیک لە وێنەکە بکە ← <bdi dir="ltr">Layout Options</bdi> ←
+        <bdi dir="ltr">In Line with Text</bdi>.</li>
+      <li><b>سەردێڕێک لە <bdi dir="ltr">Navigation Pane</bdi> دا نییە:</b> تەنها پیتەکانت گەورە کردووە. کلیک لە
+        دێڕەکە بکە و <bdi dir="ltr">Heading 1</bdi> یان <bdi dir="ltr">Heading 2</bdi> هەڵبژێرە.</li>
+      <li><b>بەرگ ژمارەی پەڕەی هەیە:</b> پێش دانانی ژمارە <bdi dir="ltr">Link to Previous</bdi> نەکوژێنرابووەوە. لە
+        سێکشنی 3 بیکوژێنەرەوە، پاشان ژمارەکەی بەرگ بسڕەوە.</li>
+      <li><b>ژمارەکان لە 1 دەست پێ ناکەن:</b> <bdi dir="ltr">Page Number</bdi> ←
+        <bdi dir="ltr">Format Page Numbers</bdi> ← <bdi dir="ltr">Start at</bdi>: 1.</li>
+      <li><b>خشتەی ناوەڕۆک بەتاڵە یان کۆنە:</b> سەردێڕەکان <bdi dir="ltr">Heading</bdi> نین، یان دوای گۆڕانکاری
+        <bdi dir="ltr">Update Table</bdi> ت نەکردووە.</li>
+    </ul>
+  </section>
+
+  <footer>قۆناغی یەکەمی <bdi dir="ltr">Computer Application</bdi> — ئامادەکردنی مامۆستا ادریس قادر</footer>
+</div>
+
+<script>
+"use strict";
+var D = {"blocks": [{"k": "pad", "t": "", "pg": 0}, {"k": "pad", "t": "", "pg": 0}, {"k": "pad", "t": "", "pg": 0}, {"k": "pad", "t": "", "pg": 0}, {"k": "pad", "t": "", "pg": 0}, {"k": "pad", "t": "", "pg": 0}, {"k": "title", "t": "My Laptop: Its Parts and How I Use It", "pg": 0}, {"k": "blank1", "t": "", "pg": 0}, {"k": "by", "t": "Report by: Rebin Kamal Aziz", "pg": 0}, {"k": "ku", "t": "ڕێبین کەمال عەزیز", "pg": 0}, {"k": "blank2", "t": "", "pg": 0}, {"k": "uni", "t": "Erbil Polytechnic University", "pg": 0}, {"k": "course", "t": "Computer Application, Stage 1", "pg": 0}, {"k": "lecturer", "t": "Lecturer: M. Idris Qadir", "pg": 0}, {"k": "year", "t": "2026-2027", "pg": 0}, {"k": "h1", "t": "Introduction", "pg": 2}, {"k": "p", "t": "A laptop is a small computer that I can carry with me. It has a screen, a keyboard, a touchpad and a battery in one case. In this report I write about my own laptop: its parts, its specifications and how I use it in my studies.", "pg": 2}, {"k": "p", "t": "I bought my laptop before the first stage at Erbil Polytechnic University. I chose it because it can run Windows 11 and Office, which every course asks for. In the Computer Application course I learned how to look after it, how to keep my files in order and how to write documents and presentations on it.", "pg": 2}, {"k": "p", "t": "The report has four parts. The first part names the main parts of my laptop and what each one does. The second part gives my laptop's specifications, as Windows shows them. The third part is about Windows and its settings, and the last part tells how I use my laptop every day.", "pg": 2}, {"k": "h1", "t": "The Parts of My Laptop", "pg": 2}, {"k": "p", "t": "Every laptop has the same main parts. Some of them are inside the case, so I cannot see them, and some are outside, so I use them with my hands and eyes.", "pg": 2}, {"k": "h2", "t": "The Processor and the RAM", "pg": 2}, {"k": "p", "t": "The processor, or CPU, is the brain of the laptop. It does every calculation and runs every program. A faster processor opens programs and files faster. My laptop has an Intel Core i5 processor, which is good for Word, PowerPoint and the internet.", "pg": 2}, {"k": "p", "t": "The RAM is the laptop's short memory. Every open program and file is kept in the RAM while I work on it. When I open many programs at the same time, more RAM keeps the laptop fast. My laptop has 8 GB of RAM, which is enough for Windows 11 and Office.", "pg": 2}, {"k": "h2", "t": "The Storage", "pg": 2}, {"k": "p", "t": "The storage keeps my files, my programs and Windows itself, even when the laptop is off. There are two kinds: a hard disk (HDD) and a solid-state drive (SSD). An SSD has no moving parts, so it is much faster and safer when the laptop is carried. My laptop has a 512 GB SSD; Windows shows its size in Settings, under System and then Storage.", "pg": 2}, {"k": "h2", "t": "The Screen, the Keyboard and the Touchpad", "pg": 2}, {"k": "p", "t": "The screen shows everything I do. The keyboard is for typing in Kurdish and English, and the touchpad moves the pointer like a mouse. On the sides of the laptop there are ports for a charger, a flash drive and a mouse.", "pg": 2}, {"k": "p", "t": "I keep the screen clean with a soft cloth, and I never put food or drinks near the keyboard. When I carry the laptop I close it and put it in its bag.", "pg": 2}, {"k": "h1", "t": "My Laptop's Specifications", "pg": 3}, {"k": "p", "t": "Windows shows the laptop's specifications in Settings, under System and then About. I took a picture of this page with the Windows key, Shift and S, and Figure 1 shows it.", "pg": 3}, {"k": "pic", "t": "", "pg": 3}, {"k": "cap_fig", "t": "Figure 1: The About page of my laptop, in Settings", "pg": 3}, {"k": "p", "t": "I copied the specifications from this page into Table 1. The Device ID and the Product ID are different on every computer, so this table belongs to my laptop only.", "pg": 3}, {"k": "cap_tab", "t": "Table 1: My laptop's specifications, from the About page", "pg": 3}, {"k": "table", "t": "", "pg": 3}, {"k": "p", "t": "These specifications meet what Windows 11 and Office need. The processor is new enough for Windows 11, the RAM is 8 GB and the storage is an SSD, so my laptop is fast enough for my studies.", "pg": 3}, {"k": "h1", "t": "Windows on My Laptop", "pg": 3}, {"k": "p", "t": "My laptop runs Windows 11. Windows starts the laptop, keeps my files in folders and runs every program. I changed some of its settings so that it works the way I need.", "pg": 3}, {"k": "h2", "t": "Typing in Kurdish", "pg": 4}, {"k": "p", "t": "I installed the C4kurd Kurdish keyboard and the Kurdish fonts. Now I can change between Kurdish and English with the Windows key and Space, or with Alt and Shift. This is how I typed my name in Kurdish on the cover of this report.", "pg": 4}, {"k": "h2", "t": "The Clock, the Sound and the Screen", "pg": 4}, {"k": "p", "t": "I set the time zone to Baghdad, so the clock shows the right time. I can make the sound louder or quieter from the taskbar, and I make the screen brighter in a dark room or darker to save the battery. Small settings like these make the laptop easier to use every day.", "pg": 4}, {"k": "h2", "t": "Installing a Program", "pg": 4}, {"k": "p", "t": "I installed WinRAR from its own website, not from an unknown one, because programs from unknown websites can carry viruses. Before I install a program, I check that my laptop has enough free storage for it.", "pg": 4}, {"k": "h1", "t": "How I Use My Laptop", "pg": 4}, {"k": "p", "t": "I use my laptop every day, at the university and at home. These are the three things I use it for most.", "pg": 4}, {"k": "h2", "t": "For My Studies", "pg": 4}, {"k": "p", "t": "I write my reports and my homework in Word, and I make my presentations in PowerPoint. I save every file in a folder for its course, so I can find it again quickly. Before I send a report, I save it as PDF too, so it looks the same on every computer.", "pg": 4}, {"k": "h2", "t": "The University E-mail and the Internet", "pg": 4}, {"k": "p", "t": "I sign in to my university Gmail in Chrome. My lecturers send me files and news by e-mail, and I send them my homework the same way. I also use the internet to look for information for my reports, and I always write down where it came from.", "pg": 4}, {"k": "h2", "t": "Keeping My Files Safe", "pg": 4}, {"k": "p", "t": "I keep a copy of my important files on a flash drive and in Google Drive. When a file is big, or when I send many files together, I put them in a ZIP file first. I never open a file from an e-mail that I do not know.", "pg": 4}, {"k": "h2", "t": "Looking After the Battery", "pg": 4}, {"k": "p", "t": "The battery lets me use the laptop for about five hours without the charger. I do not leave it empty for a long time, and I unplug the charger when the battery is full. In Settings, under System and then Power & battery, I can see how much is left and turn on Battery saver.", "pg": 4}, {"k": "h1", "t": "Conclusion", "pg": 4}, {"k": "p", "t": "My laptop is the most important tool of my studies. Its processor, its RAM and its SSD make it fast enough for Windows 11 and Office. I know its parts, I know its specifications and I know how to look after it, so it will serve me well in every stage of the university.", "pg": 4}, {"k": "p", "t": "In the next stages I want to learn more on my laptop. I want to keep Windows up to date, to make my tables in Excel and to make better presentations. A laptop that is looked after well works for many years, and it saves me time every day.", "pg": 5}, {"k": "h1", "t": "Sources", "pg": 5}, {"k": "p", "t": "1. Computer Application course, Stage 1, Erbil Polytechnic University, 2026-2027.", "pg": 5}, {"k": "p", "t": "2. Windows 11, Settings, System, About, on my own laptop.", "pg": 5}], "cover": {"title": 6, "blank1": 7, "by": 8, "ku": 9, "blank2": 10, "uni": 11, "course": 12, "lecturer": 13, "year": 14}, "pads": [0, 1, 2, 3, 4, 5], "specs": [["Device name", "REBIN-LAPTOP"], ["Processor", "12th Gen Intel(R) Core(TM) i5-1235U 1.30 GHz"], ["Installed RAM", "8.00 GB (7.70 GB usable)"], ["Device ID", "1A2B3C4D-5E6F-4A8B-9C0D-1E2F3A4B5C6D"], ["Product ID", "00342-42310-78645-AAOEM"], ["System type", "64-bit operating system, x64-based processor"], ["Edition", "Windows 11 Home"]], "toc": [[1, "Introduction", 2], [1, "The Parts of My Laptop", 2], [2, "The Processor and the RAM", 2], [2, "The Storage", 2], [2, "The Screen, the Keyboard and the Touchpad", 2], [1, "My Laptop's Specifications", 3], [1, "Windows on My Laptop", 3], [2, "Typing in Kurdish", 4], [2, "The Clock, the Sound and the Screen", 4], [2, "Installing a Program", 4], [1, "How I Use My Laptop", 4], [2, "For My Studies", 4], [2, "The University E-mail and the Internet", 4], [2, "Keeping My Files Safe", 4], [2, "Looking After the Battery", 4], [1, "Conclusion", 4], [1, "Sources", 5]], "about": "img/report-about.webp", "about_ratio": 0.6605, "shot": "Screenshot 2026-12-28 103045.png", "pic_w": 389, "cap_fig": "The About page of my laptop, in Settings", "cap_tab": "My laptop's specifications, from the About page", "hdr": "Rebin Kamal Aziz  |  28/12/2026", "ftr": "name.surname@epu.edu.iq  |  Page ", "title_size": 28, "cover_size": 14, "body_pt": 12, "dark_blue": "#002060", "blue": "#0070C0", "spacing": 1.15, "folder": "Report", "date_us": "12/28/2026", "check": [["بەرگ: ناونیشان، ناوی خۆت، زانکۆ، کۆرس، مامۆستا و ساڵ", 1], ["خشتەی ناوەڕۆکی ئۆتۆماتیکی، بە Automatic Table 1", 1], ["سێ سێکشن: بەرگ و خشتەی ناوەڕۆک بێ ژمارە، ناوەڕۆک لە 1 دەست پێدەکات", 2], ["سەردێڕەکان بە Heading 1 و Heading 2", 1], ["خشتەیەک و وێنەیەک، هەردووکیان بە Caption", 2], ["هێدەر: ناو و بەروار. فووتەر: ئیمەیلی زانکۆکەت", 2], ["پەڕەی A4، دەقی 12، ناوەڕۆک 4 بۆ 6 پەڕە", 1], ["Report.pdf لە تەنیشت Report.docx", 1]], "check_total": 11};
+var W = 960, H = 600, TB = 44;
+/* the drawn page: A4, 595 points wide, at 680 pixels, with 1 inch margins */
+var K = 680 / 595, MARGIN = Math.round(72 * K), PAGE_TOP = 14;
+var TEXTS = D.blocks.map(function (b) { return b.t; });
+
+/* ---- text ---------------------------------------------------------------
+   A Kurdish line with English inside: {...} is one English piece, and any
+   other run of Latin letters is found and kept left to right. */
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+var LATIN = /(?:\d+(?:\.\d+)?\s)?[A-Za-z@"](?:[\w@.+\-"\\\/:|]|\s(?=[A-Za-z0-9@"]))*/g;
+function bdi(t) { return '<bdi dir="ltr"' + (t.length <= 20 ? ' class="nw"' : "") + ">" + esc(t) + "</bdi>"; }
+function autoLtr(s) {
+  var out = "", last = 0, m;
+  LATIN.lastIndex = 0;
+  while ((m = LATIN.exec(s))) {
+    var word = m[0].replace(/[.:,;]+$/, "");
+    out += esc(s.slice(last, m.index)) + bdi(word);
+    last = m.index + word.length;
+    LATIN.lastIndex = last;
+  }
+  return out + esc(s.slice(last));
+}
+/* {English} is one piece; [English] is a long example, on its own line */
+function ltr(t) {
+  return String(t).split(/(\{[^}]*\}|\[[^\]]*\])/).map(function (part) {
+    if (/^\{[^}]*\}$/.test(part)) { return bdi(part.slice(1, -1)); }
+    if (/^\[[^\]]*\]$/.test(part)) { return '<span class="ex" dir="ltr">' + esc(part.slice(1, -1)) + "</span>"; }
+    return autoLtr(part);
+  }).join("");
+}
+
+/* ---- pictures ---------------------------------------------------------- */
+var SVG = {
+  start: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#0f6cbd"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#4aa0e6"/></svg>',
+  search: '<svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#444" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#444" stroke-width="1.6"/></svg>',
+  searchW: '<svg viewBox="0 0 16 16" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#fff" stroke-width="1.6"/></svg>',
+  folder: '<svg viewBox="0 0 48 40"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h12.2l3.6 4.4h21.2A2.5 2.5 0 0 1 45 10.9v22.6a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#e0a100"/><path d="M3 13.5A2.5 2.5 0 0 1 5.5 11h37a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#ffca3a"/></svg>',
+  word: '<svg viewBox="0 0 24 24"><rect x="5" y="2" width="17" height="20" rx="2" fill="#41a5ee"/><rect x="5" y="2" width="17" height="7" rx="2" fill="#2b7cd3"/><rect x="2" y="6" width="12" height="12" rx="1.5" fill="#185abd"/><path d="M4.4 9h1.5l1 4.2L8 9h1.3l1.1 4.2 1-4.2H12.8l-1.7 6H9.7L8.6 11l-1 4H6.1z" fill="#fff"/></svg>',
+  edge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1e8cd4"/><path d="M5 14c1-5 6-8 11-6 3 1.3 4 4 3 6H9c.3 2.6 3.6 4 7 2.6-3 3.4-10.3 2.6-11-2.6z" fill="#3fd17c"/></svg>',
+  save: '<svg viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="5" y="2.5" width="5" height="3.5" fill="none" stroke="#fff" stroke-width="1.1"/><rect x="4.5" y="9" width="7" height="4.5" fill="none" stroke="#fff" stroke-width="1.1"/></svg>',
+  undo: '<svg viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2.5 7H10a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="#fff" stroke-width="1.2"/></svg>',
+  paste: '<svg viewBox="0 0 30 32"><rect x="3" y="4" width="18" height="24" rx="2" fill="#d6a253"/><rect x="8" y="1.5" width="8" height="5" rx="1.2" fill="#666"/><rect x="11" y="11" width="17" height="19" rx="1" fill="#fff" stroke="#777"/><g stroke="#888"><line x1="14" y1="17" x2="25" y2="17"/><line x1="14" y1="21" x2="25" y2="21"/><line x1="14" y1="25" x2="22" y2="25"/></g></svg>',
+  ltrB: '<svg viewBox="0 0 16 16"><path d="M8.5 2v11M11 2v11M8.5 2H7a2.5 2.5 0 0 0 0 5h1.5M7 2h6" fill="none" stroke="#222" stroke-width="1.1"/><path d="M1.5 11h4.5M4.5 9.5 6.3 11l-1.8 1.5" fill="none" stroke="#222" stroke-width="1.1"/></svg>',
+  rtlB: '<svg viewBox="0 0 16 16"><path d="M5.5 2v11M8 2v11M5.5 2H4a2.5 2.5 0 0 0 0 5h1.5M4 2h6" fill="none" stroke="#222" stroke-width="1.1"/><path d="M14.5 11H10M11.5 9.5 9.7 11l1.8 1.5" fill="none" stroke="#222" stroke-width="1.1"/></svg>',
+  alL: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="10" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="10" y2="12.5"/></g></svg>',
+  alC: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="4" y1="6.5" x2="12" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="4" y1="12.5" x2="12" y2="12.5"/></g></svg>',
+  alR: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="6" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="6" y1="12.5" x2="14" y2="12.5"/></g></svg>',
+  alJ: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="14" y2="12.5"/></g></svg>',
+  ls: '<svg viewBox="0 0 16 16"><g stroke="#222" stroke-width="1.2"><line x1="7" y1="3.5" x2="14" y2="3.5"/><line x1="7" y1="6.5" x2="14" y2="6.5"/><line x1="7" y1="9.5" x2="14" y2="9.5"/><line x1="7" y1="12.5" x2="14" y2="12.5"/></g><path d="M3.5 2v12M2 4l1.5-2L5 4M2 12l1.5 2L5 12" fill="none" stroke="#2b579a" stroke-width="1.1"/></svg>',
+  bul: '<svg viewBox="0 0 16 16"><g fill="#222"><circle cx="3" cy="4" r="1.2"/><circle cx="3" cy="8" r="1.2"/><circle cx="3" cy="12" r="1.2"/></g><g stroke="#222" stroke-width="1.1"><line x1="6" y1="4" x2="14" y2="4"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/></g></svg>',
+  num: '<svg viewBox="0 0 16 16"><g fill="#222" font-size="5" font-family="Segoe UI"><text x="1" y="6">1</text><text x="1" y="10">2</text><text x="1" y="14">3</text></g><g stroke="#222" stroke-width="1.1"><line x1="6" y1="4" x2="14" y2="4"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/></g></svg>',
+  pc: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1" fill="#3d8fe0"/><rect x="5" y="12" width="6" height="1.5" fill="#666"/></svg>',
+  doc: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#777"/><g stroke="#2b7cd3"><line x1="5.5" y1="7" x2="10.5" y2="7"/><line x1="5.5" y1="9.5" x2="10.5" y2="9.5"/><line x1="5.5" y1="12" x2="9" y2="12"/></g></svg>',
+  browse: '<svg viewBox="0 0 26 26"><path d="M2 6a2 2 0 0 1 2-2h6l2.5 3H22a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ffca3a" stroke="#c99400"/></svg>',
+  cloud: '<svg viewBox="0 0 26 26"><path d="M7 20a5 5 0 0 1-.6-10A7 7 0 0 1 20 9.5 5.3 5.3 0 0 1 19.5 20z" fill="#0f78d4"/></svg>',
+  clock: '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#555" stroke-width="1.6"/><path d="M13 7v6l4 2.5" fill="none" stroke="#555" stroke-width="1.6"/></svg>',
+  pcBig: '<svg viewBox="0 0 26 26"><rect x="2" y="4" width="22" height="14" rx="1.5" fill="#3d8fe0"/><rect x="9" y="19.5" width="8" height="2" fill="#666"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#5f6b7a" stroke-width="3.4" stroke-dasharray="3.2 2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="#5f6b7a" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="#5f6b7a"/></svg>',
+  snipRect: '<svg viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="2.2 1.4"/></svg>',
+  snipWin: '<svg viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="1" fill="none" stroke="#222" stroke-width="1.3"/><line x1="2.5" y1="6.5" x2="15.5" y2="6.5" stroke="#222" stroke-width="1.2"/></svg>',
+  snipFull: '<svg viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="9.5" rx="1" fill="none" stroke="#222" stroke-width="1.3"/><line x1="6" y1="15" x2="12" y2="15" stroke="#222" stroke-width="1.3"/></svg>',
+  snipFree: '<svg viewBox="0 0 18 18"><path d="M4 12c-2-4 2-9 6-8s5 4 3 7-6 3-9 1z" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="2.2 1.4"/></svg>'
+};
+
+/* the Ribbon's icons: drawn plainly, enough to be told apart */
+function ic(body) { return '<svg viewBox="0 0 24 24">' + body + "</svg>"; }
+var PG = '<path d="M5 2.5h10l4 4v15H5z" fill="#fff" stroke="#555"/>';
+var LINES = '<g stroke="#8a8a8a"><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16" x2="14" y2="16"/></g>';
+var ICON = {
+  cover: ic(PG + '<rect x="7" y="5" width="9" height="6" fill="#2b7cd3"/>' + LINES),
+  blank: ic(PG),
+  pbreak: ic('<path d="M5 2.5h14v8H5zM5 13.5h14v8H5z" fill="#fff" stroke="#555"/><line x1="3" y1="12" x2="21" y2="12" stroke="#2b7cd3" stroke-dasharray="2 1.5"/>'),
+  table: ic('<rect x="3" y="4" width="18" height="16" fill="#fff" stroke="#555"/><g stroke="#555"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="14.5" x2="21" y2="14.5"/><line x1="12" y1="4" x2="12" y2="20"/></g><rect x="3" y="4" width="18" height="5" fill="#2b7cd3" opacity=".35"/>'),
+  picture: ic('<rect x="3" y="4" width="18" height="16" rx="1" fill="#fff" stroke="#555"/><circle cx="8.5" cy="9" r="2" fill="#f2b632"/><path d="M4 19l6-7 4 4 3-3 4 6z" fill="#3c9b4a"/>'),
+  shapes: ic('<circle cx="8" cy="9" r="5" fill="none" stroke="#2b7cd3" stroke-width="1.5"/><rect x="11" y="11" width="9" height="9" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  icons: ic('<circle cx="12" cy="12" r="8" fill="none" stroke="#555" stroke-width="1.5"/><circle cx="9.5" cy="10" r="1" fill="#555"/><circle cx="14.5" cy="10" r="1" fill="#555"/><path d="M8.5 14c2 2 5 2 7 0" fill="none" stroke="#555"/>'),
+  header: ic(PG + '<rect x="6.5" y="4" width="11" height="3.5" fill="#2b7cd3"/>' + LINES),
+  footer: ic(PG + LINES.replace(/y1="10" x2="16" y2="10"/, 'y1="7" x2="16" y2="7"') + '<rect x="6.5" y="17.5" width="11" height="3" fill="#2b7cd3"/>'),
+  pagenum: ic(PG + '<text x="12" y="19" font-size="7" font-family="Segoe UI" text-anchor="middle" fill="#2b7cd3" font-weight="700">#</text>' + LINES.replace(/<line x1="8" y1="16"[^>]*>/, "")),
+  textbox: ic('<rect x="3" y="5" width="18" height="14" fill="#fff" stroke="#555"/><text x="12" y="16" font-size="9" font-family="Segoe UI" text-anchor="middle" fill="#2b7cd3">A</text>'),
+  margins: ic(PG + '<rect x="7.5" y="6" width="9" height="12.5" fill="none" stroke="#2b7cd3" stroke-dasharray="1.5 1"/>'),
+  orient: ic('<path d="M3 7h13l4 4v9H3z" fill="#fff" stroke="#555"/><path d="M8 3h8" stroke="#2b7cd3"/>'),
+  size: ic('<path d="M7 5h9l3 3v13H7z" fill="#fff" stroke="#555"/><path d="M3 3h9l3 3v4" fill="none" stroke="#2b7cd3"/>'),
+  columns: ic(PG + '<g stroke="#8a8a8a"><line x1="7.5" y1="9" x2="11" y2="9"/><line x1="7.5" y1="12" x2="11" y2="12"/><line x1="13" y1="9" x2="16.5" y2="9"/><line x1="13" y1="12" x2="16.5" y2="12"/></g>'),
+  breaks: ic('<path d="M4 3h12v6H4zM4 14h12v7H4z" fill="#fff" stroke="#555"/><line x1="2" y1="11.5" x2="18" y2="11.5" stroke="#2b7cd3" stroke-dasharray="2 1.5"/>'),
+  linenum: ic('<text x="3" y="9" font-size="6" fill="#555">1</text><text x="3" y="15" font-size="6" fill="#555">2</text><g stroke="#8a8a8a"><line x1="8" y1="7" x2="20" y2="7"/><line x1="8" y1="13" x2="20" y2="13"/></g>'),
+  hyph: ic('<text x="3" y="15" font-size="9" fill="#555">bc-</text>'),
+  toc: ic(PG + '<g stroke="#2b7cd3"><line x1="7.5" y1="8" x2="16.5" y2="8"/></g><g stroke="#8a8a8a" stroke-dasharray="1 1"><line x1="7.5" y1="11.5" x2="16.5" y2="11.5"/><line x1="9" y1="14.5" x2="16.5" y2="14.5"/><line x1="7.5" y1="17.5" x2="16.5" y2="17.5"/></g>'),
+  addtext: ic('<text x="4" y="16" font-size="10" fill="#555">+T</text>'),
+  update: ic('<path d="M18 8.5A7 7 0 1 0 19 13" fill="none" stroke="#3c9b4a" stroke-width="1.6"/><path d="M19 3.5v5h-5" fill="none" stroke="#3c9b4a" stroke-width="1.6"/>'),
+  footnote: ic(PG + '<text x="12" y="17" font-size="7" text-anchor="middle" fill="#2b7cd3">ab1</text>'),
+  citation: ic(PG + '<text x="12" y="16" font-size="8" text-anchor="middle" fill="#2b7cd3">"</text>'),
+  caption: ic('<rect x="4" y="3" width="16" height="12" fill="#fff" stroke="#555"/><path d="M5 14l4-5 3 3 2-2 5 4" fill="none" stroke="#3c9b4a"/><g stroke="#2b7cd3"><line x1="5" y1="18.5" x2="19" y2="18.5"/><line x1="7" y1="21" x2="17" y2="21"/></g>'),
+  tof: ic(PG + LINES),
+  date: ic('<rect x="3" y="5" width="18" height="15" rx="1.5" fill="#fff" stroke="#555"/><rect x="3" y="5" width="18" height="4" fill="#2b7cd3"/>'),
+  goh: ic(PG + '<rect x="6.5" y="4" width="11" height="3.5" fill="#2b7cd3"/><path d="M12 17V10M9 13l3-3 3 3" fill="none" stroke="#555"/>'),
+  gof: ic(PG + '<rect x="6.5" y="17.5" width="11" height="3" fill="#2b7cd3"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="#555"/>'),
+  prev: ic('<path d="M12 6l-5 5 5 5" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  next: ic('<path d="M10 6l5 5-5 5" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  link: ic('<path d="M10 14l4-4M8.5 11.5l-2 2a2.8 2.8 0 0 0 4 4l2-2M15.5 12.5l2-2a2.8 2.8 0 0 0-4-4l-2 2" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  box: ic('<rect x="5" y="5" width="13" height="13" fill="#fff" stroke="#555"/>'),
+  check: ic('<rect x="5" y="5" width="13" height="13" fill="#fff" stroke="#555"/><path d="M8 11.5l2.5 2.5 5-5" fill="none" stroke="#222" stroke-width="1.6"/>'),
+  close: ic('<rect x="3" y="3" width="18" height="18" rx="2" fill="#c42b1c"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2"/>'),
+  read: ic('<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" fill="#fff" stroke="#555"/>'),
+  print: ic(PG + LINES),
+  web: ic('<circle cx="12" cy="12" r="8" fill="#fff" stroke="#555"/><path d="M4 12h16M12 4c3.2 3 3.2 13 0 16M12 4c-3.2 3-3.2 13 0 16" fill="none" stroke="#2b7cd3"/>'),
+  vert: ic('<path d="M7 2.5h10v8H7zM7 13.5h10v8H7z" fill="#fff" stroke="#555"/><path d="M20 8v8M18.5 14.5 20 16l1.5-1.5" fill="none" stroke="#2b7cd3"/>'),
+  side: ic('<path d="M2.5 6h9v12h-9zM12.5 6h9v12h-9z" fill="#fff" stroke="#555"/>'),
+  zoom: ic('<circle cx="10" cy="10" r="6" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="14.5" y1="14.5" x2="20" y2="20" stroke="#555" stroke-width="2"/>'),
+  hundred: ic('<rect x="3" y="5" width="18" height="14" fill="#fff" stroke="#555"/><text x="12" y="15" font-size="7" text-anchor="middle" font-family="Segoe UI" fill="#2b7cd3" font-weight="700">100</text>')
+};
+
+/* ---- the state of the screen ---------------------------------------------
+   A step draws the screen from `before`, what was there when it began, and
+   then does what it shows: each move of its path may change the state
+   (patch), which is drawn again. Built in order, so each step begins where
+   the one before it ended.
+
+   The document is D.blocks, the finished report's paragraphs in order, each
+   on the page Word put it on in the sample: the cover on page 0, the table
+   of contents on page 1, the body from page 2. A block is drawn once it is
+   on; until a style is given it is Normal, as typed.
+
+   normal is Normal's size, which Modify changes; ls the lines' spacing,
+   which Ctrl+A and Line and Paragraph Spacing change; secs the sections,
+   and hfPg the page whose header or footer is open. */
+var BL = D.blocks;
+function blank() { return { on: false, t: "", st: "Normal", al: "", s: 0, b: false, c: "", dir: "ltr", w: 0, sel: false }; }
+function initial() {
+  return { app: "desk", wstart: false, name: "Document1", lang: "ENG", tab: "Home", b: BL.map(blank), caret: -1, caretStart: false,
+           pages: 1, secs: 1, paper: "Letter", margins: "Normal", normal: 11, ls: 1.08,
+           hf: "", hfPg: -1, hdr: { t: "", linked: true }, ftr: { t: "", linked: true, num: false },
+           start1: false, toc: false, tblOn: false, tblFull: false, tblSel: false, tblHead: false, nav: false,
+           setOpen: false, setPage: "", snip: 0, toast: false,
+           ui: "", hot: "", dlg: null, check: false, focus: "", picSel: false };
+}
+function clone(s) { return JSON.parse(JSON.stringify(s)); }
+function indexes(s) { return s.b.map(function (b, i) { return b.sel ? i : -1; }).filter(function (i) { return i > -1; }); }
+function isSel(s, i) { return s.b[i].sel; }
+function byKind(k) { return BL.map(function (b, i) { return b.k === k ? i : -1; }).filter(function (i) { return i > -1; }); }
+function first(k) { return byKind(k)[0]; }
+
+/* the changes a step makes; a copy each time: a later step changes the state it is given */
+function set(props) { return function (s) { Object.keys(props).forEach(function (k) { s[k] = clone(props[k]); }); }; }
+function menu(name, hot) { return function (s) { s.ui = name; s.hot = hot || ""; }; }
+function tab(name) { return function (s) { s.tab = name; s.ui = ""; s.hot = ""; }; }
+function fmt(props) {
+  return function (s) {
+    indexes(s).forEach(function (i) { Object.keys(props).forEach(function (k) { s.b[i][k] = props[k]; }); });
+    s.ui = ""; s.hot = "";
+  };
+}
+function select(list) {
+  return function (s) {
+    s.b.forEach(function (b, i) { b.sel = list.indexOf(i) > -1; });
+    s.caret = -1; s.caretStart = false; s.ui = ""; s.picSel = false;
+  };
+}
+function selectAll(s) { select(range(0, BL.length - 1))(s); }
+function caretAt(i) {
+  return function (s) { s.b.forEach(function (b) { b.sel = false; }); s.caret = i; s.caretStart = false; s.ui = ""; s.picSel = false; s.focus = ""; };
+}
+function turnOn(list, more) {
+  return function (s) { list.forEach(function (i) { s.b[i].on = true; s.b[i].t = BL[i].t; Object.assign(s.b[i], more || {}); }); };
+}
+function range(a, b) { var out = []; for (var i = a; i <= b; i++) { out.push(i); } return out; }
+/* Enter: the next block begins, empty, with the caret in it */
+function enterTo(i, dir) { return function (s) { s.b[i].on = true; s.b[i].dir = dir || s.b[i].dir; s.caret = i; }; }
+function dirOf(i, d) { return function (s) { s.b[i].dir = d; }; }
+
+/* ---- drawing ------------------------------------------------------------ */
+/* Word's own styles (Word 16): Normal's size is the state's, as Modify
+   leaves it; a line is 1.22 of the size, times the spacing */
+var STYLE = {
+  "Normal":    { s: 0, c: "#000", b: false, f: "Calibri, Carlito, 'Segoe UI', Arial, sans-serif", before: 0, after: 8 },
+  "Heading 1": { s: 16, c: "#2f5496", b: false, f: "'Calibri Light', Calibri, Carlito, sans-serif", before: 12, after: 0 },
+  "Heading 2": { s: 13, c: "#2f5496", b: false, f: "'Calibri Light', Calibri, Carlito, sans-serif", before: 2, after: 0 },
+  "Caption":   { s: 9, c: "#44546a", b: false, f: "Calibri, Carlito, sans-serif", before: 0, after: 10, i: true, ls: 1 }
+};
+var LINE = 1.22, TEXT_W = 680 - 2 * MARGIN;
+function sizeOf(s, b) { return b.s || (STYLE[b.st] && STYLE[b.st].s) || s.normal; }
+function pageOf(i) { return BL[i].pg; }
+function sectionOf(pg) { return pg === 0 ? 1 : (pg === 1 ? 2 : 3); }
+function shownNumber(s, pg) { return s.start1 ? pg - 1 : pg + 1; }
+function lastPage(s) {
+  var n = s.pages - 1;
+  s.b.forEach(function (b, i) { if (b.on) { n = Math.max(n, pageOf(i)); } });
+  return n;
+}
+
+function paraHtml(s, i) {
+  var b = s.b[i], k = BL[i].k, st = STYLE[b.st] || STYLE.Normal;
+  var size = sizeOf(s, b), lh = LINE * (st.ls || s.ls);
+  /* padding, not margin: Word adds the space after a paragraph to the space before the next */
+  var css = "font-family:" + (b.dir === "rtl" ? "Arial, Vazirmatn, sans-serif" : st.f) + ";font-size:" + (size * K).toFixed(2) +
+    "px;line-height:" + lh.toFixed(3) + ";padding:" + (st.before * K).toFixed(1) + "px 0 " + (st.after * K).toFixed(1) + "px;font-weight:" +
+    (b.b || st.b ? 700 : 400) + ";color:" + (b.c || st.c) + ";text-align:" + (b.al || (b.dir === "rtl" ? "right" : "left")) +
+    (st.i ? ";font-style:italic" : "");
+  var caret = s.caret === i && !s.ui && !s.hf;
+  if (k === "pic") {
+    if (!b.w) { return ""; }
+    return '<div class="dp pic" id="dp-' + i + '" style="text-align:' + (b.al || "left") + ";padding:0 0 " + (4 * K).toFixed(1) + 'px">' +
+      '<span class="pw' + (s.picSel ? " picked" : "") + '" id="pic"><img src="' + esc(D.about) + '" alt="" style="width:' + b.w + 'px">' +
+      (s.picSel ? '<span class="hd" id="pic-h"></span>' : "") + "</span></div>";
+  }
+  if (k === "table") {
+    if (!s.tblOn) { return ""; }
+    var rows = [["Specification", "My laptop"]].concat(D.specs);
+    return '<table class="dt" id="dp-' + i + '" style="font-size:' + (s.normal * K).toFixed(2) + 'px">' + rows.map(function (r, n) {
+      return "<tr>" + r.map(function (c, m) {
+        return '<td id="tc-' + n + "-" + m + '"' + (n === 0 && s.tblSel ? ' class="hl"' : "") +
+          (n === 0 && s.tblHead ? ' style="font-weight:700"' : "") + ">" + (s.tblFull ? esc(c) : "&nbsp;") + "</td>";
+      }).join("") + "</tr>";
+    }).join("") + "</table>";
+  }
+  var text = '<span class="tx' + (b.sel ? " hl" : "") + '">' + (b.sel && !b.t ? "&nbsp;" : esc(b.t)) + "</span>";
+  var mark = caret ? '<span class="caret"></span>' : (!b.t && !b.sel ? "<br>" : "");
+  return '<p class="dp" id="dp-' + i + '" dir="' + b.dir + '" style="' + css + '">' + (caret && s.caretStart ? mark + text : text + mark) + "</p>";
+}
+function tocHtml(s) {
+  if (!s.toc) {
+    return s.caret === -2 && !s.ui ? '<p class="dp" id="toc-empty" style="margin:0"><span class="caret"></span></p>' : "";
+  }
+  var rows = D.toc.map(function (e) {
+    return '<div class="tl l' + e[0] + '"><span class="tt">' + esc(e[1]) + '</span><span class="lead"></span><span>' +
+      shownNumber(s, e[2]) + "</span></div>";
+  }).join("");
+  return '<div class="toc' + (s.hot === "toc" ? " picked" : "") + '" id="toc" style="font-size:' + (s.normal * K).toFixed(2) + 'px">' +
+    '<p class="toch">Contents</p>' + rows + "</div>";
+}
+/* a header or a footer: what section 3 has, once it is no longer linked;
+   while they are open, each page says its section, as Word does */
+function hfHtml(s, pg, where) {
+  var sec = sectionOf(pg), part = where === "h" ? s.hdr : s.ftr;
+  var text = sec === 3 && !part.linked ? part.t : "";
+  var num = where === "f" && sec === 3 && s.ftr.num ? '<span class="pn">' + shownNumber(s, pg) + "</span>" : "";
+  var on = !!s.hf, tag = "";
+  if (on) {
+    var same = sec === 2 || (sec === 3 && part.linked);
+    tag = '<span class="hft">' + (where === "h" ? "Header" : "Footer") + (s.secs > 1 ? " -Section " + sec + "-" : "") + "</span>" +
+      (same ? '<span class="hfs" id="same-' + where + pg + '">Same as Previous</span>' : "");
+  }
+  var caret = s.hf === where && pg === s.hfPg && !s.ui ? '<span class="caret"></span>' : "";
+  var css = "font-size:" + (s.normal * K).toFixed(2) + "px" + (where === "f" && s.ftr.center ? ";text-align:center" : "");
+  return '<div class="hf ' + where + (on ? " on" : "") + '" id="' + where + pg + '" style="' + css + '"><span class="tx">' + esc(text) + "</span>" +
+    num + caret + tag + "</div>";
+}
+function pagesHtml(s, id) {
+  var n = lastPage(s), html = "";
+  for (var pg = 0; pg <= n; pg++) {
+    var inner = "";
+    if (pg === 1) { inner = tocHtml(s); }
+    s.b.forEach(function (b, i) { if (b.on && pageOf(i) === pg && BL[i].k !== "toc") { inner += paraHtml(s, i); } });
+    html += '<div class="wd-page' + (s.hf ? " hfmode" : "") + '" id="pg-' + pg + '" style="padding:' + MARGIN + 'px">' +
+      hfHtml(s, pg, "h") + '<div class="body">' + inner + "</div>" + hfHtml(s, pg, "f") + "</div>";
+  }
+  return '<div class="wd-pages" id="' + (id || "wd-pages") + '">' + html + "</div>";
+}
+
+function taskbar(s) {
+  function tb(icon, id, on) { return '<span class="tb' + (on ? " on" : "") + '" id="' + id + '">' + icon + "</span>"; }
+  return '<div class="taskbar">' + tb(SVG.start, "tb-start", s.ui === "start") + tb(SVG.search, "tb-search") +
+    tb(SVG.folder, "tb-explorer") + tb(SVG.edge, "tb-edge", s.app === "pdf") + tb(SVG.word, "tb-word", s.app !== "desk") +
+    (s.setOpen ? tb(SVG.gear, "tb-settings", s.app === "settings") : "") +
+    '<div class="tray"><span class="lang" id="tb-lang">' + s.lang + '</span><span class="clock">10:30 AM<br>' + esc(D.date_us) + "</span></div></div>";
+}
+function startMenu() {
+  function app(name, bg, letter, id) {
+    return '<div class="app"' + (id ? ' id="' + id + '"' : "") + '><span class="ai" style="background:' + bg + '">' + letter +
+      "</span><span>" + name + "</span></div>";
+  }
+  return '<div class="startm"><div class="find">' + SVG.search + "<span>Search for apps, settings, and documents</span></div>" +
+    '<h4>Pinned</h4><div class="apps">' +
+    app("Edge", "#1e8cd4", "e") + app("Word", "#185abd", "W", "sm-word") + app("Excel", "#107c41", "X") +
+    app("PowerPoint", "#c43e1c", "P") + app("File Explorer", "#e0a100", "&#x25A4;") + app("Settings", "#6b7785", "&#x2699;") +
+    app("Notepad", "#2f7fd6", "N") + app("Calculator", "#444", "=") + app("Photos", "#0b6fbf", "&#x25A3;") +
+    app("Paint", "#d1871b", "&#x270E;") + app("Clock", "#3b3f45", "&#x25F7;") + app("Store", "#2e6fd4", "&#x25A6;") +
+    "</div></div>";
+}
+function controls() { return '<span class="ctl">&#x2014;</span><span class="ctl">&#x25A2;</span><span class="ctl">&#x2715;</span>'; }
+function wordTitle(s) {
+  return '<div class="wd-title"><span class="auto">AutoSave <span class="sw"></span> Off</span><span class="qa">' + SVG.save + SVG.undo +
+    '</span><span class="name" id="wd-name">' + (s.name ? esc(s.name) + " - Word" : "Word") + '</span><span class="find">' + SVG.searchW +
+    "<span>Search</span></span><span class=\"sp\"></span>" + controls() + "</div>";
+}
+var TABS = ["Home", "Insert", "Draw", "Design", "Layout", "References", "Mailings", "Review", "View", "Help"];
+function wordTabs(s) {
+  var tabs = TABS.map(function (t) {
+    return '<span id="tab-' + t.toLowerCase() + '"' + (t === s.tab && !s.hf ? ' class="on"' : "") + ">" + t + "</span>";
+  });
+  if (s.hf) { tabs.push('<span id="tab-hf" class="on ctx">Header &amp; Footer</span>'); }
+  return '<div class="wd-tabs"><span class="file' + (s.ui === "backstage" ? " hot" : "") + '" id="tab-file">File</span>' + tabs.join("") + "</div>";
+}
+
+/* the Ribbon: big buttons (an icon over its name) in groups */
+function big(icon, label, id, hot, dd) {
+  return '<span class="bb' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + (ICON[icon] || "") +
+    "<span>" + label + (dd ? " &#x25BE;" : "") + "</span></span>";
+}
+function small(icon, label, id, hot, on) {
+  return '<span class="sb' + (hot ? " hot" : "") + (on ? " on" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + (ICON[icon] || "") +
+    "<span>" + label + "</span></span>";
+}
+function grp(name, inner, w) { return '<div class="grp"' + (w ? ' style="width:' + w + 'px"' : "") + '><div class="gin">' + inner + '</div><span class="gl">' + name + "</span></div>"; }
+function focusBlock(s) { var l = indexes(s); return s.b[l.length ? l[0] : s.caret] || null; }
+function homeRibbon(s) {
+  var p = focusBlock(s) || blank();
+  function b(inner, id, on) { return '<span class="b' + (on ? " on" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + inner + "</span>"; }
+  var size = sizeOf(s, p);
+  var font = '<div class="grp" style="width:200px"><div class="row">' +
+    '<span class="box" id="rb-font" style="width:112px"><span class="v">' + (/^Heading/.test(p.st) ? "Calibri Light (He" : "Calibri (Body)") +
+    '</span><span class="dd">&#x25BC;</span></span>' +
+    '<span class="box' + (s.ui === "size" ? " hot" : "") + '" id="rb-size" style="width:46px"><span class="v">' + size +
+    '</span><span class="dd" id="rb-size-dd">&#x25BC;</span></span></div>' +
+    '<div class="row">' + b("<b>B</b>", "rb-b", p.b) + b("<i style=\"font-family:Georgia,serif\">I</i>") + b("<u>U</u>") +
+    '<span class="bsep"></span><span class="split' + (s.ui === "color" ? " hot" : "") + '" id="rb-color"><span class="b" style="flex-direction:column;line-height:1"><span style="font-weight:600">A</span>' +
+    '<span style="width:15px;height:4px;background:#e00"></span></span><span class="dd" id="rb-color-dd">&#x25BC;</span></span></div>' +
+    '<span class="gl">Font</span></div>';
+  var al = p.al || (p.dir === "rtl" ? "right" : "left");
+  var para = '<div class="grp" style="width:180px"><div class="row">' + b(SVG.ltrB, "rb-ltr", p.dir === "ltr") + b(SVG.rtlB, "rb-rtl", p.dir === "rtl") +
+    '<span class="bsep"></span>' + b("&#xB6;") + "</div><div class=\"row\">" + b(SVG.alL, "rb-al-l", al === "left") +
+    b(SVG.alC, "rb-al-c", al === "center") + b(SVG.alR, "rb-al-r", al === "right") + b(SVG.alJ) + '<span class="bsep"></span>' +
+    '<span class="split' + (s.ui === "spacing" ? " hot" : "") + '" id="rb-ls"><span class="b">' + SVG.ls + '</span><span class="dd">&#x25BC;</span></span>' +
+    "</div><span class=\"gl\">Paragraph</span></div>";
+  function sty(name, id, cls) {
+    return '<span class="style ' + cls + (p.st === name ? " on" : "") + (s.hot === id ? " hot" : "") + '" id="' + id + '">' +
+      (name === "Normal" ? "AaBbCcDd" : "AaBbCc") + "<small>" + name + "</small></span>";
+  }
+  var styles = '<div class="grp" style="width:430px"><div class="styles">' + sty("Normal", "st-normal", "n") + sty("No Spacing", "st-ns", "n") +
+    sty("Heading 1", "st-h1", "h1") + sty("Heading 2", "st-h2", "h2") + sty("Title", "st-title", "ti") + '</div><span class="gl">Styles</span></div>';
+  return '<div class="wd-rb"><div class="grp" style="width:62px"><span class="paste">' + SVG.paste + "<span>Paste</span></span>" +
+    '<span class="gl">Clipboard</span></div>' + font + para + styles + "</div>";
+}
+function insertRibbon(s) {
+  return '<div class="wd-rb">' +
+    grp("Pages", big("cover", "Cover Page", "", false, true) + big("blank", "Blank Page") + big("pbreak", "Page Break")) +
+    grp("Tables", big("table", "Table", "rb-table", s.ui === "table", true)) +
+    grp("Illustrations", big("picture", "Pictures", "rb-pictures", s.ui === "pictures", true) + big("shapes", "Shapes", "", false, true) + big("icons", "Icons")) +
+    grp("Header &amp; Footer", big("header", "Header", "rb-header", false, true) + big("footer", "Footer", "", false, true) +
+        big("pagenum", "Page Number", "rb-pn", false, true)) +
+    grp("Text", big("textbox", "Text Box", "", false, true)) + "</div>";
+}
+function layoutRibbon(s) {
+  return '<div class="wd-rb">' +
+    grp("Page Setup", big("margins", "Margins", "rb-margins", s.ui === "margins", true) + big("orient", "Orientation", "", false, true) +
+        big("size", "Size", "rb-paper", s.ui === "paper", true) + big("columns", "Columns", "", false, true) +
+        '<span class="stack">' + small("breaks", "Breaks &#x25BE;", "rb-breaks", s.ui === "breaks") + small("linenum", "Line Numbers &#x25BE;") +
+        small("hyph", "Hyphenation &#x25BE;") + "</span>") +
+    grp("Paragraph", '<span class="stack sp"><span>Indent</span><span>Left: 0"</span><span>Right: 0"</span></span>' +
+        '<span class="stack sp"><span>Spacing</span><span>Before: 0 pt</span><span>After: 8 pt</span></span>') + "</div>";
+}
+function refRibbon(s) {
+  return '<div class="wd-rb">' +
+    grp("Table of Contents", big("toc", "Table of Contents", "rb-toc", s.ui === "toc", true) +
+        '<span class="stack">' + small("addtext", "Add Text &#x25BE;") + small("update", "Update Table", "rb-update", s.ui === "update") + "</span>") +
+    grp("Footnotes", big("footnote", "Insert Footnote")) +
+    grp("Citations &amp; Bibliography", big("citation", "Insert Citation", "", false, true)) +
+    grp("Captions", big("caption", "Insert Caption", "rb-caption", s.ui === "caption") +
+        '<span class="stack">' + small("tof", "Insert Table of Figures") + small("update", "Update Table") + "</span>") + "</div>";
+}
+function viewRibbon(s) {
+  return '<div class="wd-rb">' +
+    grp("Views", big("read", "Read Mode") + big("print", "Print Layout") + big("web", "Web Layout")) +
+    grp("Page Movement", big("vert", "Vertical") + big("side", "Side to Side")) +
+    grp("Show", '<span class="stack">' + small("box", "Ruler") + small("box", "Gridlines") +
+        small(s.nav ? "check" : "box", "Navigation Pane", "vw-nav") + "</span>") +
+    grp("Zoom", big("zoom", "Zoom") + big("hundred", "100%")) + "</div>";
+}
+/* Link to Previous is lit while a section is tied to the one before; the
+   steps unlink only section 3, the body */
+function hfRibbon(s) {
+  var sec = sectionOf(Math.max(0, s.hfPg));
+  var linked = sec === 3 ? (s.hf === "h" ? s.hdr : s.ftr).linked : sec === 2;
+  return '<div class="wd-rb">' +
+    grp("Header &amp; Footer", big("header", "Header", "", false, true) + big("footer", "Footer", "", false, true) +
+        big("pagenum", "Page Number", "hf-pn", s.ui === "pn" || s.ui === "pncur", true)) +
+    grp("Insert", big("date", "Date &amp; Time") + big("picture", "Pictures")) +
+    grp("Navigation", big("goh", "Go to Header", "hf-goh") + big("gof", "Go to Footer", "hf-gof") +
+        '<span class="stack">' + small("prev", "Previous") + small("next", "Next") + small("link", "Link to Previous", "hf-link", false, linked) + "</span>") +
+    grp("Options", '<span class="stack">' + small("box", "Different First Page") + small("box", "Different Odd &amp; Even Pages") +
+        small("check", "Show Document Text") + "</span>") +
+    grp("Close", big("close", "Close Header and Footer", "hf-close")) + "</div>";
+}
+function ribbon(s) {
+  if (s.hf) { return hfRibbon(s); }
+  if (s.tab === "Insert") { return insertRibbon(s); }
+  if (s.tab === "Layout") { return layoutRibbon(s); }
+  if (s.tab === "References") { return refRibbon(s); }
+  if (s.tab === "View") { return viewRibbon(s); }
+  return homeRibbon(s);
+}
+/* View, Navigation Pane: the headings Word knows, Heading 1 and 2 */
+function navPane(s) {
+  var items = s.b.map(function (b, i) {
+    if (!b.on || !/^Heading [12]$/.test(b.st)) { return ""; }
+    return '<div class="nvi' + (b.st === "Heading 2" ? " l2" : "") + (s.hot === "nv-" + i ? " on" : "") + '" id="nv-' + i + '">' + esc(b.t) + "</div>";
+  }).join("");
+  return '<div class="navp" id="navp"><div class="nvh"><span>Navigation</span><span class="x" id="nv-x">&#x2715;</span></div>' +
+    '<div class="nvs">Search document</div><div class="nvt"><span class="on">Headings</span><span>Pages</span><span>Results</span></div>' +
+    '<div class="nvl">' + items + "</div></div>";
+}
+function wordWindow(s) {
+  if (s.wstart) {
+    return '<div class="win max">' + wordTitle({ name: "" }) +
+      '<div class="ws"><div class="ws-side"><div class="t">Word</div><div class="i on">Home</div><div class="i">New</div>' +
+      '<div class="i">Open</div></div><div class="ws-main"><h2>Good morning</h2><div class="tiles">' +
+      '<div class="tile" id="ws-blank"><div class="pg"></div>Blank document</div>' +
+      '<div class="tile"><div class="pg blue"></div>Welcome to Word</div>' +
+      '<div class="tile"><div class="pg"></div>Single spaced (blank)</div></div></div></div></div>';
+  }
+  if (s.ui === "backstage") {
+    return '<div class="win max">' + wordTitle(s) + '<div class="ws"><div class="ws-side"><div class="i">&#x2190;</div>' +
+      '<div class="i">Home</div><div class="i">New</div><div class="i">Open</div><div class="i">Info</div><div class="i">Save</div>' +
+      '<div class="i' + (s.hot === "saveas" ? " on" : "") + '" id="bs-saveas">Save As</div><div class="i">Print</div>' +
+      '<div class="i">Share</div><div class="i">Export</div><div class="i">Close</div></div>' +
+      '<div class="bs-main"><h2>Save As</h2><div class="places">' +
+      '<div class="place">' + SVG.clock + "Recent</div>" + '<div class="place">' + SVG.cloud + "OneDrive</div>" +
+      '<div class="place">' + SVG.pcBig + "This PC</div>" + '<div class="place" id="bs-browse">' + SVG.browse + "Browse</div>" +
+      "</div></div></div></div>";
+  }
+  var now = currentPage(s), all = lastPage(s) + 1;
+  return '<div class="win max">' + wordTitle(s) + wordTabs(s) + ribbon(s) +
+    '<div class="wd-doc' + (s.nav ? " nav" : "") + '" id="wd-doc">' + (s.nav ? navPane(s) : "") + pagesHtml(s) + "</div>" +
+    '<div class="wd-status"><span>Page ' + (now + 1) + " of " + all + "</span><span>" + words(s) + ' words</span><span class="r"><span>Focus</span><span>100%</span></span></div></div>';
+}
+function currentPage(s) {
+  var f = /^#(?:[hf]|pg-)(\d+)$/.exec(s.focus || ""), d = /^#dp-(\d+)$/.exec(s.focus || "");
+  if (f) { return Number(f[1]); }
+  if (d) { return pageOf(Number(d[1])); }
+  if (s.focus === "#pic") { return pageOf(PIC); }
+  if (s.caret === -2) { return 1; }
+  var l = indexes(s), i = l.length ? l[l.length - 1] : s.caret;
+  return i > -1 ? pageOf(i) : Math.min(s.pages - 1, lastPage(s));
+}
+function words(s) {
+  return s.b.reduce(function (n, b) { var t = b.t.trim(); return n + (t ? t.split(/\s+/).length : 0); }, 0);
+}
+
+/* menus and windows, placed under what opens them after drawing */
+function mi(text, id, hot, style) {
+  return '<div class="mi' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + (style ? ' style="' + style + '"' : "") + ">" + text + "</div>";
+}
+function sizeMenu(at, few) {
+  var sizes = few ? [8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28] : [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72];
+  return '<div class="menu sizes" data-at="' + at + '" style="min-width:56px">' +
+    sizes.map(function (n) { return mi(String(n), "sz-" + String(n).replace(".", "-")); }).join("") + "</div>";
+}
+/* Home, Line and Paragraph Spacing */
+function spacingMenu() {
+  return '<div class="menu" data-at="#rb-ls" style="width:240px">' + ["1.0", "1.15", "1.5", "2.0", "2.5", "3.0"].map(function (v) {
+    return mi(v, "ls-" + v.replace(".", "-"));
+  }).join("") + '<div class="msep"></div>' + mi("Line Spacing Options...") + mi("Add Space Before Paragraph") +
+    mi("Remove Space After Paragraph") + "</div>";
+}
+/* a right-click on Normal, in Styles */
+function styleMenu() {
+  return '<div class="menu" data-at="#st-normal" style="width:260px">' + mi("Update Normal to Match Selection") + mi("Modify...", "sm-modify") +
+    mi("Select All: (No Data)") + mi("Rename...") + mi("Remove from Style Gallery") + '<div class="msep"></div>' +
+    mi("Add Gallery to Quick Access Toolbar") + "</div>";
+}
+/* Modify Style: the font and the size of Normal, so of all the text */
+function modifyDlg(s) {
+  var d = s.dlg;
+  function row(label, value) {
+    return '<div class="wr"><label style="width:180px">' + label + '</label><span class="in sel"><span>' + value + "</span><span>&#x25BC;</span></span></div>";
+  }
+  var sample = "Sample Text Sample Text Sample Text Sample Text Sample Text Sample Text Sample Text Sample Text Sample Text";
+  return wdlg("Modify Style",
+    '<div class="wh">Properties</div>' +
+    '<div class="wr"><label style="width:180px">Name:</label><span class="in">Normal</span></div>' +
+    row("Style type:", "Paragraph") + row("Style based on:", "(no style)") + row("Style for following paragraph:", "&#xB6; Normal") +
+    '<div class="wh">Formatting</div>' +
+    '<div class="wr"><span class="in sel" id="ms-font" style="flex:none;width:160px"><span>Calibri (Body)</span><span>&#x25BC;</span></span>' +
+    '<span class="in sel' + (s.ui === "modify-size" ? " hot" : "") + '" id="ms-size" style="flex:none;width:58px"><span>' + d.size +
+    '</span><span id="ms-size-dd">&#x25BC;</span></span><span class="b"><b>B</b></span><span class="b"><i>I</i></span><span class="b"><u>U</u></span>' +
+    '<span class="in sel" style="flex:none;width:100px"><span>Automatic</span><span>&#x25BC;</span></span></div>' +
+    '<div class="msprev" style="font-size:' + (d.size * 1.2).toFixed(1) + 'px">' + sample + "</div>" +
+    '<div class="wr desc">Font: (Default) +Body (Calibri), ' + d.size + " pt, Left<br>Line spacing: Multiple 1.08 li, Space After: 8 pt, Widow/Orphan control</div>" +
+    '<div class="wr"><span class="ckb on"></span>Add to the Styles gallery &nbsp; <span class="ckb"></span>Automatically update</div>' +
+    '<div class="wr"><span class="rd on"></span>Only in this document &nbsp; <span class="rd"></span>New documents based on this template</div>' +
+    '<div class="wb"><span>Format &#x25BE;</span><span class="main" id="ms-ok">OK</span><span>Cancel</span></div>', 560, "ms-dlg", "top:44px");
+}
+var STANDARD = [["C00000", "Dark Red"], ["FF0000", "Red"], ["FFC000", "Orange"], ["FFFF00", "Yellow"], ["92D050", "Light Green"],
+                ["00B050", "Green"], ["00B0F0", "Light Blue"], ["0070C0", "Blue"], ["002060", "Dark Blue"], ["7030A0", "Purple"]];
+function colorMenu(s) {
+  var std = STANDARD.map(function (c) {
+    var id = c[1].toLowerCase().replace(/ /g, ""), hot = s.hot === id;
+    return '<span class="s' + (hot ? " hot" : "") + '" id="cl-' + id + '" style="background:#' + c[0] + '">' +
+      (hot ? '<span class="tipc">' + esc(c[1]) + "</span>" : "") + "</span>";
+  }).join("");
+  return '<div class="menu" data-at="#rb-color" style="width:214px">' + mi("Automatic") + '<div class="mh">Standard Colors</div>' +
+    '<div class="pal"><div class="rw">' + std + "</div></div>" + '<div class="msep"></div>' + mi("More Colors...") + "</div>";
+}
+function richItem(title, text, id, hot) {
+  return '<div class="ri' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + "><b>" + title + "</b><span>" + text + "</span></div>";
+}
+function breaksMenu(s) {
+  return '<div class="menu rich" data-at="#rb-breaks" style="width:340px"><div class="mh">Page Breaks</div>' +
+    richItem("Page", "Mark the point at which one page ends and the next page begins.") +
+    richItem("Column", "Indicate that the text following the column break will begin in the next column.") +
+    richItem("Text Wrapping", "Separate text around objects on web pages.") +
+    '<div class="mh">Section Breaks</div>' +
+    richItem("Next Page", "Insert a section break and start the new section on the next page.", "br-next", s.hot === "next") +
+    richItem("Continuous", "Insert a section break and start the new section on the same page.") +
+    richItem("Even Page", "Insert a section break and start the new section on the next even-numbered page.") +
+    richItem("Odd Page", "Insert a section break and start the new section on the next odd-numbered page.") + "</div>";
+}
+function paperMenu(s) {
+  var list = [["Letter", '8.5" x 11"'], ["Legal", '8.5" x 14"'], ["Executive", '7.25" x 10.5"'], ["A4", "8.27\" x 11.69\""],
+              ["A5", '5.83" x 8.27"'], ["B5 (JIS)", '7.17" x 10.12"']];
+  return '<div class="menu rich" data-at="#rb-paper" style="width:200px">' + list.map(function (p) {
+    return richItem(p[0], p[1], p[0] === "A4" ? "pp-a4" : "", s.paper === p[0]);
+  }).join("") + '<div class="msep"></div>' + mi("More Paper Sizes...") + "</div>";
+}
+function marginsMenu(s) {
+  var list = [["Normal", 'Top: 1" Bottom: 1" Left: 1" Right: 1"'], ["Narrow", 'Top: 0.5" Bottom: 0.5" Left: 0.5" Right: 0.5"'],
+              ["Moderate", 'Top: 1" Bottom: 1" Left: 0.75" Right: 0.75"'], ["Wide", 'Top: 1" Bottom: 1" Left: 2" Right: 2"']];
+  return '<div class="menu rich" data-at="#rb-margins" style="width:290px">' + list.map(function (p) {
+    return richItem(p[0], p[1], p[0] === "Normal" ? "mg-normal" : "", s.margins === p[0] && s.hot === "normal");
+  }).join("") + '<div class="msep"></div>' + mi("Custom Margins...") + "</div>";
+}
+function tableMenu(s) {
+  var cells = "";
+  for (var r = 0; r < 8; r++) {
+    for (var c = 0; c < 10; c++) {
+      var on = s.hot === "grid" && c < 2;
+      cells += '<span class="gc' + (on ? " on" : "") + '"' + (r === 7 && c === 1 ? ' id="tg-2x8"' : "") + "></span>";
+    }
+  }
+  return '<div class="menu" data-at="#rb-table" style="width:232px"><div class="mh">' + (s.hot === "grid" ? "2x8 Table" : "Insert Table") +
+    '</div><div class="grid">' + cells + '</div><div class="msep"></div>' + mi("Insert Table...") + mi("Draw Table") + "</div>";
+}
+function picturesMenu() {
+  return '<div class="menu" data-at="#rb-pictures" style="width:200px"><div class="mh">Insert Picture From</div>' +
+    mi("This Device...", "pm-device") + mi("Stock Images...") + mi("Online Pictures...") + "</div>";
+}
+function pnMenu(s) {
+  var at = s.hf ? "#hf-pn" : "#rb-pn";
+  var html = '<div class="menu" data-at="' + at + '" style="width:220px">' + mi("Top of Page &#x25B8;") + mi("Bottom of Page &#x25B8;") +
+    mi("Page Margins &#x25B8;") + mi("Current Position &#x25B8;", "pn-cur", s.ui === "pncur") + '<div class="msep"></div>' +
+    mi("Format Page Numbers...", "pn-fmt") + mi("Remove Page Numbers") + "</div>";
+  if (s.ui === "pncur") {
+    html += '<div class="menu" data-at="#pn-cur" data-right="1" style="width:190px"><div class="mh">Simple</div>' +
+      '<div class="gal" id="pn-plain"><small>Plain Number</small><span>1</span></div></div>';
+  }
+  return html;
+}
+function tocMenu() {
+  function prev(name, id) {
+    return '<div class="tg"' + (id ? ' id="' + id + '"' : "") + "><b>" + name + '</b><div class="tp"><i>Contents</i>' +
+      '<span>Heading 1 ........ 1</span><span class="l2">Heading 2 ...... 1</span><span>Heading 1 ........ 1</span></div></div>';
+  }
+  return '<div class="menu" data-at="#rb-toc" style="width:300px"><div class="mh">Built-In</div>' + prev("Automatic Table 1", "toc-a1") +
+    prev("Automatic Table 2") + '<div class="msep"></div>' + mi("Custom Table of Contents...") + mi("Remove Table of Contents") + "</div>";
+}
+/* the small windows of Word: a caption, the page numbers' format, the update */
+function wdlg(title, inner, w, id, more) {
+  return '<div class="wdlg" id="' + id + '" style="width:' + w + "px" + (more ? ";" + more : "") + '"><div class="wt">' + title +
+    '<span class="x">&#x2715;</span></div>' + inner + "</div>";
+}
+function captionDlg(s) {
+  var d = s.dlg;
+  var html = wdlg("Caption",
+    '<div class="wr"><label>Caption:</label></div><div class="wr"><span class="in wide' + (s.hot === "cap" ? " hot" : "") + '" id="cap-text"><span>' +
+    esc(d.label + " 1") + '</span><span class="val">' + esc(d.text) + "</span>" + (s.hot === "cap" ? '<span class="caret"></span>' : "") + "</span></div>" +
+    '<div class="wr"><label>Label:</label><span class="in sel" id="cap-label"><span>' + esc(d.label) + "</span><span>&#x25BC;</span></span></div>" +
+    '<div class="wr"><label>Position:</label><span class="in sel" id="cap-pos"><span>' + (d.pos === "above" ? "Above selected item" : "Below selected item") +
+    "</span><span>&#x25BC;</span></span></div>" +
+    '<div class="wr"><span class="ckb"></span>Exclude label from caption</div>' +
+    '<div class="wb"><span>New Label...</span><span>Delete Label</span><span>Numbering...</span></div>' +
+    '<div class="wb"><span>AutoCaption...</span><span class="main" id="cap-ok">OK</span><span>Close</span></div>', 380, "cap-dlg");
+  if (s.ui === "caption-label") {
+    html += '<div class="menu" data-at="#cap-label" style="width:200px">' + mi("Equation") + mi("Figure", "", d.label === "Figure") + mi("Table", "lb-table") + "</div>";
+  }
+  if (s.ui === "caption-pos") {
+    html += '<div class="menu" data-at="#cap-pos" style="width:220px">' + mi("Above selected item", "ps-above") +
+      mi("Below selected item", "", d.pos !== "above") + "</div>";
+  }
+  return html;
+}
+function fpnDlg(s) {
+  var d = s.dlg;
+  return wdlg("Page Number Format",
+    '<div class="wr"><label>Number format:</label><span class="in sel"><span>1, 2, 3, ...</span><span>&#x25BC;</span></span></div>' +
+    '<div class="wr"><span class="ckb"></span>Include chapter number</div><div class="wh">Page numbering</div>' +
+    '<div class="wr"><span class="rd' + (d.start ? "" : " on") + '"></span>Continue from previous section</div>' +
+    '<div class="wr"><span class="rd' + (d.start ? " on" : "") + '" id="fpn-start"></span>Start at:<span class="in num' + (d.start ? " hot" : "") +
+    '" id="fpn-box">' + (d.start ? "1" : "") + "</span></div>" +
+    '<div class="wb"><span class="main" id="fpn-ok">OK</span><span>Cancel</span></div>', 330, "fpn-dlg");
+}
+function updDlg(s) {
+  return wdlg("Update Table of Contents",
+    '<div class="wr">Word is updating the table of contents. Select one of the following options:</div>' +
+    '<div class="wr"><span class="rd' + (s.dlg.all ? "" : " on") + '"></span>Update page numbers only</div>' +
+    '<div class="wr"><span class="rd' + (s.dlg.all ? " on" : "") + '" id="ut-all"></span>Update entire table</div>' +
+    '<div class="wb"><span class="main" id="ut-ok">OK</span><span>Cancel</span></div>', 360, "ut-dlg");
+}
+var TYPES = ["Word Document (*.docx)", "Word Macro-Enabled Document (*.docm)", "Word 97-2003 Document (*.doc)",
+             "Word Template (*.dotx)", "PDF (*.pdf)", "XPS Document (*.xps)", "Web Page (*.htm;*.html)", "Rich Text Format (*.rtf)", "Plain Text (*.txt)"];
+function fileDlg(s, kind) {
+  var d = s.dlg, pdf = d.type === "pdf", pic = kind === "pic";
+  var nav = [["Desktop", SVG.pc], ["Downloads", SVG.folder], ["Documents", SVG.folder], ["Pictures", SVG.folder], ["This PC", SVG.pc]]
+    .map(function (n) { return '<div' + (n[0] === (pic ? "Pictures" : "Documents") ? ' class="on"' : "") + ">" + n[1] + "<span>" + n[0] + "</span></div>"; }).join("");
+  /* Pictures, and in it Screenshots, where Win+Shift+S saves */
+  var list = !pic ? '<div class="none">No items match your search.</div>'
+    : d.folder ? '<div class="file' + (d.name ? " on" : "") + '" id="ip-file"><img src="' + esc(D.about) + '" alt=""><span>' + esc(D.shot) + "</span></div>"
+    : ["Camera Roll", "Saved Pictures", "Screenshots"].map(function (f) {
+        return '<div class="file folder"' + (f === "Screenshots" ? ' id="ip-shots"' : "") + ">" + SVG.folder + "<span>" + f + "</span></div>";
+      }).join("");
+  var html = '<div class="dlg" id="dlg"><div class="dlg-t">' + SVG.word.replace("<svg", '<svg width="16" height="16"') +
+    "&nbsp; " + (pic ? "Insert Picture" : "Save As") + '<span class="sp"></span><span class="ctl">&#x2715;</span></div>' +
+    '<div class="dlg-bar"><span>&#x2190;</span><span>&#x2192;</span><span>&#x2191;</span><span class="addr">This PC &#x203A; ' +
+    (pic ? "Pictures" + (d.folder ? " &#x203A; " + esc(d.folder) : "") : "Documents &#x203A; " + esc(D.folder)) +
+    '</span><span class="srch">Search</span></div>' +
+    '<div class="dlg-main"><div class="dlg-nav">' + nav + '</div><div class="dlg-list' + (pic ? " grid" : "") + '">' +
+    (pic ? "" : '<div class="hd"><span>Name</span><span>Date modified</span></div>') + list + "</div></div>" +
+    '<div class="dlg-f"><div class="fld"><label>File name:</label><span class="in' + (s.hot === "name" ? " hot" : "") + '" id="dlg-name"><span class="val">' +
+    esc(d.name) + "</span>" + (s.hot === "name" ? '<span class="caret"></span>' : "") + "</span></div>" +
+    '<div class="fld"><label>' + (pic ? "" : "Save as type:") + '</label><span class="in sel" id="dlg-type"><span>' +
+    (pic ? "All Pictures" : (pdf ? TYPES[4] : TYPES[0])) + "</span><span>&#x25BC;</span></span></div>" +
+    '<div class="dlg-b"><span>Tools &#x25BE;</span><span class="main" id="dlg-save">' + (pic ? "Insert" : "Save") + "</span><span>Cancel</span></div></div></div>";
+  if (s.ui === "saveas-type") {
+    html += '<div class="menu" data-at="#dlg-type" style="width:520px">' +
+      TYPES.map(function (t, i) { return mi(t, i === 4 ? "ty-pdf" : "", i === 0); }).join("") + "</div>";
+  }
+  return html;
+}
+function edge(s) {
+  var name = s.name + ".pdf";
+  var doc = pagesHtml(Object.assign(clone(s), { hf: "", caret: -1 }), "pdf-pages");
+  return '<div class="win max edge' + (s.check ? " checking" : "") + '"><div class="ch-strip"><div class="tab"><span class="pdf">PDF</span><span>' + esc(name) +
+    '</span><span style="margin-left:auto">&#x2715;</span></div><span style="flex:1"></span>' + controls() + "</div>" +
+    '<div class="omni"><span>File &nbsp; C:/Users/Student/Documents/' + esc(D.folder) + "/" + esc(name) + "</span></div>" +
+    '<div class="tools"><span>&#x2630;</span><span>1 of ' + (lastPage(s) + 1) + '</span><span>&#x2212; &nbsp;+</span><span>Draw</span><span>Highlight</span><span>Erase</span></div>' +
+    '<div class="pdfbody" id="pdf">' + doc + "</div></div>";
+}
+function checkPanel() {
+  var rows = D.check;
+  return '<div class="panel" id="check"><h3>پێش ناردن بیپشکنە</h3><table><tr><th></th><th>چی</th><th>نمرە</th></tr>' +
+    rows.map(function (r) { return '<tr><td class="ok">&#x2713;</td><td>' + ltr(r[0]) + '</td><td class="m">' + r[1] + "</td></tr>"; }).join("") +
+    '<tr><td></td><td><b>کۆی گشتی (Word)</b></td><td class="m">' + D.check_total + "</td></tr></table></div>";
+}
+/* Settings (Win+I): Home, then System, then About - the laptop's own page */
+var SET_NAV = ["Home", "System", "Bluetooth &amp; devices", "Network &amp; internet", "Personalization", "Apps", "Accounts",
+               "Time &amp; language", "Gaming", "Accessibility", "Privacy &amp; security", "Windows Update"];
+var SET_COL = ["#5f6b7a", "#0067c0", "#2b88d8", "#3aa0e6", "#c239b3", "#5c6bc0", "#2ca02c", "#0f8fd2", "#6b6b6b", "#0b6fbf", "#6b7785", "#0067c0"];
+var SET_SYS = [["Display", "Monitors, brightness, night light, display profile"], ["Sound", "Volume levels, output, input, sound devices"],
+               ["Notifications", "Alerts from apps and system"], ["Power &amp; battery", "Sleep, battery usage, battery saver"],
+               ["Storage", "Storage space, drives, configuration rules"], ["Clipboard", "Cut and copy history, sync, clear"],
+               ["About", "Device specifications, rename PC, Windows specifications"]];
+function settingsWindow(s) {
+  var nav = SET_NAV.map(function (n, i) {
+    var on = s.setPage === "home" ? i === 0 : i === 1;
+    return '<div class="ni' + (on ? " on" : "") + '"' + (i === 1 ? ' id="set-system"' : "") + '><span class="nic" style="background:' + SET_COL[i] +
+      '"></span>' + n + "</div>";
+  }).join("");
+  function row(r, id) {
+    return '<div class="srow"' + (id ? ' id="' + id + '"' : "") + '><span class="sic"></span><span class="stx"><b>' + r[0] + "</b><small>" + r[1] +
+      '</small></span><span class="chev">&#x203A;</span></div>';
+  }
+  var page;
+  if (s.setPage === "about") {
+    page = '<h1><span class="dim">System</span> &#x203A; About</h1><img id="about-img" src="' + esc(D.about) + '" alt="">';
+  } else if (s.setPage === "system") {
+    page = "<h1>System</h1>" + SET_SYS.map(function (r) { return row(r, r[0] === "About" ? "set-about" : ""); }).join("");
+  } else {
+    page = '<h1>Home</h1><div class="scard"><span class="dev"></span><span class="stx"><b>' + esc(D.specs[0][1]) +
+      '</b><small>Laptop</small></span><span class="sbtn">Rename</span></div>' +
+      row(["Recommended settings", "Recent and commonly used settings"]) + row(["Bluetooth devices", "Manage, add, and remove devices"]);
+  }
+  return '<div class="win max set"><div class="set-t"><span>Settings</span><span class="sp"></span>' + controls() + "</div>" +
+    '<div class="set-main"><div class="set-nav"><div class="set-find">Find a setting</div>' + nav + '</div><div class="set-page">' + page + "</div></div></div>";
+}
+/* Win+Shift+S darkens the screen, with its small bar on top; then Windows
+   says where the picture went */
+function snipHtml(s) {
+  var html = "";
+  if (s.snip) {
+    html += '<div class="snipdim"></div><div class="sniptb"><span class="on">' + SVG.snipRect + "</span><span>" + SVG.snipWin + "</span><span>" +
+      SVG.snipFull + "</span><span>" + SVG.snipFree + '</span><span style="font-size:13px">&#x2715;</span></div>';
+  }
+  if (s.toast) {
+    html += '<div class="toast" id="toast"><div class="th"><b>Snipping Tool</b><span>&#x2715;</span></div><div class="tb2"><img src="' + esc(D.about) +
+      '" alt=""><span>Screenshot copied to clipboard and saved<br><small>Select here to mark up and share.</small></span></div></div>';
+  }
+  return html;
+}
+function screenHtml(s) {
+  var inner = "";
+  if (s.app === "settings") { inner = settingsWindow(s) + snipHtml(s); }
+  if (s.app === "word") {
+    inner = wordWindow(s);
+    var u = s.ui;
+    if (u === "size") { inner += sizeMenu("#rb-size"); }
+    if (u === "spacing") { inner += spacingMenu(); }
+    if (u === "stylemenu") { inner += styleMenu(); }
+    if (u === "modify" || u === "modify-size") { inner += modifyDlg(s); }
+    if (u === "modify-size") { inner += sizeMenu("#ms-size", true); }
+    if (u === "color") { inner += colorMenu(s); }
+    if (u === "breaks") { inner += breaksMenu(s); }
+    if (u === "paper") { inner += paperMenu(s); }
+    if (u === "margins") { inner += marginsMenu(s); }
+    if (u === "table") { inner += tableMenu(s); }
+    if (u === "pictures") { inner += picturesMenu(); }
+    if (u === "pn" || u === "pncur") { inner += pnMenu(s); }
+    if (u === "toc") { inner += tocMenu(); }
+    if (u === "caption" || u === "caption-label" || u === "caption-pos") { inner += captionDlg(s); }
+    if (u === "fpn") { inner += fpnDlg(s); }
+    if (u === "update") { inner += updDlg(s); }
+    if (u === "saveas" || u === "saveas-type") { inner += fileDlg(s, "save"); }
+    if (u === "picfile") { inner += fileDlg(s, "pic"); }
+  }
+  if (s.app === "pdf") { inner = edge(s) + (s.check ? checkPanel() : ""); }
+  return '<div class="desk">' + inner + (s.ui === "start" ? startMenu() : "") + taskbar(s) + "</div>";
+}
+
+/* ---- the steps -----------------------------------------------------------
+   say: what to do; path: what the mouse and the keys do - at and act (a
+   click, or dbl, a double-click), key, type (a block's text, or text: for a
+   box, typed letter by letter), drag (blocks selected with the mouse), move
+   (a corner dragged) and patch (what the screen does then); mark: what is
+   ringed at the end; focus: what the page scrolls to. */
+var CUR = initial();
+function step(say, path, more) {
+  var st = Object.assign({ say: say, path: path || [], before: clone(CUR) }, more || {});
+  st.path.forEach(function (p) {
+    if (p.type !== undefined) { typed(CUR, p); }
+    if (p.patch) { p.patch(CUR); }
+  });
+  return st;
+}
+function typed(s, p) {
+  if (p.type === "dlg") { s.dlg.name = p.text; }
+  else if (p.type === "cap") { s.dlg.text = p.text; }
+  else if (p.type === "hdr") { s.hdr.t = p.text; }
+  else if (p.type === "ftr") { s.ftr.t = p.text; }
+  else { s.b[p.type].on = true; s.b[p.type].t = BL[p.type].t; }
+}
+function T(i) { return { type: i }; }
+function click(sel, patch) { return { at: sel, act: "click", patch: patch }; }
+/* a click just before a line's first letter */
+function clickStart(sel, patch) { return { at: sel, act: "click", start: true, patch: patch }; }
+function rclick(sel, patch) { return { at: sel, act: "rclick", patch: patch }; }
+function dbl(sel, patch) { return { at: sel, act: "dbl", patch: patch }; }
+function hover(sel, patch) { return { at: sel, act: "hover", patch: patch }; }
+function key(keys, patch) { return { key: keys, patch: patch }; }
+function drag(a, b) { return { drag: [a, b], patch: select(a === b ? [a] : range(a, b)) }; }
+/* the mouse held down from one thing to another: along a table's row
+   ("line"), or round a part of the screen, as Win+Shift+S wants ("box") */
+function sweep(a, b, how, patch) { return { sweep: [a, b, how], patch: patch }; }
+function size(n) { return [click("#rb-size-dd", menu("size")), click("#sz-" + String(n).replace(".", "-"), fmt({ s: n }))]; }
+function colour(id, hex) {
+  return [click("#rb-color-dd", menu("color")), hover("#cl-" + id, menu("color", id)), click("#cl-" + id, fmt({ c: hex }))];
+}
+function flat() { return [].concat.apply([], [].slice.call(arguments)); }
+function focusOn(sel) { return function (s) { s.focus = sel; }; }
+function styleAt(i, name) { return function (s) { s.b[i].st = name; }; }
+var STYLE_OF = { h1: "Heading 1", h2: "Heading 2" };
+function styled(list) {
+  return function (s) { list.forEach(function (i) { if (STYLE_OF[BL[i].k]) { s.b[i].st = STYLE_OF[BL[i].k]; } }); };
+}
+
+var C = D.cover, PADS = D.pads;   /* the cover's blocks by their kind; the six empty lines over the title */
+var H1 = byKind("h1"), H2 = byKind("h2");
+var PIC = first("pic"), FIG = first("cap_fig"), TBL = first("table"), TAB = first("cap_tab");
+var BODY0 = H1[0];
+/* typed in front of the student: the start, to the first Heading 2; the rest comes at once */
+var INTRO = range(BODY0 + 2, H1[1] - 1);
+var REST = BL.map(function (b, i) { return i; }).filter(function (i) {
+  return pageOf(i) >= 2 && i > H2[0] && ["h1", "h2", "p"].indexOf(BL[i].k) > -1;
+});
+var LAST = REST[REST.length - 1];
+var BEFORE_TABLE = TAB - 1, BEFORE_PIC = PIC - 1;
+var SHRINK = D.pic_w - TEXT_W;
+
+var SCENES = [];
+SCENES.push({ name: "کردنەوە و پاشەکەوتکردن", part: "وانەی 5، بەشی 6",
+  learn: "Word دەکەیتەوە و پێش نووسین فایلەکەت بە ناوی Report لە فۆڵدەرێکی تایبەت بە ئەرکەکە پاشەکەوت دەکەیت، تا ون نەبێت.",
+  steps: [
+    step("کلیک لە دوگمەی Start بکە، لە خوارەوەی شاشە.", [click("#tb-start", menu("start"))]),
+    step("لە بەشی Pinned، کلیک لە Word بکە.", [click("#sm-word", set({ ui: "", app: "word", wstart: true }))]),
+    step("Word کرایەوە. کلیک لە Blank document بکە.",
+         [click("#ws-blank", function (s) { s.wstart = false; s.b[C.title].on = true; s.caret = C.title; })]),
+    step("پێش نووسین پاشەکەوتی بکە: کلیلی {Ctrl+S} دابگرە.",
+         [key(["Ctrl", "S"], set({ ui: "saveas", dlg: { name: "Document1", type: "docx" } }))]),
+    step("لە خانەی File name، {Report} وەک ناوی فایلەکە بنووسە. شوێنەکەی فۆڵدەری {Report} ـە، کە تایبەتە بەم ئەرکە.",
+         [click("#dlg-name", function (s) { s.dlg.name = ""; s.hot = "name"; }), { type: "dlg", text: "Report" }]),
+    step("کلیک لە Save بکە. لەمەودوا {Ctrl+S} بە بێدەنگی پاشەکەوتی دەکات.",
+         [click("#dlg-save", set({ ui: "", hot: "", name: "Report", dlg: null }))], { mark: "#wd-name" })
+  ] });
+SCENES.push({ name: "قەبارەی پەڕە: A4", part: "بەشی 3",
+  learn: "پێش هەموو شتێک پەڕەکە دەکەیت بە A4، کە لە کوردستان بەکار دێت، و Normal بۆ Margins هەڵدەبژێریت.",
+  steps: [
+    step("کلیک لە تابی Layout بکە، لە سەرەوە.", [click("#tab-layout", tab("Layout"))]),
+    step("کلیک لە Size بکە، و A4 هەڵبژێرە.", [click("#rb-paper", menu("paper")), click("#pp-a4", set({ ui: "", paper: "A4" }))]),
+    step("کلیک لە Margins بکە، و Normal هەڵبژێرە.",
+         [click("#rb-margins", menu("margins", "normal")), click("#mg-normal", set({ ui: "", hot: "", margins: "Normal" }))])
+  ] });
+SCENES.push({ name: "فۆنت و قەبارە: 12", part: "وانەی 5، بەشی 4",
+  learn: "جۆری فۆنت و قەبارەکەی لە تابی Home هەڵدەبژێردرێن. دەقی ڕاپۆرت دەبێت 12 بێت: Normal دەگۆڕیت، کە شێوەی هەموو دەقە ئاساییەکەیە، تا هەموو دەقەکە 12 بێت و سەردێڕەکان گەورەتر بمێننەوە.",
+  steps: [
+    step("کلیک لە تابی Home بکە. لێرە جۆری فۆنت هەڵدەبژێردرێت، ئێستا Calibri یە. قەبارەکەی لە تەنیشتیەوەیە، ئێستا 11 ە.",
+         [click("#tab-home", tab("Home"))], { mark: "#rb-font, #rb-size" }),
+    step("ئەگەر لێرە قەبارەکە بگۆڕیت، تەنها دەقی هەڵبژێردراو دەگۆڕێت. بۆ هەموو ڕاپۆرتەکە: لە بەشی Styles، کلیکی ڕاست لە Normal بکە.",
+         [rclick("#st-normal", menu("stylemenu"))], { mark: "#sm-modify" }),
+    step("کلیک لە Modify بکە. پەنجەرەی Modify Style دەکرێتەوە: جۆری فۆنت و قەبارەی Normal لێرەن.",
+         [click("#sm-modify", set({ ui: "modify", hot: "", dlg: { size: 11 } }))], { mark: "#ms-font, #ms-size" }),
+    step("قەبارەکە بکە بە " + D.body_pt + ". فۆنتەکە بە Calibri بمێنێتەوە.",
+         [click("#ms-size-dd", menu("modify-size")), click("#sz-" + D.body_pt, function (s) { s.dlg.size = D.body_pt; s.ui = "modify"; })],
+         { mark: "#ms-size" }),
+    step("کلیک لە OK بکە. ئێستا هەموو دەقێکی Normal " + D.body_pt + " ە، و Heading 1 و Heading 2 گەورەتر دەمێننەوە.",
+         [click("#ms-ok", function (s) { s.ui = ""; s.dlg = null; s.normal = D.body_pt; })], { mark: "#rb-size" })
+  ] });
+SCENES.push({ name: "بەرگ", part: "بەشی 4",
+  learn: "لە پەڕەی یەکەمدا ناونیشانی ڕاپۆرت، ناوی خۆت بە ئینگلیزی و کوردی، زانکۆ، کۆرس، مامۆستا و ساڵ دەنووسیت. جوانکردنی دواتر دەکرێت.",
+  steps: [
+    step("کلیک لە تابی Home بکە، و ناونیشانی ڕاپۆرتەکە بنووسە.", [click("#tab-home", tab("Home")), T(C.title)]),
+    step("{Enter} دوو جار دابگرە، و ناوی خۆت بە ئینگلیزی بنووسە.",
+         [key(["Enter"], enterTo(C.blank1)), key(["Enter"], enterTo(C.by)), T(C.by)]),
+    step("{Enter} دابگرە. {Win+Space} بۆ کیبۆردی کوردی، کلیک لە Right-to-Left بکە، و ناوی خۆت بە کوردی بنووسە.",
+         [key(["Enter"], enterTo(C.ku)), key(["Win", "Space"], set({ lang: "KUR" })), click("#rb-rtl", dirOf(C.ku, "rtl")), T(C.ku)]),
+    step("{Enter} دابگرە، {Win+Space} بۆ ئینگلیزی، و کلیک لە Left-to-Right بکە.",
+         [key(["Enter"], enterTo(C.blank2, "rtl")), key(["Win", "Space"], set({ lang: "ENG" })), click("#rb-ltr", dirOf(C.blank2, "ltr"))]),
+    step("ئەمانەی تر بنووسە، هەر یەکەیان لە دێڕێکدا: زانکۆ، کۆرس، ناوی مامۆستا و ساڵ.",
+         [key(["Enter"], enterTo(C.uni)), T(C.uni), key(["Enter"], enterTo(C.course)), T(C.course), key(["Enter"], enterTo(C.lecturer)), T(C.lecturer),
+          key(["Enter"], enterTo(C.year)), T(C.year)])
+  ] });
+SCENES.push({ name: "سێکشن: سێ بەشی ڕاپۆرت", part: "بەشی 4، Sections",
+  learn: "ڕاپۆرتەکە دەکەیت بە سێ سێکشن: بەرگ، خشتەی ناوەڕۆک و ناوەڕۆکی ڕاپۆرت. هەر سێکشنێک ژمارەی پەڕە و هێدەر و فووتەری خۆی دەتوانێت هەبێت. دوای هەر سێکشنێکی نوێ، دوو کلیک لە سەرەوەی پەڕەکە دەکەیت، تا ببینیت سێکشنی چەندەمە.",
+  steps: [
+    step("کلیک لە کۆتایی دوایین دێڕی بەرگ بکە، دوای ساڵەکە.", [click("#dp-" + C.year + " .tx", caretAt(C.year))]),
+    step("کلیک لە تابی Layout بکە، پاشان کلیک لە Breaks بکە.", [click("#tab-layout", tab("Layout")), click("#rb-breaks", menu("breaks"))]),
+    step("لە بەشی Section Breaks، کلیک لە Next Page بکە. ئەمە Page نییە، کە سەرەوەیەتی.",
+         [hover("#br-next", menu("breaks", "next")), click("#br-next", function (s) { s.ui = ""; s.hot = ""; s.pages = 2; s.secs = 2; s.caret = -2; })]),
+    step("پەڕەیەکی نوێ دروست بوو. بۆ ئەوەی ببینیت سێکشنی چەندەمە: دوو کلیک لە سەرەوەی ئەم پەڕەیە بکە، لە بۆشایی سەرووی دەقەکە.",
+         [dbl("#h1", set({ hf: "h", hfPg: 1, focus: "#h1", ui: "" }))]),
+    step("سەیر بکە: هێدەری ئەم پەڕەیە دەڵێت {Header -Section 2-}، و فووتەری بەرگ لە سەرەوەی دەڵێت {Footer -Section 1-}: بەرگ سێکشنی یەکەمە و ئەم پەڕەیە سێکشنی دووەم. {Same as Previous} واتە هێدەرەکەی وەک هی سێکشنی پێشووە.",
+         [], { mark: "#h1 .hft, #f0 .hft" }),
+    step("کلیک لە Close Header and Footer بکە. ئەم پەڕەیە بۆ خشتەی ناوەڕۆکە: بەتاڵی بهێڵە، لە کۆتاییدا پڕ دەکرێتەوە.",
+         [click("#hf-close", set({ hf: "", hfPg: -1, focus: "#pg-1" }))]),
+    step("دووبارە کلیک لە Breaks بکە و Next Page هەڵبژێرە. پەڕەی سێیەم دروست دەبێت.",
+         [click("#rb-breaks", menu("breaks", "next")),
+          click("#br-next", function (s) { s.ui = ""; s.hot = ""; s.pages = 3; s.secs = 3; s.b[BODY0].on = true; s.caret = BODY0; s.focus = ""; })]),
+    step("دوو کلیک لە سەرەوەی پەڕەی سێیەم بکە: {Header -Section 3-} دەبینیت. ئێستا سێ سێکشن هەیە: بەرگ 1، خشتەی ناوەڕۆک 2، ناوەڕۆک 3.",
+         [dbl("#h2", set({ hf: "h", hfPg: 2, focus: "#h2", ui: "" }))], { mark: "#h2 .hft, #f1 .hft" }),
+    step("کلیک لە Close Header and Footer بکە. ناوەڕۆکی ڕاپۆرتەکە لە پەڕەی سێیەمدا دەنووسرێت.",
+         [click("#hf-close", set({ hf: "", hfPg: -1, focus: "" }))], { mark: "#pg-2" })
+  ] });
+SCENES.push({ name: "نووسین و سەردێڕەکان", part: "بەشی 1 و 4",
+  learn: "ناوەڕۆکی ڕاپۆرتەکە دەنووسیت. هەر سەردێڕێک کە دەینووسیت، یەکسەر دەیکەیت بە Heading 1 یان Heading 2؛ پاشان {Enter}، و دێڕی دواتر خۆی Normal ە. Word بەمە سەردێڕەکانت دەناسێتەوە و خشتەی ناوەڕۆکیان لێ دروست دەکات.",
+  steps: [
+    step("کلیک لە تابی Home بکە. یەکەم سەردێڕ، {" + BL[BODY0].t + "}، بنووسە.", [click("#tab-home", tab("Home")), T(BODY0)]),
+    step("ئەم دێڕە سەردێڕە: لە Styles، کلیک لە Heading 1 بکە.", [click("#st-h1", styleAt(BODY0, "Heading 1"))], { mark: "#dp-" + BODY0 }),
+    step("{Enter} دابگرە. دێڕی نوێ خۆی Normal ە. پەرەگرافی یەکەم بنووسە، بە وشەی خۆت.",
+         [key(["Enter"], enterTo(BODY0 + 1)), T(BODY0 + 1)], { mark: "#st-normal" }),
+    step("پەرەگرافەکانی تری پێشەکی بنووسە، و دوای هەر یەکەیان {Enter} دابگرە.",
+         [key(["Enter"], function (s) { turnOn(INTRO)(s); s.caret = INTRO[INTRO.length - 1]; })]),
+    step("{Enter}، سەردێڕی دواتر بنووسە، و کلیک لە Heading 1 بکە.",
+         [key(["Enter"], enterTo(H1[1])), T(H1[1]), click("#st-h1", styleAt(H1[1], "Heading 1"))]),
+    step("{Enter} و پەرەگرافەکەی بنووسە. پاشان {Enter} و سەردێڕێکی بچووکی ئەم بەشە بنووسە، وەک {" + BL[H2[0]].t + "}، و Heading 2 ی بۆ هەڵبژێرە.",
+         [key(["Enter"], enterTo(H1[1] + 1)), T(H1[1] + 1), key(["Enter"], enterTo(H2[0])), T(H2[0]),
+          click("#st-h2", styleAt(H2[0], "Heading 2"))], { mark: "#dp-" + H2[0] }),
+    step("بە هەمان شێوە هەموو ڕاپۆرتەکە بنووسە: سەردێڕەکان بە Heading 1 و Heading 2، پەرەگرافەکان بە Normal. «چی بنووسیت؟» لە خوارەوەی ئەم پەڕەیە یارمەتیت دەدات.",
+         [key(["Enter"], function (s) { turnOn(REST)(s); styled(REST)(s); s.caret = LAST; })]),
+    step("{Ctrl+A} دابگرە بۆ هەڵبژاردنی هەموو دەقەکە. کلیک لە {Line and Paragraph Spacing} بکە و 1.15 هەڵبژێرە. پاشان کلیک لە ناو پەڕەکە بکە.",
+         [key(["Ctrl", "A"], selectAll), click("#rb-ls", menu("spacing")), click("#ls-1-15", function (s) { s.ls = D.spacing; s.ui = ""; }),
+          click("#dp-" + LAST + " .tx", caretAt(LAST))]),
+    step("Word خۆی پەڕەی نوێ دەکاتەوە کاتێک پەڕەیەک پڕ دەبێت. {Ctrl+S} دابگرە.", [key(["Ctrl", "S"])],
+         { mark: "#wd-pages .wd-page:last-child" }),
+    step("بۆ بینینی سەردێڕەکانت: کلیک لە تابی View بکە و Navigation Pane هەڵبژێرە. هەموو Heading ـەکانت لێرە ڕیز دەبن.",
+         [click("#tab-view", tab("View")), click("#vw-nav", set({ nav: true }))], { mark: "#navp .nvl" }),
+    step("کلیک لە سەردێڕێک بکە لێرە: Word دەتباتە سەری. پاشان Navigation Pane بە ✕ دابخە.",
+         [click("#nv-" + H1[3], function (s) { caretAt(H1[3])(s); s.hot = "nv-" + H1[3]; }), click("#nv-x", set({ nav: false, hot: "" }))])
+  ] });
+SCENES.push({ name: "وێنەی پەڕەی About", part: "وانەی 4",
+  learn: "پەڕەی About ی لاپتۆپەکەت دەکەیتەوە، کە تایبەتمەندییەکانی تێدایە، و بە {Win+Shift+S} وێنەیەکی لێ دەگریت. ئەم وێنەیە و خشتەکەت لە لاپتۆپی خۆتەوە دێن، بۆیە لە هی هیچ کەسێکی تر ناچن.",
+  steps: [
+    step("کلیلی {Win+I} دابگرە: Settings دەکرێتەوە.", [key(["Win", "I"], set({ app: "settings", setOpen: true, setPage: "home", ui: "" }))]),
+    step("لە لای چەپ، کلیک لە System بکە.", [click("#set-system", set({ setPage: "system" }))]),
+    step("لە خوارەوەی لیستەکە، کلیک لە About بکە.", [click("#set-about", set({ setPage: "about" }))]),
+    step("ئەمە پەڕەی About ە: ناوی لاپتۆپەکەت، Processor، RAM، Device ID و Windows ـەکەی. خشتەکەت لەمەوە پڕ دەکەیتەوە.", [],
+         { mark: "#about-img" }),
+    step("کلیلی {Win+Shift+S} دابگرە. شاشەکە تاریک دەبێت. بە ماوس بەسەر تایبەتمەندییەکاندا ڕابکێشە، لە گۆشەیەکەوە بۆ گۆشەکەی تر.",
+         [key(["Win", "Shift", "S"], set({ snip: 1 })), sweep("#about-img", "#about-img", "box", set({ snip: 0, toast: true }))],
+         { mark: "#toast" }),
+    step("Windows وێنەکەی لە فۆڵدەری Screenshots ی ناو Pictures پاشەکەوت کرد. کلیک لە Word بکە، لە خوارەوەی شاشە.",
+         [click("#tb-word", set({ app: "word", toast: false }))])
+  ] });
+SCENES.push({ name: "دانانی وێنەکە", part: "بەشی 2",
+  learn: "وێنەی پەڕەی About دەخەیتە ناو بەشی My Laptop's Specifications، قەبارەکەی گونجاو دەکەیت، دەیخەیتە ناوەڕاست، و ناونیشانێکی لە ژێرەوە بۆ دەنووسیت.",
+  steps: [
+    step("کلیک لە کۆتایی ئەو پەرەگرافە بکە کە وێنەکە دەکەوێتە ژێری، و {Enter} دابگرە.",
+         [click("#dp-" + BEFORE_PIC + " .tx", caretAt(BEFORE_PIC)), key(["Enter"])]),
+    step("لە تابی Insert، کلیک لە Pictures بکە و This Device هەڵبژێرە.",
+         [click("#tab-insert", tab("Insert")), click("#rb-pictures", menu("pictures")),
+          click("#pm-device", set({ ui: "picfile", dlg: { name: "", folder: "" } }))]),
+    step("فۆڵدەری Pictures کرایەوە. دوو کلیک لە Screenshots بکە. ئەگەر نەبوو، وەک لە Windows 10: دایبخە و تەنها {Ctrl+V} دابگرە.",
+         [dbl("#ip-shots", function (s) { s.dlg.folder = "Screenshots"; })]),
+    step("وێنەکەت هەڵبژێرە، و کلیک لە Insert بکە.",
+         [click("#ip-file", function (s) { s.dlg.name = D.shot; }),
+          click("#dlg-save", function (s) { s.ui = ""; s.dlg = null; s.b[PIC].on = true; s.b[PIC].w = TEXT_W; s.picSel = true; s.caret = -1; s.focus = "#pic"; })]),
+    step("وێنەکە زۆر گەورەیە. گۆشەی خوارەوەی ڕاستی ڕابکێشە بۆ ناوەوە، تا بچووک بێتەوە.",
+         [{ move: ["#pic-h", SHRINK, Math.round(SHRINK * D.about_ratio)], patch: function (s) { s.b[PIC].w = D.pic_w; } }]),
+    step("وێنەکە هێشتا هەڵبژێردراوە. {Ctrl+E} دابگرە: دێتە ناوەڕاستی پەڕەکە.",
+         [key(["Ctrl", "E"], function (s) { s.b[PIC].al = "center"; })], { mark: "#pic" }),
+    step("لە تابی References، کلیک لە Insert Caption بکە. لە Label دا Figure و لە Position دا Below selected item بە خۆیان هەڵبژێردراون.",
+         [click("#tab-references", tab("References")), click("#rb-caption", set({ ui: "caption", dlg: { label: "Figure", text: "", pos: "below" } }))],
+         { mark: "#cap-label, #cap-pos" }),
+    step("دوای {Figure 1} ناونیشانەکە بنووسە، و کلیک لە OK بکە. Word ناونیشانەکە لە ژێر وێنەکە دادەنێت.",
+         [click("#cap-text", menu("caption", "cap")), { type: "cap", text: ": " + D.cap_fig },
+          click("#cap-ok", function (s) { s.ui = ""; s.hot = ""; s.dlg = null; s.picSel = false; turnOn([FIG], { al: "center" })(s); s.focus = "#dp-" + FIG; })],
+         { mark: "#dp-" + FIG })
+  ] });
+SCENES.push({ name: "خشتەی تایبەتمەندییەکان", part: "بەشی 2",
+  learn: "خشتەیەک دەکەیت بە تایبەتمەندییەکانی لاپتۆپی خۆت، لە پەڕەی About. ڕیزی یەکەم ئەستوور دەکەیت، و ناونیشانی خشتەکە لە سەرەوەی دادەنێیت. هەر لاپتۆپێک Device ID ی خۆی هەیە، بۆیە خشتەکەت هی خۆتە.",
+  steps: [
+    step("کلیک لە کۆتایی ئەو پەرەگرافە بکە کە خشتەکە دەکەوێتە ژێری، و {Enter} دابگرە.",
+         [click("#dp-" + BEFORE_TABLE + " .tx", caretAt(BEFORE_TABLE)), key(["Enter"])]),
+    step("کلیک لە تابی Insert بکە، پاشان کلیک لە Table بکە.", [click("#tab-insert", tab("Insert")), click("#rb-table", menu("table"))]),
+    step("ماوسەکە بە سەر چوارگۆشەکاندا ببە تا 2x8 دەنووسرێت: 2 ستوون و 8 ڕیز. پاشان کلیک بکە.",
+         [hover("#tg-2x8", menu("table", "grid")),
+          click("#tg-2x8", function (s) { s.ui = ""; s.hot = ""; s.tblOn = true; s.b[TBL].on = true; s.caret = -1; s.focus = "#dp-" + TBL; })]),
+    step("خشتەکە وەک پەڕەی About پڕ بکەرەوە. کلیلی {Tab} دەتباتە خانەی دواتر. Device ID پیت بە پیت بنووسە.",
+         [key(["Tab"], set({ tblFull: true }))], { mark: "#dp-" + TBL }),
+    step("ڕیزی یەکەم هەڵبژێرە: بە ماوس بەسەریدا ڕابکێشە. پاشان {Ctrl+B} دابگرە بۆ ئەستوور.",
+         [sweep("#tc-0-0", "#tc-0-1", "line", set({ tblSel: true })), key(["Ctrl", "B"], set({ tblHead: true }))]),
+    step("کلیک لە ناو خشتەکە بکە. لە تابی References، کلیک لە Insert Caption بکە.",
+         [click("#tc-3-1", set({ tblSel: false, focus: "#dp-" + TBL })), click("#tab-references", tab("References")),
+          click("#rb-caption", set({ ui: "caption", dlg: { label: "Figure", text: "", pos: "below" } }))]),
+    step("لە Label، Table هەڵبژێرە. لە Position، Above selected item هەڵبژێرە: ناونیشانی خشتە لە سەرەوەیەتی.",
+         [click("#cap-label", menu("caption-label")), click("#lb-table", function (s) { s.dlg.label = "Table"; s.ui = "caption"; }),
+          click("#cap-pos", menu("caption-pos")), click("#ps-above", function (s) { s.dlg.pos = "above"; s.ui = "caption"; })],
+         { mark: "#cap-label, #cap-pos" }),
+    step("دوای {Table 1} ناونیشانەکە بنووسە، و کلیک لە OK بکە.",
+         [click("#cap-text", menu("caption", "cap")), { type: "cap", text: ": " + D.cap_tab },
+          click("#cap-ok", function (s) { s.ui = ""; s.hot = ""; s.dlg = null; turnOn([TAB])(s); s.focus = "#dp-" + TBL; })], { mark: "#dp-" + TAB })
+  ] });
+SCENES.push({ name: "هێدەر و فووتەر", part: "بەشی 2 و 4",
+  learn: "لە هێدەری سێکشنی 3 ناوی خۆت و بەروار دەنووسیت، و لە فووتەرەکەی ئیمەیلی زانکۆکەت. سەرەتا Link to Previous دەکوژێنیتەوە، تا بەرگ و خشتەی ناوەڕۆک بەتاڵ بمێنن.",
+  steps: [
+    step("بڕۆ بۆ پەڕەی سێیەم، یەکەم پەڕەی ناوەڕۆک. دوو کلیک لە سەرەوەی پەڕەکە بکە، لە بۆشایی سەرووی دەقەکە.",
+         [dbl("#h2", set({ hf: "h", hfPg: 2, focus: "#h2", ui: "" }))]),
+    step("تابی Header & Footer کرایەوە. سەیر بکە: Same as Previous نووسراوە، واتە وەک سێکشنی پێشووە.",
+         [], { mark: "#same-h2" }),
+    step("کلیک لە Link to Previous بکە تا بکوژێتەوە. Same as Previous نامێنێت.",
+         [click("#hf-link", function (s) { s.hdr.linked = false; })], { mark: "#hf-link" }),
+    step("ناوی خۆت و بەرواری ئەمڕۆ بنووسە، وەک: [" + D.hdr + "] ئەمە ناوی خۆتە، کۆپی مەکە.",
+         [{ type: "hdr", text: D.hdr }]),
+    step("کلیک لە Go to Footer بکە. لێرەش Link to Previous بکوژێنەرەوە.",
+         [click("#hf-gof", set({ hf: "f", focus: "#f2" })), click("#hf-link", function (s) { s.ftr.linked = false; })]),
+    step("ئیمەیلی زانکۆی خۆت بنووسە، پاشان {Page}، وەک: [" + D.ftr.trim() + "] هەمان ئیمەیل بێت کە ئەرکەکەی پێ دەنێریت.", [{ type: "ftr", text: D.ftr }])
+  ] });
+SCENES.push({ name: "ژمارەی پەڕە لە 1", part: "بەشی 4",
+  learn: "ژمارەی پەڕە دادەنێیت و دەیکەیت بە 1 لە یەکەم پەڕەی ناوەڕۆکەوە. بەرگ و خشتەی ناوەڕۆک ژمارەیان نابێت.",
+  steps: [
+    step("کلیک لە Page Number بکە، پاشان Current Position، و Plain Number هەڵبژێرە.",
+         [click("#hf-pn", menu("pn")), click("#pn-cur", menu("pncur")), click("#pn-plain", function (s) { s.ui = ""; s.ftr.num = true; })],
+         { mark: "#f2 .pn" }),
+    step("سەیر بکە: ژمارەکە 3 ە، چونکە بەرگ و خشتەی ناوەڕۆک دوو پەڕەن. {Ctrl+E} دابگرە بۆ ناوەڕاست.",
+         [key(["Ctrl", "E"], function (s) { s.ftr.center = true; })], { mark: "#f2 .pn" }),
+    step("کلیک لە Page Number بکە، پاشان کلیک لە Format Page Numbers بکە. Start at هەڵبژێرە، 1 دەنووسرێت. کلیک لە OK بکە.",
+         [click("#hf-pn", menu("pn")), click("#pn-fmt", set({ ui: "fpn", dlg: { start: false } })),
+          click("#fpn-start", function (s) { s.dlg.start = true; }), click("#fpn-ok", function (s) { s.ui = ""; s.dlg = null; s.start1 = true; })],
+         { mark: "#f2 .pn" }),
+    step("کلیک لە Close Header and Footer بکە.", [click("#hf-close", set({ hf: "", hfPg: -1, focus: "#pg-0" }))]),
+    step("بپشکنە: بەرگ و خشتەی ناوەڕۆک هیچ هێدەر و فووتەر و ژمارەیەکیان نییە، و ناوەڕۆک لە 1 دەست پێدەکات.", [], { mark: "#pg-0" })
+  ] });
+SCENES.push({ name: "خشتەی ناوەڕۆک", part: "بەشی 4",
+  learn: "Word خۆی خشتەی ناوەڕۆک دروست دەکات، لە سەردێڕە Heading ـەکانەوە، بە ژمارەی پەڕەی هەر یەکەیان.",
+  steps: [
+    step("کلیک لە پەڕە بەتاڵەکەی دووەم بکە، پەڕەی خشتەی ناوەڕۆک.", [click("#pg-1", function (s) { caretAt(-1)(s); s.caret = -2; s.focus = "#pg-1"; })]),
+    step("لە تابی References، کلیک لە Table of Contents بکە، و Automatic Table 1 هەڵبژێرە.",
+         [click("#tab-references", tab("References")), click("#rb-toc", menu("toc")), click("#toc-a1", set({ ui: "", toc: true, caret: -1 }))],
+         { mark: "#toc" }),
+    step("هەر کاتێک ڕاپۆرتەکەت گۆڕی: کلیک لە Update Table بکە، Update entire table هەڵبژێرە، پاشان کلیک لە OK بکە.",
+         [click("#rb-update", set({ ui: "update", dlg: { all: false } })), click("#ut-all", function (s) { s.dlg.all = true; }),
+          click("#ut-ok", set({ ui: "", dlg: null }))]),
+    step("{Ctrl} دابگرە و کلیک لە سەردێڕێک بکە لە خشتەکەدا: Word دەتباتە سەر ئەو سەردێڕە.", [], { mark: "#toc" })
+  ] });
+SCENES.push({ name: "جوانکردنی بەرگ", part: "وانەی 5، بەشی 4 و 5",
+  learn: "بەرگەکە دێنیتە ناوەڕاستی پەڕەکە. قەبارە و ڕەنگی هەر دێڕێک بە پێی ناوەڕۆکەکەی دەگۆڕیت: ناونیشان " + D.title_size +
+    " و ئەستوور و شینی تۆخ، دێڕەکانی تر " + D.cover_size + "، و ناوی کوردی شین.",
+  steps: [
+    step("لە تابی Home، کلیک لە سەرەتای ناونیشانەکە بکە، پێش یەکەم پیتی.",
+         [click("#tab-home", set({ tab: "Home", ui: "", hot: "", focus: "#pg-0" })),
+          clickStart("#dp-" + C.title + " .tx", function (s) { caretAt(C.title)(s); s.caretStart = true; s.focus = "#pg-0"; })]),
+    step("{Enter} شەش جار دابگرە: بەرگەکە دێتە خوارەوە، بەرەو ناوەڕاستی پەڕەکە.",
+         PADS.map(function (i) { return key(["Enter"], function (s) { s.b[i].on = true; }); })),
+    step("بە ماوس بەسەر هەموو دێڕەکانی بەرگدا ڕابکێشە، لە ناونیشانەوە تا ساڵ. {Ctrl+E} دابگرە بۆ ناوەڕاست، و قەبارەکە بکە بە " + D.cover_size + ".",
+         flat([drag(C.title, C.year), key(["Ctrl", "E"], fmt({ al: "center" }))], size(D.cover_size))),
+    step("تەنها ناونیشانەکە هەڵبژێرە: قەبارە " + D.title_size + "، {Ctrl+B}، و ڕەنگی Dark Blue لە بەشی Standard Colors هەڵبژێرە.",
+         flat([drag(C.title, C.title)], size(D.title_size), [key(["Ctrl", "B"], fmt({ b: true }))], colour("darkblue", D.dark_blue))),
+    step("ناوی کوردی هەڵبژێرە و ڕەنگی Blue ی بۆ هەڵبژێرە. پاشان {Ctrl+S} دابگرە.",
+         flat([drag(C.ku, C.ku)], colour("blue", D.blue), [key(["Ctrl", "S"], function (s) { caretAt(-1)(s); s.focus = "#pg-0"; })]),
+         { mark: "#pg-0" })
+  ] });
+SCENES.push({ name: "پاشەکەوتکردن و PDF", part: "وانەی 5، بەشی 7",
+  learn: "وەشانێکی PDF ی ڕاپۆرتەکەت دروست دەکەیت. ئێستا Report.docx و Report.pdf لە فۆڵدەری Report دا هەن.",
+  steps: [
+    step("کلیک لە File بکە، پاشان کلیک لە Save As و Browse بکە.",
+         [click("#tab-file", menu("backstage")), click("#bs-saveas", menu("backstage", "saveas")),
+          click("#bs-browse", set({ ui: "saveas", hot: "", dlg: { name: "Report", type: "docx" } }))]),
+    step("لە Save as type دا، PDF هەڵبژێرە، و کلیک لە Save بکە.",
+         [click("#dlg-type", menu("saveas-type")), click("#ty-pdf", function (s) { s.dlg.type = "pdf"; s.ui = "saveas"; }),
+          click("#dlg-save", set({ app: "pdf", ui: "", hot: "", caret: -1, dlg: null }))]),
+    step("PDF ـەکە کرایەوە. پێش ناردن، بەم لیستە بیپشکنە. PowerPoint ـەکە لە فێرکاریی وانەی 7 دا دروست دەکەیت.", [],
+         { show: set({ check: true }) })
+  ] });
+/* a step that only shows something: its patch is part of what it draws */
+SCENES.forEach(function (sc) {
+  sc.steps.forEach(function (st) { if (st.show) { st.show(st.before); } });
+});
+
+/* ---- the player -------------------------------------------------------- */
+var stage = document.getElementById("stage"), screenEl = document.getElementById("screen");
+var cursorEl = document.getElementById("cursor"), keysEl = document.getElementById("keys");
+var playerEl = document.getElementById("player"), wrapEl = document.getElementById("wrap");
+var startEl = document.getElementById("start"), barEl = document.getElementById("bar"), headEl = document.getElementById("phead");
+var captionEl = document.getElementById("caption"), answerEl = document.getElementById("answer");
+var qEl = document.getElementById("q"), dotsEl = document.getElementById("dots"), tasksEl = document.getElementById("tasks");
+var playEl = document.getElementById("play"), fullEl = document.getElementById("full");
+var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scale = 1, scene = 0, step_ = 0, playing = false, token = 0, speed = 1, cur = { x: 520, y: 330 };
+var LIVE = null;
+var DONE_KEY = "ca-report-tutorial";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { done = {}; }
+
+function sq(sel) { return screenEl.querySelector(sel); }
+
+var MAX_SCALE = 1.25, MIN_HEIGHT = 210, GAP = 16, ANSWER_ROOM = 84;
+var MOST_STEPS = Math.max.apply(null, SCENES.map(function (s) { return s.steps.length; }));
+function isFull() { return playerEl.classList.contains("is-full"); }
+function barHeight() {
+  var keep = dotsEl.innerHTML, more = MOST_STEPS - dotsEl.children.length, h;
+  if (more > 0) { dotsEl.insertAdjacentHTML("beforeend", new Array(more + 1).join('<button type="button" class="dot"></button>')); }
+  h = barEl.offsetHeight;
+  dotsEl.innerHTML = keep;
+  return h;
+}
+function layout(side, s, sideW) {
+  var sw = Math.round(W * s), sh = Math.round(H * s);
+  scale = s;
+  playerEl.classList.toggle("side", side);
+  playerEl.classList.toggle("narrow", sw < 640);
+  playerEl.style.setProperty("--sw", sw + "px");
+  playerEl.style.setProperty("--sh", sh + "px");
+  playerEl.style.setProperty("--side", sideW + "px");
+  stage.style.transform = "scale(" + s + ")";
+}
+function fit() {
+  var cs = getComputedStyle(playerEl), k;
+  var w = playerEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var h = isFull() ? playerEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+                   : window.innerHeight - 24;
+  var sideW = Math.round(Math.max(280, Math.min(400, w * .3)));
+  var under = Math.min(w / W, MAX_SCALE);
+  for (k = 0; k < 2; k++) {
+    layout(false, under, sideW);
+    var rest = headEl.offsetHeight + 8 + barHeight() + 10 +
+               (parseFloat(getComputedStyle(captionEl).minHeight) || 0) + ANSWER_ROOM;
+    under = Math.max(Math.min(w / W, MAX_SCALE, (h - rest) / H), Math.min(w / W, MIN_HEIGHT / H));
+  }
+  var besideW = w - sideW - GAP, beside = 0;
+  if (besideW >= 480) {
+    beside = Math.min(besideW / W, MAX_SCALE);
+    for (k = 0; k < 2; k++) {
+      layout(true, beside, sideW);
+      beside = Math.min(besideW / W, MAX_SCALE, (h - barHeight()) / H);
+    }
+  }
+  if (beside > under * 1.08) { layout(true, beside, sideW); } else { layout(false, under, sideW); }
+}
+function bringIntoView() {
+  if (isFull()) { return; }
+  var r = playerEl.getBoundingClientRect();
+  if (r.top < -2 || r.bottom > window.innerHeight + 2) {
+    window.scrollBy({ top: r.top - 8, behavior: REDUCED ? "auto" : "smooth" });
+  }
+}
+/* how far the pages are moved up: from translateY(...) as it is set, or from
+   the matrix(...) of where they are on the screen now */
+function shiftOf(t) {
+  var m = /translateY\((-?[\d.]+(?:e[-+]?\d+)?)px\)/.exec(t || "") ||
+          /matrix\((?:[^,]*,){5}\s*(-?[\d.]+(?:e[-+]?\d+)?)\)/.exec(t || "");
+  return m ? parseFloat(m[1]) : 0;
+}
+/* the pages may still be sliding: a place on them is given where it will be
+   when they stop, so that the mouse goes to the right place */
+function slideRest(el) {
+  var p = sq("#wd-pages");
+  return p && p.contains(el) ? shiftOf(p.style.transform) - shiftOf(getComputedStyle(p).transform) : 0;
+}
+function pos(el) {
+  var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale + slideRest(el), w: r.width / scale, h: r.height / scale };
+}
+function targetOf(sel, start) {
+  var el = sq(sel);
+  if (!el) { return null; }
+  var p = pos(el);
+  return { x: start ? p.x - 1 : p.x + Math.min(p.w * .5, 56), y: p.y + p.h * .6 };
+}
+/* a sweep's two ends: along a row, from the first cell's text to the end of
+   the last's; round a box, from its top left corner to its bottom right */
+function sweepEnds(sw) {
+  var a = sq(sw[0]), b = sq(sw[1]);
+  if (!a || !b) { return null; }
+  var ra = pos(a), rb = pos(b), box = sw[2] === "box";
+  return { from: { x: ra.x + (box ? 2 : 7), y: box ? ra.y + 2 : ra.y + ra.h * .55 },
+           to: { x: rb.x + rb.w - (box ? 2 : 7), y: box ? rb.y + rb.h - 2 : rb.y + rb.h * .55 } };
+}
+/* Win+Shift+S: the clear box grows with the mouse, as long as it moves */
+function growHole(e, secs) {
+  var dim = sq(".snipdim");
+  if (dim) { dim.classList.add("clear"); }
+  var h = document.createElement("div");
+  h.className = "sniphole";
+  h.style.left = e.from.x + "px"; h.style.top = e.from.y + "px"; h.style.width = "0px"; h.style.height = "0px";
+  screenEl.appendChild(h);
+  void h.offsetWidth;
+  h.style.transition = "width " + secs + "s cubic-bezier(.45, .05, .25, 1), height " + secs + "s cubic-bezier(.45, .05, .25, 1)";
+  h.style.width = (e.to.x - e.from.x) + "px"; h.style.height = (e.to.y - e.from.y) + "px";
+}
+/* the two ends of what is dragged over: from the start of the first
+   paragraph's text to the end of the last's - the start of a Kurdish line
+   is on its right */
+function dragEnds(d) {
+  var a = sq("#dp-" + d[0] + " .tx"), b = sq("#dp-" + d[1] + " .tx");
+  if (!a || !b) { return null; }
+  var ra = pos(a), rb = pos(b), pa = LIVE.b[d[0]], pb = LIVE.b[d[1]];
+  return {
+    from: { x: pa.dir === "rtl" ? ra.x + ra.w + 3 : ra.x - 3, y: ra.y + ra.h * .5 },
+    to: { x: pb.dir === "rtl" ? rb.x - 3 : rb.x + rb.w + 3, y: rb.y + rb.h * .5 }
+  };
+}
+function placeMenus() {
+  screenEl.querySelectorAll(".menu").forEach(function (m) {
+    var w = m.offsetWidth, h = m.offsetHeight, x = 0, y = 0, a;
+    if (m.dataset.at && (a = sq(m.dataset.at))) {
+      var p = pos(a);
+      x = p.x; y = p.y + p.h + 2;
+    }
+    m.style.left = Math.max(4, Math.min(x, W - w - 4)) + "px";
+    m.style.top = Math.max(4, Math.min(y, H - TB - h - 4)) + "px";
+  });
+}
+/* the pages scroll, as Word's do, so that what is worked on is in sight:
+   what the step's mouse goes to first (PEEK), else what the step chose
+   (focus), else the selection or the caret */
+var PEEK = "", IN_DOC = /^\^?#(dp-|pg-|[hf]\d|toc|pic|tc-)/;
+function keepInView() {
+  var doc = sq("#wd-doc"), pages = sq("#wd-pages");
+  if (!doc || !pages || !LIVE) { return; }
+  var list = indexes(LIVE), f = list.length ? list[list.length - 1] : LIVE.caret;
+  var sel = PEEK || LIVE.focus || (f === -2 ? "#pg-1" : (f > -1 ? "#dp-" + f : ""));
+  /* ^ before a paragraph: what is dragged over starts there, so it goes near the top */
+  var high = sel.charAt(0) === "^";
+  if (high) { sel = sel.slice(1); }
+  var el = sel ? sq(sel) : null, y = 0;
+  if (el) {
+    var top = (el.getBoundingClientRect().top - pages.getBoundingClientRect().top) / scale;
+    var h = el.getBoundingClientRect().height / scale, room = doc.clientHeight;
+    /* a page from its top; a header with the end of the page before it, and a
+       footer with the start of the page after it, to show the two sections */
+    if (/^#pg-/.test(sel)) { y = top - 18; }
+    else if (/^#h\d/.test(sel)) { y = top - 150; }
+    else if (/^#f\d/.test(sel)) { y = top + h + 150 - room; }
+    else if (high) { y = top - 40; }
+    else {
+      y = Math.max(0, top + Math.min(h, room * .6) + 40 - room);
+      if (top - y < 10) { y = top - 30; }
+    }
+  }
+  var to = "translateY(" + (-Math.max(0, y)) + "px)";
+  if (!pages.placed) {
+    /* new pages, from a redraw: first put where the old ones were on the
+       screen, without sliding, so that they slide on from there and not
+       from the cover. With nothing before, they go straight to their place */
+    pages.placed = true;
+    pages.style.transition = "none";
+    pages.style.transform = shownT === null ? to : "translateY(" + shownT + "px)";
+    void pages.offsetHeight;
+    pages.style.transition = "";
+  }
+  pages.style.transform = to;
+}
+/* where the pages were on the screen before a redraw; null: there were none */
+var shownT = null;
+function redraw() {
+  var old = sq("#wd-pages");
+  shownT = old ? shiftOf(getComputedStyle(old).transform) : null;
+  screenEl.innerHTML = screenHtml(LIVE);
+  placeMenus();
+  keepInView();
+}
+function moveCursor(pt, animate, slow) {
+  if (!pt) { return; }
+  cur = pt;
+  cursorEl.style.transitionDuration = animate && !REDUCED ? ((slow ? 1.2 : .8) * speed) + "s" : "0s";
+  cursorEl.style.left = pt.x + "px";
+  cursorEl.style.top = pt.y + "px";
+}
+var TIP = { click: "کلیک", dbl: "دوو کلیک", rclick: "کلیکی ڕاست", drag: "ڕاکێشان" };
+function clickFx(kind) {
+  var t = document.createElement("div");
+  t.className = "tip"; t.innerHTML = ltr(TIP[kind]);
+  t.style.left = Math.min(cur.x + 16, W - 120) + "px"; t.style.top = Math.min(cur.y + 26, H - 40) + "px";
+  stage.appendChild(t);
+  setTimeout(function () { t.remove(); }, 1400);
+  if (kind !== "click" && kind !== "dbl" && kind !== "rclick") { return; }
+  var r = document.createElement("div");
+  r.className = "ripple";
+  r.style.left = cur.x + "px"; r.style.top = cur.y + "px";
+  stage.appendChild(r);
+  setTimeout(function () { r.remove(); }, 700);
+}
+function showKeys(keys, down) {
+  keysEl.innerHTML = keys.map(function (k) { return '<span class="key' + (down ? " down" : "") + '">' + esc(k) + "</span>"; })
+    .join('<span class="plus">+</span>');
+  keysEl.hidden = false;
+}
+function rings(sel) {
+  if (!sel) { return; }
+  screenEl.querySelectorAll(sel).forEach(function (el) { el.classList.add("ring"); });
+}
+function wait(ms, my) {
+  return new Promise(function (ok, no) { setTimeout(function () { if (my === token) { ok(); } else { no(); } }, ms); });
+}
+function dwell(st) { return Math.min(6500, Math.max(1900, 1100 + st.say.length * 38)); }
+function lastStep() { return step_ === SCENES[scene].steps.length - 1; }
+function textOf(p) { return p.text !== undefined ? p.text : TEXTS[p.type]; }
+var TYPE_AT = { dlg: "#dlg-name .val", cap: "#cap-text .val", hdr: "#h2 .tx", ftr: "#f2 .tx" };
+function typeTarget(p) { return sq(TYPE_AT[p.type] || "#dp-" + p.type + " .tx"); }
+function firstInDoc(st) {
+  for (var k = 0; k < st.path.length; k++) {
+    var p = st.path[k], at = p.at || (p.drag ? "^#dp-" + p.drag[0] : "") || (p.move ? p.move[0] : "") || (p.sweep ? p.sweep[0] : "");
+    if (at) { return IN_DOC.test(at) ? at : ""; }
+    if (p.patch || p.type !== undefined) { return ""; }
+  }
+  return "";
+}
+
+function render(i) {
+  var st = SCENES[scene].steps[i];
+  step_ = i;
+  stage.querySelectorAll(".ripple, .tip").forEach(function (n) { n.remove(); });
+  keysEl.hidden = true; keysEl.innerHTML = "";
+  LIVE = clone(st.before);
+  PEEK = firstInDoc(st);
+  redraw();
+  captionEl.innerHTML = '<span class="sn">' + (i + 1) + "</span><span>" + ltr(st.say) + "</span>";
+  answerEl.hidden = true;
+  drawDots();
+  return st;
+}
+function moved(p) { var t = targetOf(p.move[0]); return t ? { x: t.x + p.move[1], y: t.y + p.move[2] } : null; }
+function instant(st) {
+  st.path.forEach(function (p) {
+    if (p.at) { moveCursor(targetOf(p.at, p.start), false); }
+    if (p.drag) { var e = dragEnds(p.drag); if (e) { moveCursor(e.to, false); } }
+    if (p.sweep) { var w = sweepEnds(p.sweep); if (w) { moveCursor(w.to, false); } }
+    if (p.move) { moveCursor(moved(p), false); }
+    if (p.patch || p.type !== undefined) { PEEK = ""; }
+    /* the keys stay in sight only when they were the last thing done */
+    if (p.key) { showKeys(p.key, true); } else { keysEl.hidden = true; }
+    if (p.type !== undefined) { typed(LIVE, p); redraw(); }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+  });
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+}
+async function animate(st, my) {
+  for (var k = 0; k < st.path.length; k++) {
+    var p = st.path[k];
+    if (p.at) {
+      var t = targetOf(p.at, p.start);
+      if (t) { moveCursor(t, true); await wait((REDUCED ? 250 : 860) * speed, my); }
+    }
+    if (p.sweep) {
+      var w = sweepEnds(p.sweep);
+      if (w) {
+        moveCursor(w.from, true); await wait((REDUCED ? 250 : 860) * speed, my);
+        clickFx("drag");
+        if (p.sweep[2] === "box" && !REDUCED) { growHole(w, 1.2 * speed); }
+        moveCursor(w.to, true, true); await wait((REDUCED ? 300 : 1250) * speed, my);
+      }
+    }
+    if (p.drag) {
+      var e = dragEnds(p.drag);
+      if (e) {
+        moveCursor(e.from, true); await wait((REDUCED ? 250 : 860) * speed, my);
+        clickFx("drag");
+        moveCursor(e.to, true, true); await wait((REDUCED ? 300 : 1250) * speed, my);
+      }
+    }
+    if (p.move) {
+      var from = targetOf(p.move[0]), to = moved(p);
+      if (from) {
+        moveCursor(from, true); await wait((REDUCED ? 250 : 860) * speed, my);
+        clickFx("drag");
+        moveCursor(to, true, true); await wait((REDUCED ? 300 : 1250) * speed, my);
+      }
+    }
+    if (p.act === "click" || p.act === "dbl" || p.act === "rclick") { clickFx(p.act); await wait(380 * speed, my); }
+    if (p.patch || p.type !== undefined) { PEEK = ""; }
+    if (p.key) {
+      showKeys(p.key, false); await wait(420 * speed, my);
+      showKeys(p.key, true); await wait(380 * speed, my);
+    }
+    if (p.type !== undefined) {
+      var full = textOf(p), el = typeTarget(p);
+      var each = Math.max(26, Math.min(70, 1700 / full.length)) * speed;
+      for (var n = 1; n <= full.length; n++) {
+        if (el) { el.textContent = full.slice(0, n); }
+        /* the pages follow a paragraph as it grows, as Word's do */
+        if (typeof p.type === "number") { keepInView(); }
+        await wait(REDUCED ? 5 : each, my);
+      }
+      typed(LIVE, p); redraw();
+    }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+    await wait(280 * speed, my);
+  }
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+  await wait(dwell(st) * speed, my);
+}
+
+function go(sc, i, anim) {
+  var my = ++token;
+  if (sc !== scene || !qEl.innerHTML) { scene = sc; drawInfo(); drawHead(); drawTasks(); }
+  var st = render(i);
+  if (!anim) { instant(st); return; }
+  animate(st, my).then(function () {
+    if (my !== token) { return; }
+    if (playing && !lastStep()) { go(scene, step_ + 1, true); } else { setPlaying(false); }
+  }, function () {});
+}
+function setPlaying(on) {
+  playing = on;
+  playEl.innerHTML = on
+    ? '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" fill="currentColor"/><rect x="8.4" y="1.5" width="3.6" height="11" fill="currentColor"/></svg><span class="lb">وەستان</span>'
+    : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg><span class="lb">لێدان</span>';
+}
+function play() {
+  startEl.hidden = true;
+  if (playing) { setPlaying(false); go(scene, step_, false); return; }
+  setPlaying(true);
+  bringIntoView();
+  go(scene, lastStep() && !answerEl.hidden ? 0 : step_, true);
+}
+function stop() { setPlaying(false); startEl.hidden = true; }
+function setHash() { try { history.replaceState(null, "", "#" + (scene + 1)); } catch (e) {} }
+function nextStep() {
+  stop();
+  if (!lastStep()) { go(scene, step_ + 1, true); }
+  else if (scene < SCENES.length - 1) { go(scene + 1, 0, true); setHash(); }
+}
+function prevStep() {
+  stop();
+  if (step_ > 0) { go(scene, step_ - 1, true); }
+  else if (scene > 0) { go(scene - 1, SCENES[scene - 1].steps.length - 1, true); setHash(); }
+}
+
+function drawTasks() {
+  tasksEl.innerHTML = SCENES.map(function (s, n) {
+    return '<button type="button" data-task="' + n + '"' + (n === scene ? ' aria-current="true"' : "") +
+      (done[n] ? ' class="done"' : "") + '><span class="n">' + (done[n] && n !== scene ? "&#x2713;" : n + 1) +
+      "</span><span>" + ltr(s.name) + "</span></button>";
+  }).join("");
+}
+function drawInfo() {
+  var sc = SCENES[scene];
+  qEl.innerHTML = '<p class="meta">هەنگاوی ' + (scene + 1) + " لە " + SCENES.length + " · " + (/وانەی/.test(sc.part) ? "" : "وانەی 6، ") + esc(sc.part) + "</p>" +
+    "<h2>" + ltr(sc.name) + '</h2><p class="ku">' + ltr(sc.learn) + "</p>";
+}
+function drawHead() {
+  headEl.innerHTML = "هەنگاوی " + (scene + 1) + " لە " + SCENES.length + " · <b>" + ltr(SCENES[scene].name) + "</b>";
+}
+function drawDots() {
+  var n = SCENES[scene].steps.length, html = "";
+  for (var k = 0; k < n; k++) {
+    html += '<button type="button" class="dot' + (k === step_ ? " on" : (k < step_ ? " past" : "")) + '" data-step="' + k +
+      '" aria-label="بەشی ' + (k + 1) + '">' + (k + 1) + "</button>";
+  }
+  dotsEl.innerHTML = html;
+}
+function showAnswer() {
+  var more = scene < SCENES.length - 1;
+  answerEl.innerHTML = '<span class="ok">&#x2713;</span>' +
+    (more ? '<p class="hint">هەنگاوی ' + (scene + 1) + " تەواو بوو.</p>" +
+            '<button class="btn main" type="button" id="nexttask">هەنگاوی داهاتوو &#x2190;</button>'
+          : '<p class="hint">بەشی Word ی ڕاپۆرتەکەت تەواو بوو. ئەمە نموونە تەواوەکەیە، وەک PDF:</p>' +
+            '<a class="btn" href="Report_Sample.pdf" target="_blank" rel="noopener">' + ltr("Report_Sample.pdf") + "</a>" +
+            '<p class="hint">بەشی دووەم پێشکەشکردنەکەیە، لە هەمان بابەت:</p>' +
+            '<a class="btn main" href="slides-tutorial.html">' + ltr("فێرکاریی PowerPoint") + " &#x2190;</a>");
+  answerEl.hidden = false;
+  if (!done[scene]) {
+    done[scene] = true;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+    drawTasks();
+  }
+}
+function openTask(n, autoplay) {
+  stop();
+  if (autoplay) { setPlaying(true); bringIntoView(); }
+  go(n, 0, !!autoplay);
+  setHash();
+}
+
+/* ---- full screen: the browser's, or the whole window where a page cannot
+   have the browser's - an iPhone gives it to videos only. */
+var SVG_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVG_SMALL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function browserFull() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function drawFull(on) {
+  var label = on ? "دەرچوون لە فول سکرین" : "فول سکرین";
+  fullEl.innerHTML = on ? SVG_SMALL : SVG_FULL;
+  fullEl.title = label;
+  fullEl.setAttribute("aria-label", label);
+  fullEl.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function syncFull() {
+  var on = browserFull() === playerEl || playerEl.classList.contains("full");
+  playerEl.classList.toggle("is-full", on);
+  document.documentElement.classList.toggle("noscroll", playerEl.classList.contains("full"));
+  drawFull(on);
+  fit();
+}
+function windowFull() { playerEl.classList.add("full"); syncFull(); }
+function toggleFull() {
+  if (browserFull()) {
+    var out = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    if (out && typeof out.then === "function") { out.then(null, function () {}); }
+    return;
+  }
+  if (playerEl.classList.contains("full")) { playerEl.classList.remove("full"); syncFull(); return; }
+  var ask = playerEl.requestFullscreen || playerEl.webkitRequestFullscreen;
+  if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { windowFull(); return; }
+  try {
+    var p = ask.call(playerEl);
+    if (p && typeof p.then === "function") { p.then(null, windowFull); }
+  } catch (e) { windowFull(); }
+}
+
+tasksEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-task]");
+  if (b) { openTask(Number(b.dataset.task), true); }
+});
+dotsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-step]");
+  if (b) { stop(); go(scene, Number(b.dataset.step), true); }
+});
+answerEl.addEventListener("click", function (e) {
+  if (e.target.closest("#nexttask")) { openTask(scene + 1, true); }
+});
+wrapEl.addEventListener("click", play);
+playEl.addEventListener("click", play);
+document.getElementById("next").addEventListener("click", nextStep);
+document.getElementById("prev").addEventListener("click", prevStep);
+document.getElementById("again").addEventListener("click", function () {
+  startEl.hidden = true; setPlaying(true); bringIntoView(); go(scene, 0, true);
+});
+document.getElementById("speed").addEventListener("change", function (e) { speed = Number(e.target.value) || 1; });
+fullEl.addEventListener("click", toggleFull);
+document.addEventListener("fullscreenchange", syncFull);
+document.addEventListener("webkitfullscreenchange", syncFull);
+document.addEventListener("fullscreenerror", windowFull);
+document.addEventListener("webkitfullscreenerror", windowFull);
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) { return; }
+  var t = e.target.tagName;
+  if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA") { return; }
+  if (e.key === "Escape" && playerEl.classList.contains("full")) { toggleFull(); }
+  else if (e.key === " ") { if (t !== "BUTTON") { e.preventDefault(); play(); } }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); nextStep(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); prevStep(); }
+  else if (e.code === "KeyF") { toggleFull(); }
+});
+var lastW = 0, lastH = 0;
+window.addEventListener("resize", function () {
+  var w = window.innerWidth, h = window.innerHeight;
+  if (!isFull() && w === lastW && Math.abs(h - lastH) < 120) { return; }
+  lastW = w; lastH = h;
+  fit();
+});
+
+/* #8 opens step 8; #8.3 its third part, as it ends */
+setPlaying(false);
+drawFull(false);
+var hashParts = location.hash.slice(1).split(".");
+var first = Math.min(SCENES.length, Math.max(1, parseInt(hashParts[0], 10) || 1)) - 1;
+var firstPart = Math.min(SCENES[first].steps.length, Math.max(1, parseInt(hashParts[1], 10) || 1)) - 1;
+go(first, firstPart, false);
+fit();
+go(scene, step_, false);
+lastW = window.innerWidth; lastH = window.innerHeight;
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () { fit(); if (!playing) { go(scene, step_, false); } }, function () {});
+}
+
+/* On the student site the page closes for a real paper, with the lesson
+   guide: closed.json beside it says so, the switch the lecturer flips.
+   Opened as a file there is no switch, and it stays open. */
+if (/^https?:$/.test(location.protocol)) {
+  fetch("closed.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (flag) {
+      if (!flag || !flag.closed) { return; }
+      token++;
+      playing = false;
+      document.documentElement.classList.remove("noscroll");
+      document.body.innerHTML = '<div class="wrap shut"><h1>' + esc(flag.message_ku || "لاپەڕەکە لە کاتی تاقیکردنەوەدا داخراوە.") +
+        "</h1><p>" + esc(flag.message_en || "This page is closed during the examination.") + "</p></div>";
+    }, function () {});
+}
+</script>
+</body>
+</html>

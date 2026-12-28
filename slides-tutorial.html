@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پێشکەشکردنەکەت لە PowerPoint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* ---------------------------------------------------------------------------
+   The report homework's PowerPoint part, played step by step: written by
+   docs/report_tutorial.py from this template and the sample presentation's
+   facts. Its player and its look come from _report_tutorial_template.html.
+   Edit this file, not the page it writes. The page around the screen is the
+   student guide's; the screen inside is PowerPoint as it looks, light,
+   whatever the page's theme.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper:      #f7f9fb;
+  --surface:    #ffffff;
+  --surface-2:  #eef2f6;
+  --ink:        #16202b;
+  --ink-soft:   #4a5a6b;
+  --ink-faint:  #7d8b99;
+  --rule:       #dde5ec;
+  --accent:     #0d6e6e;
+  --accent-ink: #0a5757;
+  --accent-wash:#e2f1f0;
+  --warn:       #9c5410;
+  --warn-wash:  #fbf1e3;
+  --good:       #1d7a4c;
+  --good-wash:  #e3f4ea;
+  --shadow:     0 1px 2px rgba(18, 40, 56, .06), 0 8px 24px -16px rgba(18, 40, 56, .35);
+  --f-ui:   "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --f-la:   "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0e141a;
+    --surface:    #151d25;
+    --surface-2:  #1c262f;
+    --ink:        #e4ecf2;
+    --ink-soft:   #a6b4c1;
+    --ink-faint:  #7d8b99;
+    --rule:       #25313c;
+    --accent:     #56c4bd;
+    --accent-ink: #7ad6cf;
+    --accent-wash:#122e30;
+    --warn:       #e0a464;
+    --warn-wash:  #2c2317;
+    --good:       #6fd3a0;
+    --good-wash:  #13291e;
+    --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0e141a;
+  --surface:    #151d25;
+  --surface-2:  #1c262f;
+  --ink:        #e4ecf2;
+  --ink-soft:   #a6b4c1;
+  --ink-faint:  #7d8b99;
+  --rule:       #25313c;
+  --accent:     #56c4bd;
+  --accent-ink: #7ad6cf;
+  --accent-wash:#122e30;
+  --warn:       #e0a464;
+  --warn-wash:  #2c2317;
+  --good:       #6fd3a0;
+  --good-wash:  #13291e;
+  --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-ui);
+       line-height: 1.75; font-size: 16px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 6px 16px 56px; }
+header.wrap { padding-top: 22px; padding-bottom: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header .kicker { margin: 0; color: var(--accent); font-weight: 700; font-size: .9rem; }
+header h1 { margin: .15rem 0 .5rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); line-height: 1.35; }
+header .lede { margin: 0 0 .6rem; color: var(--ink-soft); max-width: 80ch; }
+.note { margin: 0; background: var(--accent-wash); border-inline-start: 4px solid var(--accent);
+        padding: .65rem .95rem; border-radius: 8px; max-width: 80ch; }
+.note + .note { margin-top: .5rem; }
+.how { margin: 0 0 1.1rem; color: var(--ink-faint); font-size: .92rem; }
+
+.tasks-h { margin: 1.6rem 0 0; font-size: 1.05rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .45rem;
+         margin: .55rem 0 0; }
+.tasks button { display: flex; align-items: center; gap: .55rem; text-align: start; min-height: 44px;
+                padding: .4rem .6rem; border: 1px solid var(--rule); border-radius: 10px;
+                background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem;
+                line-height: 1.4; cursor: pointer; }
+.tasks button:hover { border-color: var(--accent); }
+.tasks .n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid;
+            place-items: center; background: var(--surface-2); font-weight: 700; font-size: .85rem; }
+.tasks button[aria-current="true"] { border-color: var(--accent); background: var(--accent-wash); }
+.tasks button[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+.tasks button.done .n { background: var(--good-wash); color: var(--good); }
+.tasks button.done[aria-current="true"] .n { background: var(--accent); color: var(--surface); }
+
+/* what to write, and the common problems: under the steps */
+.help { margin: 1.8rem 0 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+        padding: .9rem 1.2rem 1rem; box-shadow: var(--shadow); }
+.help h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.help p { margin: .3rem 0; }
+.help ol, .help ul { margin: .4rem 0 .2rem; padding-inline-start: 1.4rem; }
+.help li { margin: .4rem 0; }
+.help li > b:first-child bdi { font-family: var(--f-la); font-weight: 600; }
+.help .sub { color: var(--ink-soft); font-size: .92rem; }
+.help .rule { margin-top: .75rem; padding: .55rem .85rem; border-radius: 8px; background: var(--warn-wash);
+              border-inline-start: 4px solid var(--warn); }
+
+.q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+     padding: .9rem 1.1rem 1rem; box-shadow: var(--shadow); }
+.q .meta { margin: 0; color: var(--ink-faint); font-size: .85rem; }
+.q h2 { margin: .1rem 0 .4rem; font-size: 1.25rem; }
+.q .ku { margin: 0; }
+
+/* ---- the player: the screen with its bar of buttons, then the head and the
+   line that says what to do - under the screen, or beside it when that makes
+   the screen bigger. fit() sets --sw and --sh, the size of the screen. */
+.player { --sw: min(960px, calc(100vw - 32px)); --sh: calc(var(--sw) * .625); --side: 360px;
+          display: grid; grid-template-columns: var(--sw);
+          justify-content: center; align-items: start; margin: 14px 0 12px; padding: 0 16px; }
+.p-side { display: contents; }
+.p-head { order: 1; margin: 0 0 8px; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.p-head b { color: var(--ink); font-size: 1.05rem; }
+.p-screen { order: 2; width: var(--sw); overflow: hidden; border-radius: 10px; background: #16202b;
+            box-shadow: var(--shadow); }
+.player.side { grid-template-columns: var(--sw) var(--side); column-gap: 16px; }
+.player.side .p-screen { order: 1; }
+.player.side .p-side { order: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player.side .p-head, .player.side .caption, .player.side .answer { margin: 0; }
+.stagewrap { position: relative; width: var(--sw); height: var(--sh); direction: ltr; overflow: hidden; cursor: pointer; }
+.start { position: absolute; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center;
+         gap: .5rem; border: 0; background: rgba(8, 18, 28, .42); color: #fff;
+         font: 700 1.05rem var(--f-ui); cursor: pointer; }
+.start .disc { width: 76px; height: 76px; border-radius: 50%; background: #0d6e6e; display: grid;
+               place-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .35); }
+.start .disc svg { width: 30px; height: 30px; margin-left: 5px; }
+.start[hidden] { display: none; }
+
+.caption { order: 3; display: flex; gap: .75rem; align-items: flex-start; min-height: 4.4em; margin: 10px 0 0;
+           background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+           padding: .7rem 1rem; font-size: 1.08rem; line-height: 1.8; }
+.caption .sn { flex: none; width: 1.9rem; height: 1.9rem; margin-top: .15rem; border-radius: 50%;
+               display: grid; place-items: center; background: var(--accent); color: var(--surface);
+               font-weight: 700; font-size: .9rem; line-height: 1; }
+/* a short English piece is never broken over two lines: a break inside it
+   puts its parts in the wrong order. A long example stands on its own line */
+bdi.nw, .help bdi { white-space: nowrap; }
+.ex { display: block; margin: .25em 0; padding: .1em .45em; border-radius: 6px; background: var(--surface-2);
+      border: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: .86em; overflow-wrap: anywhere; }
+
+/* the bar under the screen, dark as a video player's, in both themes. The
+   page reads from the right, so previous is on the right and next on the left */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 8px; color: #fff; }
+.pb { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 40px; min-height: 40px;
+      padding: 0 .7rem; border: 0; border-radius: 8px; background: transparent; color: #fff;
+      font: 500 .92rem/1 var(--f-ui); cursor: pointer; }
+.pb:hover { background: rgba(255, 255, 255, .13); }
+.pb.main { padding: 0 .95rem; background: #0d6e6e; font-weight: 700; }
+.pb.main:hover { background: #108080; }
+.pb svg { width: 16px; height: 16px; flex: none; }
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 auto; }
+.dot { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
+       background: transparent; color: #d5dee6; font: 500 .8rem var(--f-ui); cursor: pointer; }
+.dot:hover { border-color: #fff; }
+.dot.past { background: rgba(255, 255, 255, .16); }
+.dot.on { background: #fff; border-color: #fff; color: #16202b; font-weight: 700; }
+.speed { display: inline-flex; align-items: center; gap: .35rem; color: #c9d4de; font-size: .85rem; }
+.speed select { min-height: 34px; padding: 0 .35rem; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px;
+                background: #223040; color: #fff; font: inherit; }
+.bar :focus-visible { outline-color: #7ad6cf; }
+.player.narrow .bar { gap: 4px; padding: 6px; }
+.player.narrow .pb:not(.main) .lb, .player.narrow .speed .lb { display: none; }
+.player.narrow .pb:not(.main) { padding: 0; }
+.player.narrow .pb.main { padding: 0 .7rem; }
+.player.narrow .steps { order: -1; flex-basis: 100%; margin: 0 0 2px; gap: 5px; }
+.player.narrow .dot { width: 30px; height: 30px; }
+.player.narrow #again { margin-inline-start: auto; }
+
+.player.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 12px; overflow: auto;
+                  align-content: center; background: #0b1117; }
+.player.is-full .p-head { color: #b9c6d2; }
+.player.is-full .p-head b { color: #fff; }
+html.noscroll, html.noscroll body { overflow: hidden; }
+
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .95rem;
+       border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink);
+       font: inherit; font-size: .95rem; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+
+.answer { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 10px;
+          background: var(--good-wash); border: 1px solid var(--good); border-radius: 12px; padding: .8rem 1.1rem; }
+.answer[hidden] { display: none; }
+.answer .ok { width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+              background: var(--good); color: var(--surface); font-weight: 700; font-size: 1.2rem; }
+.answer .hint { margin: 0; font-size: .95rem; }
+.answer .btn { margin-inline-start: auto; }
+
+.shut { padding-top: 18vh; text-align: center; }
+.shut h1 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+.shut p { color: var(--ink-soft); direction: ltr; }
+footer { margin-top: 2.2rem; color: var(--ink-faint); font-size: .85rem; border-top: 1px solid var(--rule);
+         padding-top: .8rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .caption { font-size: 1rem; }
+  .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 520px) {
+  header.wrap { padding-top: 10px; }
+  header .kicker { font-size: .8rem; }
+  header h1 { margin: 0 0 .35rem; font-size: 1.25rem; }
+  header .lede { display: none; }
+  .note { padding: .45rem .8rem; font-size: .85rem; line-height: 1.6; }
+}
+
+/* ---- the screen: drawn at 960 x 600 and scaled to the page ------------- */
+.stage { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0;
+         overflow: hidden; direction: ltr; text-align: left;
+         font: 12.5px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: #1b1b1b; background: #1d4f9c; -webkit-user-select: none; user-select: none; }
+#screen { position: absolute; inset: 0; }
+.desk { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(70% 80% at 62% 108%, #b9d6ff 0%, #5b97f0 26%, #2a64c9 52%, #163f8f 76%, #0e2b66 100%); }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center;
+           justify-content: center; gap: 4px; background: rgba(238, 242, 248, .96); border-top: 1px solid #cfd6df; z-index: 15; }
+.tb { width: 38px; height: 36px; border-radius: 6px; display: grid; place-items: center; position: relative; }
+.tb svg { width: 22px; height: 22px; display: block; }
+.tb.on { background: rgba(255, 255, 255, .75); }
+.tb.on::after { content: ""; position: absolute; bottom: 2px; left: 15px; width: 8px; height: 3px;
+                border-radius: 2px; background: #0067c0; }
+.tray { position: absolute; right: 10px; top: 4px; display: flex; align-items: center; gap: 10px; }
+.lang { min-width: 34px; padding: 2px 5px; border-radius: 4px; font-size: 11.5px; font-weight: 600; text-align: center; }
+.clock { font-size: 11.5px; text-align: right; line-height: 1.35; }
+
+.win { position: absolute; display: flex; flex-direction: column; overflow: hidden; background: #fff; }
+.win.max { left: 0; top: 0; width: 960px; height: 556px; }
+.ctl { width: 44px; align-self: stretch; display: grid; place-items: center; font-size: 12px; }
+
+/* PowerPoint: its window, as Word's in the report's tutorial, in PowerPoint's colour */
+.pp-title { height: 30px; flex: none; display: flex; align-items: center; gap: 10px; padding-left: 10px;
+            background: #b7472a; color: #fff; font-size: 12px; white-space: nowrap; }
+.pp-title .auto { display: flex; align-items: center; gap: 6px; opacity: .95; }
+.pp-title .sw { width: 30px; height: 14px; border: 1.3px solid #fff; border-radius: 8px; position: relative; }
+.pp-title .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.pp-title .qa { display: flex; gap: 8px; opacity: .95; }
+.pp-title .qa svg { width: 15px; height: 15px; display: block; }
+.pp-title .name { margin-left: 60px; font-size: 12.5px; padding: 1px 4px; border-radius: 3px; }
+.pp-title .find { margin-left: 22px; width: 250px; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+                  border-radius: 4px; background: #fdc9b5; color: #1b1b1b; font-size: 11.5px; }
+.pp-title .find svg { width: 13px; height: 13px; display: block; }
+.pp-title .sp { flex: 1; }
+.pp-title .ctl { color: #fff; }
+.pp-tabs { height: 28px; flex: none; display: flex; align-items: flex-end; gap: 1px; padding: 0 6px; background: #f3f2f1; font-size: 12.5px; }
+.pp-tabs span { padding: 4px 8px 5px; border-radius: 3px 3px 0 0; white-space: nowrap; }
+.pp-tabs .on { color: #b7472a; font-weight: 600; box-shadow: inset 0 -3px 0 #b7472a; }
+.pp-rb { height: 92px; flex: none; display: flex; background: #f3f2f1; border-bottom: 1px solid #dad8d6; padding: 4px 4px 0; }
+.grp { position: relative; display: flex; flex-direction: column; height: 86px; padding: 2px 7px 0; border-right: 1px solid #dad8d6; }
+.grp .gl { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; color: #555; font-size: 11px; white-space: nowrap; }
+.gin { display: flex; align-items: flex-start; gap: 2px; height: 66px; }
+.row { display: flex; align-items: center; gap: 3px; height: 28px; }
+.box { height: 22px; display: flex; align-items: center; background: #fff; border: 1px solid #c8c6c4; border-radius: 2px; font-size: 12px; }
+.box .v { flex: 1; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+.box .dd { width: 16px; height: 100%; display: grid; place-items: center; color: #444; font-size: 9px; }
+.b { min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 2px; font-size: 13.5px; color: #222; }
+.b svg { width: 16px; height: 16px; display: block; }
+.bsep { width: 1px; height: 18px; margin: 0 3px; background: #d0cecc; }
+.paste { width: 46px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; padding-top: 2px; }
+.paste svg { width: 30px; height: 32px; display: block; }
+.bb { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 42px; max-width: 72px; padding: 2px 3px;
+      border-radius: 2px; font-size: 11px; line-height: 1.15; text-align: center; color: #222; }
+.bb svg { width: 28px; height: 28px; display: block; }
+.bb.hot { background: #f9dcd1; }
+.stack { display: flex; flex-direction: column; gap: 1px; padding-top: 1px; }
+.stack.sp { padding: 4px 6px 0; font-size: 11px; color: #444; line-height: 1.55; white-space: nowrap; }
+.sb { display: flex; align-items: center; gap: 4px; height: 21px; padding: 0 5px 0 3px; border-radius: 2px; font-size: 11.5px; white-space: nowrap; }
+.sb svg { width: 15px; height: 15px; display: block; }
+/* New Slide: its picture adds a slide; its name, with the arrow, opens the layouts */
+.nsb { display: flex; flex-direction: column; align-items: center; width: 50px; font-size: 11px; line-height: 1.15; text-align: center; color: #222; }
+.nsb .top { width: 100%; display: grid; place-items: center; padding: 2px 0 1px; border-radius: 2px 2px 0 0; }
+.nsb .top svg { width: 30px; height: 30px; display: block; }
+.nsb .dd { width: 100%; padding: 1px 0 3px; border-radius: 0 0 2px 2px; }
+.nsb.hot .dd { background: #f9dcd1; }
+.nsb.hot .top { background: #fcebe5; }
+/* Design: the designs, as the tab draws them, and their variants */
+.dgal { display: flex; gap: 4px; padding: 3px 0 0 1px; }
+.dt { position: relative; width: 64px; height: 36px; flex: none; background-repeat: no-repeat; background-size: 384px 36px;
+      box-shadow: 0 0 0 1px #c8c6c4; }
+.dt.cur { box-shadow: 0 0 0 1px #8a8886, 0 0 0 3px #c8c6c4; }
+.dt.hot { box-shadow: 0 0 0 2px #c43e1c; }
+.dtip { position: absolute; left: 6px; top: 42px; z-index: 6; padding: 2px 8px; background: #fff; border: 1px solid #c8c6c4;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .2); white-space: nowrap; font-size: 11.5px; }
+.dsc { display: flex; flex-direction: column; margin-left: 3px; border: 1px solid #c8c6c4; background: #fff; }
+.dsc i { width: 13px; height: 12px; display: grid; place-items: center; font-style: normal; font-size: 8px; color: #555; }
+/* Animations: the entrance effects, green stars */
+.ag { display: flex; gap: 1px; }
+.ae { width: 44px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 2px 0; border-radius: 2px;
+      font-size: 10.5px; line-height: 1.15; text-align: center; color: #222; }
+.ae svg { width: 26px; height: 26px; display: block; }
+.ae.on { background: #c8c6c4; }
+.ae.off { opacity: .42; }
+
+.pp-main { flex: 1; position: relative; display: flex; min-height: 0; background: #e6e6e6; }
+.tpane { width: 150px; flex: none; position: relative; overflow: hidden; border-right: 1px solid #bfbfbf; }
+.tlist { position: absolute; left: 0; top: 0; right: 0; }
+.tn { position: absolute; left: 0; width: 149px; height: 72px; }
+.tn .no { position: absolute; left: 6px; top: 1px; font-size: 11px; color: #444; }
+.tn .star { position: absolute; left: 4px; top: 20px; width: 12px; height: 12px; }
+.tn.on .no { color: #c43e1c; font-weight: 600; }
+.tb3 { position: absolute; left: 20px; top: 0; width: 123px; height: 69px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #c8c8c8; }
+.tn.on .tb3 { box-shadow: 0 0 0 2.5px #c43e1c; }
+.cv { flex: 1; position: relative; display: flex; flex-direction: column; min-width: 0; }
+.cva { flex: 1; position: relative; overflow: hidden; }
+.frame { position: absolute; left: 107px; top: 12px; width: 595px; height: 335px; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .22); }
+.notes { height: 26px; flex: none; padding: 4px 12px; border-top: 1px solid #d2d0ce; color: #605e5c; font-size: 12px; }
+.pp-status { height: 22px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 12px; background: #f3f2f1;
+             border-top: 1px solid #e1dfdd; color: #333; font-size: 11.5px; white-space: nowrap; }
+.pp-status .r { margin-left: auto; display: flex; gap: 18px; }
+
+/* a slide: drawn at its own size, 960 x 540 points, and made smaller */
+.sl { position: absolute; left: 0; top: 0; width: 960px; height: 540px; overflow: hidden; transform-origin: 0 0;
+      background: #fff center / 100% 100% no-repeat; color: #000; }
+.ph { position: absolute; display: flex; flex-direction: column; padding: 3.6px 7.2px; }
+.ph.at { justify-content: flex-start; }
+.ph.am { justify-content: center; }
+.ph.ab { justify-content: flex-end; }
+.ph p { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+.ph p + p { margin-top: 10px; }
+.ph .bu { display: inline-block; }
+.ph .tri { width: .58em; height: .67em; margin-left: 1.4px; vertical-align: -.04em; fill: currentColor; }
+.ph.empty { outline: 1.6px dashed #9a9a9a; outline-offset: -1px; }
+.ph.edit { outline: 1.6px solid #8a8a8a; outline-offset: -1px; }
+.ph .caret { display: inline-block; width: 2.6px; height: 1.05em; margin: 0 1px; vertical-align: -.16em; background: #000;
+             animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hd { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border: 1.6px solid #707070; border-radius: 50%; background: #fff; }
+.cic { position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(4, 30px); gap: 10px 12px;
+       transform: translate(-50%, -50%); }
+.cic svg { width: 30px; height: 30px; display: block; }
+.pic { position: absolute; }
+.pic img { display: block; width: 100%; height: 100%; }
+.pic.picked { outline: 1.6px solid #8a8a8a; }
+.pic.hide { opacity: 0; }
+.fadein { animation: fadein .8s ease-out both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.anum { position: absolute; width: 22px; height: 22px; display: grid; place-items: center; background: #fff; border: 1.6px solid #8a8a8a;
+        font: 15px/1 "Segoe UI", Arial, sans-serif; color: #222; }
+.free { position: absolute; left: 380px; top: 452px; width: 200px; height: 40px; }
+
+/* the slide show: the slides as big as the screen, on black */
+.show { position: absolute; inset: 0; z-index: 30; background: #000; }
+.show .sl { top: 30px; }
+#show-hit { position: absolute; left: 470px; top: 290px; width: 20px; height: 20px; }
+
+/* PowerPoint's start screen and Windows' Save As and Insert Picture */
+.ws { flex: 1; display: flex; min-height: 0; }
+.ws-side { width: 170px; flex: none; padding: 14px 0; background: #b7472a; color: #fff; }
+.ws-side .t { padding: 0 18px 16px; font-size: 20px; font-weight: 600; }
+.ws-side .i { padding: 9px 18px; font-size: 13px; }
+.ws-side .i.on { background: rgba(255, 255, 255, .18); }
+.ws-main { flex: 1; padding: 22px 30px; background: #fff; }
+.ws-main h2 { margin: 0 0 18px; font: 400 26px "Segoe UI", system-ui, sans-serif; }
+.tiles { display: flex; gap: 18px; }
+.tile { width: 156px; text-align: center; font-size: 12px; padding: 3px; border-radius: 3px; }
+.tile .pg { height: 88px; margin-bottom: 6px; background: #fff; border: 1px solid #c8c6c4; }
+.tile .pg.tour { background: linear-gradient(115deg, #b7472a 0 45%, #f3c3b3 45%); }
+.dlg { position: absolute; left: 150px; top: 62px; z-index: 20; width: 660px; height: 420px; display: flex; flex-direction: column;
+       background: #fff; border: 1px solid #9aa4ae; box-shadow: 0 18px 50px rgba(0, 0, 0, .38); }
+.dlg-t { height: 30px; flex: none; display: flex; align-items: center; padding-left: 12px; font-size: 12px; }
+.dlg-t .sp { flex: 1; }
+.dlg-bar { height: 34px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.dlg-bar .addr { flex: 1; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; font-size: 12px; }
+.dlg-bar .srch { width: 170px; height: 26px; display: flex; align-items: center; padding: 0 8px; border: 1px solid #d9d9d9; color: #777; font-size: 12px; }
+.dlg-main { flex: 1; display: flex; min-height: 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.dlg-nav { width: 150px; flex: none; padding: 6px 0; border-right: 1px solid #eee; font-size: 12px; }
+.dlg-nav div { display: flex; align-items: center; gap: 8px; padding: 4px 12px; }
+.dlg-nav svg { width: 15px; height: 15px; display: block; }
+.dlg-nav .on { background: #cce8ff; }
+.dlg-list { flex: 1; padding: 6px 10px; font-size: 12px; color: #444; }
+.dlg-list .hd2 { display: flex; padding: 2px 0 6px; color: #4d6082; border-bottom: 1px solid #eee; }
+.dlg-list .hd2 span { width: 200px; }
+.dlg-list .none { padding-top: 22px; text-align: center; color: #6b6b6b; }
+.dlg-list.grid { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+.dlg-list .file { width: 112px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 3px; }
+.dlg-list .file img { width: 92px; height: 70px; object-fit: cover; object-position: left top; border: 1px solid #ddd; }
+.dlg-list .file span { font-size: 11px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+.dlg-list .file.folder svg { width: 62px; height: 52px; display: block; }
+.dlg-list .file.on { background: #cce8ff; }
+.dlg-f { flex: none; padding: 8px 12px 10px; font-size: 12px; }
+.fld { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fld label { width: 86px; text-align: right; }
+.fld .in { flex: 1; height: 24px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #7a7a7a; background: #fff; }
+.fld .in .val { white-space: pre; }
+.fld .in.sel { justify-content: space-between; }
+.fld .in.hot { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.fld .caret { display: inline-block; width: 1.5px; height: 1.15em; margin: 0 1px; vertical-align: -.2em; background: #000;
+              animation: blink 1.05s steps(1) infinite; }
+.dlg-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.dlg-b span { min-width: 84px; padding: 4px 12px; text-align: center; border: 1px solid #adadad; background: #e1e1e1; }
+.dlg-b .main { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+
+/* menus: placed under what opens them, or where the mouse is, after drawing */
+.menu { position: absolute; z-index: 25; min-width: 150px; padding: 4px 0; background: #fff;
+        border: 1px solid #c8c6c4; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); font-size: 12.5px; }
+.mh { padding: 5px 10px 3px; color: #b7472a; font-weight: 600; font-size: 11.5px; background: #f3f2f1; }
+.mi { height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 10px; white-space: nowrap; }
+.mi .g { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: #333; }
+.mi .g svg { width: 16px; height: 16px; display: block; }
+.mi .r { margin-left: auto; padding-left: 26px; color: #6b6b6b; font-size: 11.5px; }
+.mi.hot { background: #f9dcd1; }
+.msep { height: 1px; margin: 4px 0; background: #e1dfdd; }
+/* New Slide's layouts, drawn in the presentation's design */
+.lgal { display: grid; grid-template-columns: repeat(3, 98px); gap: 4px 8px; padding: 8px 10px 4px; }
+.lt { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 2px; border-radius: 2px;
+      font-size: 10.5px; line-height: 1.2; text-align: center; }
+.lt .lp { position: relative; width: 88px; height: 49.5px; background: #fff center / 100% 100% no-repeat; box-shadow: 0 0 0 1px #c8c6c4; }
+.lt .lp i { position: absolute; border: 1px dashed #a6a6a6; }
+.lt.hot { background: #f9dcd1; }
+.lt.hot .lp { box-shadow: 0 0 0 2px #c43e1c; }
+/* Windows 11's right-click menu, in File Explorer */
+.menu.w11 { min-width: 236px; padding: 4px; background: #f9f9f9; border: 1px solid #d6d6d6; border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.w11 .mi { height: 30px; gap: 10px; padding: 0 12px 0 10px; border-radius: 4px; }
+.w11 .mi.hot { background: #e3e6ea; }
+.w11 .msep { margin: 4px 6px; background: #e0e3e6; }
+.micons { display: flex; gap: 4px; padding: 4px 6px 6px; margin-bottom: 4px; border-bottom: 1px solid #e0e3e6; }
+.micons span { width: 32px; height: 28px; display: grid; place-items: center; border-radius: 4px; }
+.micons svg { width: 16px; height: 16px; display: block; }
+
+/* Start */
+.startm { position: absolute; left: 50%; bottom: 52px; z-index: 18; width: 540px; height: 470px; margin-left: -270px;
+          padding: 22px 30px; background: rgba(243, 245, 249, .97); border: 1px solid #d0d6de; border-radius: 10px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.startm .find { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 16px;
+                background: #fff; border: 1px solid #d6dbe1; color: #6b6b6b; }
+.startm .find svg { width: 14px; height: 14px; }
+.startm h4 { margin: 20px 0 10px; font-size: 13px; }
+.apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 4px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 6px; font-size: 11.5px; }
+.app .ai { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; color: #fff; font: 700 17px "Segoe UI", sans-serif; }
+
+/* File Explorer, as the mock midterm's tutorial draws it */
+.titlebar { height: 38px; flex: none; display: flex; align-items: flex-end; padding-left: 8px; background: #e6ebf1; }
+.titlebar .tab { height: 31px; min-width: 210px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+                 background: #f9fafb; border-radius: 8px 8px 0 0; font-size: 12px; white-space: nowrap; }
+.titlebar .tab svg { width: 16px; height: 16px; display: block; }
+.titlebar .tab .x { margin-left: auto; padding-left: 14px; color: #555; font-size: 11px; }
+.titlebar .plus { align-self: center; padding: 0 12px; color: #444; font-size: 16px; }
+.titlebar .sp { flex: 1; }
+.titlebar .ctl { color: #222; }
+.ex-tool { height: 42px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #f9fafb; }
+.nb { width: 30px; height: 30px; display: grid; place-items: center; color: #444; border-radius: 4px; font-size: 15px; }
+.nb.off { color: #b5b9be; }
+.addr { flex: 1; height: 30px; display: flex; align-items: center; padding: 0 8px; background: #fff;
+        border: 1px solid #dfe3e8; border-radius: 4px; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.addr .chev { color: #777; padding: 0 2px; }
+.crumb { padding: 2px 5px; border-radius: 3px; }
+.ex-srch { width: 212px; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 10px; color: #767676;
+           background: #fff; border: 1px solid #dfe3e8; border-radius: 4px; font-size: 12px; }
+.ex-srch svg { width: 13px; height: 13px; }
+.cmdbar { height: 42px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px;
+          background: #f9fafb; border-bottom: 1px solid #e6e9ed; }
+.cmd { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 4px; font-size: 12.5px; }
+.cmd svg { width: 16px; height: 16px; display: block; }
+.vsep { width: 1px; height: 22px; margin: 0 4px; background: #d9dde2; }
+.ex-main { flex: 1; display: flex; min-height: 0; background: #fff; }
+.exnav { width: 176px; flex: none; padding: 8px 6px; border-right: 1px solid #eceef1; overflow: hidden; }
+.nv { height: 28px; display: flex; align-items: center; gap: 9px; padding: 0 10px; border-radius: 4px;
+      font-size: 12.5px; white-space: nowrap; }
+.nv svg { width: 16px; height: 16px; flex: none; display: block; }
+.nv.on { background: #e0ebf8; }
+.nvsep { height: 1px; margin: 6px 4px; background: #eceef1; }
+.items { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px; padding: 10px 12px;
+         overflow: hidden; position: relative; }
+.it { width: 96px; height: 104px; display: flex; flex-direction: column; align-items: center; padding-top: 6px;
+      border: 1px solid transparent; border-radius: 4px; position: relative; text-align: center; }
+.it .ic { width: 60px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.it .ic svg { width: 52px; height: 52px; display: block; }
+.it .nm { margin-top: 5px; max-width: 90px; font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+.it.sel { background: #cce4f7; border-color: #99c9ef; }
+.status { height: 26px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 14px;
+          font-size: 12px; color: #333; background: #fff; border-top: 1px solid #eceef1; }
+
+/* WinRAR's Add to archive */
+.rar { position: absolute; left: 248px; top: 54px; z-index: 22; width: 464px; background: #f0f0f0; border: 1px solid #9aa4ae;
+       box-shadow: 0 18px 50px rgba(0, 0, 0, .38); font-size: 12px; color: #1b1b1b; }
+.rar .rt { height: 30px; display: flex; align-items: center; gap: 8px; padding-left: 10px; background: #fff; }
+.rar .rt svg { width: 16px; height: 16px; display: block; }
+.rar .rt .sp { flex: 1; }
+.rtabs { display: flex; padding: 6px 8px 0; border-bottom: 1px solid #d9d9d9; }
+.rtabs span { padding: 3px 9px; border: 1px solid transparent; border-bottom: 0; }
+.rtabs .on { position: relative; top: 1px; background: #fff; border-color: #d9d9d9; }
+.rbody { margin: 0 8px; padding: 8px 12px 10px; background: #fff; border: 1px solid #d9d9d9; border-top: 0; }
+.rl { margin: 2px 0 3px; }
+.rrow { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.rin { flex: 1; height: 23px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #7a7a7a; background: #fff; white-space: pre; }
+.rin.sel { justify-content: space-between; }
+.rin.hot { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+.rbtn { padding: 3px 12px; border: 1px solid #adadad; background: #e1e1e1; white-space: nowrap; }
+.rcols { display: flex; gap: 14px; }
+.rcol { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rgrp { position: relative; display: flex; flex-direction: column; margin: 8px 0 4px; padding: 10px 10px 5px; border: 1px solid #d9d9d9; }
+.rgrp > b { position: absolute; left: 8px; top: -9px; padding: 0 4px; background: #fff; font-weight: 400; }
+.rrd { display: flex; align-items: center; gap: 6px; height: 21px; white-space: nowrap; }
+.rrd i { width: 13px; height: 13px; flex: none; border: 1px solid #333; border-radius: 50%; }
+.rrd i.on { background: radial-gradient(circle, #222 0 3px, transparent 3.5px); }
+.rrd.ck i { border-radius: 0; }
+.rrd.off { color: #9a9a9a; }
+.rrd.off i { border-color: #b5b5b5; }
+.rfoot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 8px; }
+.rfoot span { min-width: 76px; padding: 3px 10px; text-align: center; border: 1px solid #adadad; background: #e1e1e1; }
+.rfoot .main { border-color: #0067c0; box-shadow: inset 0 0 0 1px #0067c0; }
+
+/* the check at the end */
+.panel { position: absolute; left: 69%; top: 47%; z-index: 30; width: 540px; transform: translate(-50%, -50%);
+         padding: 18px 22px 14px; background: #fff; border-radius: 12px; box-shadow: 0 18px 54px rgba(0, 0, 0, .4);
+         direction: rtl; text-align: right; font: 14px/1.6 "Vazirmatn", "Segoe UI", Tahoma, sans-serif; color: #16202b; }
+.panel h3 { margin: 0 0 8px; font-size: 17px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { padding: 5px 10px; border-bottom: 1px solid #e6e9ee; text-align: right; }
+.panel th { color: #4a5a6b; font-weight: 500; font-size: 13px; }
+.panel .ok { color: #1d7a4c; font-weight: 700; }
+.panel .m { white-space: nowrap; font-weight: 700; }
+.panel tr.sum td { background: #f3f6f9; }
+
+.ring { border-radius: 4px; box-shadow: 0 0 0 3px #e5322d, 0 0 0 7px rgba(229, 50, 45, .25) !important;
+        animation: ring 1.4s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 3px #e5322d, 0 0 0 12px rgba(229, 50, 45, .06) !important; } }
+/* inside a slide, which is drawn smaller, the ring is drawn bigger */
+.sl .ring { border-radius: 6px; box-shadow: 0 0 0 5px #e5322d, 0 0 0 11px rgba(229, 50, 45, .25) !important; animation-name: ringsl; }
+@keyframes ringsl { 50% { box-shadow: 0 0 0 5px #e5322d, 0 0 0 19px rgba(229, 50, 45, .06) !important; } }
+
+#cursor { position: absolute; left: 520px; top: 330px; z-index: 50; width: 22px; height: 30px; pointer-events: none;
+          transition-property: left, top; transition-duration: .8s; transition-timing-function: cubic-bezier(.45, .05, .25, 1); }
+#cursor svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.ripple { position: absolute; z-index: 49; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+          border: 3px solid #0d6e6e; pointer-events: none; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(3.4); opacity: 0; } }
+.tip { position: absolute; z-index: 51; padding: 2px 11px; border-radius: 12px; background: #16202b; color: #fff;
+       direction: rtl; white-space: nowrap; pointer-events: none; font: 500 13px/1.7 "Vazirmatn", "Segoe UI", sans-serif;
+       animation: tip 1.3s ease-out forwards; }
+@keyframes tip { 0% { opacity: 0; transform: translateY(4px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+#keys { position: absolute; left: 50%; bottom: 64px; z-index: 52; display: flex; align-items: center; gap: 8px;
+        transform: translateX(-50%); pointer-events: none; }
+#keys[hidden] { display: none; }
+.key { min-width: 48px; height: 44px; display: grid; place-items: center; padding: 0 14px; background: #fff;
+       border: 1px solid #b9bec5; border-bottom-width: 5px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+       font: 600 17px "Segoe UI", Arial, sans-serif; color: #1b1b1b; transition: transform .12s, border-bottom-width .12s; }
+.key.down { transform: translateY(3px); border-bottom-width: 2px; }
+#keys .plus { color: #fff; font: 700 20px "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor { transition: none; }
+  .ring, .tip, .ripple, .caret, .fadein { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">قۆناغی یەکەم · <bdi dir="ltr">Computer Application</bdi> · وانەی 7 · ئەرکی ڕاپۆرت</p>
+  <h1>پێشکەشکردنەکەت لە PowerPoint، هەنگاو بە هەنگاو</h1>
+  <p class="lede">پێشکەشکردنێکی 6 سلاید لەسەر هەمان بابەتی ڕاپۆرتەکەت دروست دەکرێت، هەنگاو بە هەنگاو و بە کوردی: سلایدی
+    سەردێڕ، دیزاین، سلایدی نوێ بە شێوەی جیاواز، وێنەی پەڕەی About، ئەنیمەیشن و پێشکەشکردن. لە کۆتاییدا هەر سێ
+    فایلەکەت دەبن بە یەک فایلی Report.zip بۆ ناردن.</p>
+  <p class="note"><b>تێبینی:</b> ئەمە پێشکەشکردنی قوتابییەکی خەیاڵییە. لە هی خۆتدا ناو، ئیمەیل، وێنەی پەڕەی About و
+    تایبەتمەندییەکانی لاپتۆپی خۆت دابنێ. سەرەتا ڕاپۆرتەکەت لە Word تەواو بکە، بە فێرکاریی
+    <a href="report-tutorial.html">ڕاپۆرتەکەت لە Word</a>: پێشکەشکردنەکە هەمان بابەت و هەمان وێنەی هەیە.</p>
+  <p class="note sample">نموونەی تەواو، وەک PDF: <a href="Slides_Sample.pdf" target="_blank" rel="noopener"><bdi dir="ltr">Slides_Sample.pdf</bdi></a></p>
+</header>
+
+<section class="player" id="player" aria-label="فێرکارییەکە">
+  <div class="p-screen">
+    <div class="stagewrap" id="wrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div id="screen"></div>
+        <div id="cursor"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M2 2 L2 24.5 L7.6 19.2 L11.6 28.2 L15.4 26.6 L11.5 17.7 L19.2 17.7 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div id="keys" hidden></div>
+      </div>
+      <button class="start" id="start" type="button">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg></span>
+        <span>دەستپێکردن</span>
+      </button>
+    </div>
+    <div class="bar" id="bar">
+      <button class="pb" id="prev" type="button" title="هەنگاوی پێشوو" aria-label="هەنگاوی پێشوو"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lb">پێشوو</span></button>
+      <button class="pb main" id="play" type="button"></button>
+      <button class="pb" id="next" type="button" title="هەنگاوی دواتر" aria-label="هەنگاوی دواتر"><span class="lb">دواتر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="steps" id="dots" aria-label="هەنگاوەکان"></div>
+      <button class="pb" id="again" type="button" title="دووبارە لە سەرەتاوە" aria-label="دووبارە"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 1.4v3.3H9.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="speed"><span class="lb">خێرایی</span>
+        <select id="speed" aria-label="خێرایی">
+          <option value="1.6">هێواش</option>
+          <option value="1" selected>ئاسایی</option>
+          <option value="0.65">خێرا</option>
+        </select>
+      </label>
+      <button class="pb" id="full" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="p-side">
+    <p class="p-head" id="phead"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <section class="answer" id="answer" aria-live="polite" hidden></section>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="how">کلیک لەسەر شاشەکە، یان کلیلی <bdi dir="ltr">Space</bdi>، لێدەدات یان دەوەستێنێت. کلیلی ← هەنگاوی
+    دواترە و کلیلی → هەنگاوی پێشوو. لە مۆبایل، مۆبایلەکە بە پاڵ بگرە.</p>
+  <section class="q" id="q"></section>
+  <h2 class="tasks-h">هەموو هەنگاوەکان</h2>
+  <nav class="tasks" id="tasks" aria-label="هەنگاوەکان"></nav>
+
+  <section class="help" id="what" aria-labelledby="what-h">
+    <h2 id="what-h">چی بنووسیت؟</h2>
+    <p>پێشکەشکردنەکەت کورتەی ڕاپۆرتەکەتە، بە ئینگلیزی. ئەم شەش سلایدە بەم ڕیزبەندییە دابنێ، هەر یەکەیان بە
+      سەردێڕێک و چەند خاڵێکی کورت:</p>
+    <ol>
+      <li><b>سلایدی سەردێڕ</b>: ناونیشانی ڕاپۆرتەکەت، ناوی خۆت و ئیمەیلی زانکۆکەت.</li>
+      <li><b><bdi dir="ltr">The Parts of My Laptop</bdi></b>: پارچە سەرەکییەکان، هەر یەکەیان بە چەند وشەیەک.</li>
+      <li><b><bdi dir="ltr">My Laptop's Specifications</bdi></b>: تایبەتمەندییەکان لە لای چەپ، و وێنەی پەڕەی
+        <bdi dir="ltr">About</bdi> لە لای ڕاست، بە ئەنیمەیشنی <bdi dir="ltr">Fade</bdi>.</li>
+      <li><b><bdi dir="ltr">Windows on My Laptop</bdi></b>: نووسینی کوردی، ڕێکخستنەکانت و پرۆگرامێک کە دامەزراندووتە.</li>
+      <li><b><bdi dir="ltr">How I Use My Laptop</bdi></b>: خوێندن، ئیمەیلی زانکۆ و پاراستنی فایلەکانت.</li>
+      <li><b><bdi dir="ltr">Thank You</bdi></b>: ناوی خۆت.</li>
+    </ol>
+    <p class="rule">هەر سلایدێک 3 بۆ 5 خاڵی کورتی هەبێت. دەقی ڕاپۆرتەکەت بۆ سلایدەکان کۆپی مەکە: هەر بەشێک بکە بە چەند
+      وشەیەک. لە نموونەکە یان لە هاوڕێکەت کۆپی مەکە.</p>
+  </section>
+
+  <section class="help" id="problems" aria-labelledby="problems-h">
+    <h2 id="problems-h">کێشە باوەکان و چارەسەرەکانیان</h2>
+    <ul>
+      <li><b>شێوەی سلایدێک هەڵەیە:</b> کلیک لە سلایدەکە بکە، و لە تابی <bdi dir="ltr">Home</bdi> کلیک لە
+        <bdi dir="ltr">Layout</bdi> بکە و شێوەی دروست هەڵبژێرە، وەک <bdi dir="ltr">Two Content</bdi>.</li>
+      <li><b>وێنەکە کەوتە ناوەڕاستی سلایدەکە:</b> پێش <bdi dir="ltr">Insert</bdi> کلیکت لە ناو سندوقی لای ڕاست
+        نەکردبوو. وێنەکە بسڕەوە، کلیک لە ناو سندوقەکە بکە، و دووبارە دایبنێ.</li>
+      <li><b>لە فۆڵدەری Screenshots دا وێنەکە نییە:</b> لە Word کلیکی ڕاست لە وێنەکەی ڕاپۆرتەکەت بکە و
+        <bdi dir="ltr">Copy</bdi> هەڵبژێرە. پاشان لە PowerPoint کلیک لە ناو سندوقی لای ڕاست بکە و
+        <bdi dir="ltr">Ctrl+V</bdi> دابگرە.</li>
+      <li><b>هەموو ئەنیمەیشنەکان خۆڵەمێشین:</b> هیچ شتێک هەڵنەبژێردراوە. سەرەتا کلیک لە وێنەکە بکە، پاشان لە
+        <bdi dir="ltr">Fade</bdi>.</li>
+      <li><b>پێشکەشکردن لە سلایدی یەکەمەوە دەست پێ ناکات:</b> ئەوە <bdi dir="ltr">From Current Slide</bdi> یان
+        <bdi dir="ltr">Shift+F5</bdi> ە. <bdi dir="ltr">From Beginning</bdi> یان <bdi dir="ltr">F5</bdi> لە
+        سلایدی یەکەمەوە دەست پێدەکات.</li>
+      <li><b>لە مێنیووی کلیکی ڕاستدا WinRAR نییە:</b> کلیک لە <bdi dir="ltr">Show more options</bdi> بکە، و لەوێ
+        دەیدۆزیتەوە.</li>
+      <li><b>فایلەکە بوو بە Report.rar:</b> لە <bdi dir="ltr">Archive format</bdi> دا <bdi dir="ltr">ZIP</bdi>
+        هەڵنەبژێردرابوو. فایلە rar ـەکە بسڕەوە و دووبارە بیکە بە ZIP.</li>
+      <li><b>لە ناو ZIP ـەکەدا Report.pptx نییە:</b> پێشکەشکردنەکە لە فۆڵدەرێکی تر پاشەکەوت کراوە. لە PowerPoint
+        <bdi dir="ltr">File</bdi> ← <bdi dir="ltr">Save As</bdi> ← فۆڵدەری <bdi dir="ltr">Report</bdi> هەڵبژێرە،
+        پاشان ZIP ـەکە دووبارە دروست بکە.</li>
+    </ul>
+  </section>
+
+  <footer>قۆناغی یەکەمی <bdi dir="ltr">Computer Application</bdi> — ئامادەکردنی مامۆستا ادریس قادر</footer>
+</div>
+
+<script>
+"use strict";
+var D = {"slides": [{"lay": "title", "t": "My Laptop: Its Parts and How I Use It", "b": ["Rebin Kamal Aziz", "name.surname@epu.edu.iq"], "pic": false}, {"lay": "tc", "t": "The Parts of My Laptop", "b": ["Processor (CPU): the brain", "RAM: the short memory", "Storage (SSD): keeps my files", "Screen, keyboard and touchpad"], "pic": false}, {"lay": "two", "t": "My Laptop's Specifications", "b": ["Processor: Intel Core i5-1235U", "RAM: 8 GB", "Windows 11 Home", "Device ID: 1A2B3C4D-…"], "pic": true}, {"lay": "tc", "t": "Windows on My Laptop", "b": ["Kurdish keyboard: Win + Space", "Time zone: Baghdad", "WinRAR from its own website"], "pic": false}, {"lay": "tc", "t": "How I Use My Laptop", "b": ["Reports in Word, presentations in PowerPoint", "Files and homework by the university Gmail", "A copy of my files on a flash drive"], "pic": false}, {"lay": "title", "t": "Thank You", "b": ["Rebin Kamal Aziz"], "pic": false}], "about": "img/report-about.webp", "about_ratio": 0.6605, "shot": "Screenshot 2026-12-28 103045.png", "bg": {"title": "img/slides-facet-title.webp", "content": "img/slides-facet-content.webp"}, "designs": "img/slides-designs.webp", "gallery": ["Office Theme", "Facet", "Gallery", "Integral", "Ion", "Ion Boardroom"], "folder": "Report", "files": ["Report.docx", "Report.pdf", "Report.pptx"], "zip": "Report.zip", "date_us": "12/28/2026", "check": [["لانیکەم 5 سلاید، یەکەمیان سلایدی سەردێڕ", 1], ["دیزاینێک لە تابی Design، نەک Office Theme", 1], ["وێنەیەک: وێنەی پەڕەی About", 1], ["ئەنیمەیشنێک وەک Fade، یان Transition", 1], ["ناو و ئیمەیلی زانکۆکەت لەسەر سلایدێک", 1]], "check_total": 5, "report_total": 16, "zip_line": "فایلی Report.zip، بە Report.docx و Report.pdf و Report.pptx ـەوە", "total_line": "کۆی ئەرکەکە: Word 11 و PowerPoint 5"};
+var W = 960, H = 600, TB = 44;
+var SL = D.slides;
+
+/* ---- text ---------------------------------------------------------------
+   A Kurdish line with English inside: {...} is one English piece, and any
+   other run of Latin letters is found and kept left to right. */
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+var LATIN = /(?:\d+(?:\.\d+)?\s)?[A-Za-z@"](?:[\w@.+\-"\\\/:|]|\s(?=[A-Za-z0-9@"]))*/g;
+function bdi(t) { return '<bdi dir="ltr"' + (t.length <= 24 ? ' class="nw"' : "") + ">" + esc(t) + "</bdi>"; }
+function autoLtr(s) {
+  var out = "", last = 0, m;
+  LATIN.lastIndex = 0;
+  while ((m = LATIN.exec(s))) {
+    var word = m[0].replace(/[.:,;]+$/, "");
+    out += esc(s.slice(last, m.index)) + bdi(word);
+    last = m.index + word.length;
+    LATIN.lastIndex = last;
+  }
+  return out + esc(s.slice(last));
+}
+/* {English} is one piece; [English] is a long example, on its own line */
+function ltr(t) {
+  return String(t).split(/(\{[^}]*\}|\[[^\]]*\])/).map(function (part) {
+    if (/^\{[^}]*\}$/.test(part)) { return bdi(part.slice(1, -1)); }
+    if (/^\[[^\]]*\]$/.test(part)) { return '<span class="ex" dir="ltr">' + esc(part.slice(1, -1)) + "</span>"; }
+    return autoLtr(part);
+  }).join("");
+}
+
+/* ---- pictures ---------------------------------------------------------- */
+var SVG = {
+  start: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#0f6cbd"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#2b88d8"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#4aa0e6"/></svg>',
+  search: '<svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="#444" stroke-width="1.5"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="#444" stroke-width="1.6"/></svg>',
+  folder: '<svg viewBox="0 0 48 40"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h12.2l3.6 4.4h21.2A2.5 2.5 0 0 1 45 10.9v22.6a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#e0a100"/><path d="M3 13.5A2.5 2.5 0 0 1 5.5 11h37a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 33.5z" fill="#ffca3a"/></svg>',
+  word: '<svg viewBox="0 0 24 24"><rect x="5" y="2" width="17" height="20" rx="2" fill="#41a5ee"/><rect x="5" y="2" width="17" height="7" rx="2" fill="#2b7cd3"/><rect x="2" y="6" width="12" height="12" rx="1.5" fill="#185abd"/><path d="M4.4 9h1.5l1 4.2L8 9h1.3l1.1 4.2 1-4.2H12.8l-1.7 6H9.7L8.6 11l-1 4H6.1z" fill="#fff"/></svg>',
+  pp: '<svg viewBox="0 0 24 24"><circle cx="13.5" cy="12" r="9" fill="#ed6c47"/><path d="M13.5 3a9 9 0 0 1 9 9h-9z" fill="#ff8f6b"/><path d="M13.5 12h9a9 9 0 0 1-9 9z" fill="#d35230"/><rect x="2" y="6" width="12" height="12" rx="1.5" fill="#c43e1c"/><path d="M5.6 9h3a2.3 2.3 0 0 1 0 4.6H7.1V16H5.6zm1.5 1.3v2h1.4a1 1 0 0 0 0-2z" fill="#fff"/></svg>',
+  edge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1e8cd4"/><path d="M5 14c1-5 6-8 11-6 3 1.3 4 4 3 6H9c.3 2.6 3.6 4 7 2.6-3 3.4-10.3 2.6-11-2.6z" fill="#3fd17c"/></svg>',
+  save: '<svg viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="5" y="2.5" width="5" height="3.5" fill="none" stroke="#fff" stroke-width="1.1"/><rect x="4.5" y="9" width="7" height="4.5" fill="none" stroke="#fff" stroke-width="1.1"/></svg>',
+  undo: '<svg viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2.5 7H10a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="#fff" stroke-width="1.2"/></svg>',
+  present: '<svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="8.5" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M8 11v3M5.5 14h5M6.8 4.8v4l3.2-2z" fill="none" stroke="#fff" stroke-width="1.1"/></svg>',
+  pc: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1" fill="#3d8fe0"/><rect x="5" y="12" width="6" height="1.5" fill="#666"/></svg>',
+  rar: '<svg viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="12" rx="2" fill="#7b3f9e"/><rect x="6" y="18" width="36" height="12" rx="2" fill="#2f6fc2"/><rect x="8" y="31" width="32" height="12" rx="2" fill="#c0392b"/><rect x="21" y="3" width="6" height="42" rx="1.5" fill="#8a6b3a"/><rect x="19" y="20.5" width="10" height="7" rx="1.5" fill="#f0cf6e"/></svg>',
+  home: '<svg viewBox="0 0 16 16"><path d="M2.5 7.5 8 3l5.5 4.5V13a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="#f3c34a" stroke="#b8860b" stroke-width=".9"/><rect x="6.5" y="9.5" width="3" height="4.5" fill="#b8860b"/></svg>',
+  gal: '<svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="#fff" stroke="#3d8fe0" stroke-width="1.2"/><circle cx="5.5" cy="6.5" r="1.3" fill="#f2b632"/><path d="M2.5 12l4-4 3 3 2-2 3 3" fill="none" stroke="#3c9b4a" stroke-width="1.2"/></svg>',
+  dsk: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="#3aa0e6"/><rect x="5" y="12.5" width="6" height="1.5" fill="#777"/></svg>',
+  dls: '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10" fill="none" stroke="#2b88d8" stroke-width="1.6"/></svg>',
+  docs: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#5f7a99"/><g stroke="#2b88d8"><line x1="5.5" y1="7" x2="10.5" y2="7"/><line x1="5.5" y1="9.5" x2="10.5" y2="9.5"/><line x1="5.5" y1="12" x2="9" y2="12"/></g></svg>',
+  pics: '<svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="1" fill="#4aa0e6"/><path d="M2.5 12l4-4 3 3 2-2 3 3z" fill="#fff"/></svg>',
+  music: '<svg viewBox="0 0 16 16"><path d="M6 12V3.5l7-1.5v8.5" fill="none" stroke="#e05a2b" stroke-width="1.4"/><circle cx="4.5" cy="12" r="1.8" fill="#e05a2b"/><circle cx="11.5" cy="10.5" r="1.8" fill="#e05a2b"/></svg>',
+  vids: '<svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="9" height="9" rx="1" fill="#8a5cd6"/><path d="M10.5 6.5l4-2v7l-4-2z" fill="#8a5cd6"/></svg>',
+  cut: '<svg viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#333" stroke-width="1.2"/><path d="M6 10.4 12 2M10 10.4 4 2" stroke="#333" stroke-width="1.2"/></svg>',
+  copy: '<svg viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="9.5" rx="1.3" fill="none" stroke="#333" stroke-width="1.2"/><path d="M3 11V3a1.3 1.3 0 0 1 1.3-1.3H10" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  pasteS: '<svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11.5" rx="1.3" fill="none" stroke="#333" stroke-width="1.2"/><rect x="5.7" y="1.5" width="4.6" height="3" rx=".8" fill="#fff" stroke="#333" stroke-width="1.2"/></svg>',
+  rename: '<svg viewBox="0 0 16 16"><rect x="1.5" y="4.5" width="13" height="7" rx="1" fill="none" stroke="#333" stroke-width="1.2"/><path d="M9 3v10M7.5 3h3M7.5 13h3" stroke="#333" stroke-width="1.2"/></svg>',
+  share: '<svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7 9M11 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3.5" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  trash: '<svg viewBox="0 0 16 16"><path d="M3.5 4.5h9l-.8 9.2a1 1 0 0 1-1 .8H5.3a1 1 0 0 1-1-.8z M2 4.5h12M6 4.5V2.8h4v1.7" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  sort: '<svg viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5" fill="none" stroke="#333" stroke-width="1.2"/></svg>',
+  view: '<svg viewBox="0 0 16 16"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="#333" stroke-width="1.3"/></svg>',
+  plus: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#0f6cbd" stroke-width="1.3"/><path d="M8 5v6M5 8h6" stroke="#0f6cbd" stroke-width="1.3"/></svg>',
+  browse: '<svg viewBox="0 0 26 26"><path d="M2 6a2 2 0 0 1 2-2h6l2.5 3H22a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ffca3a" stroke="#c99400"/></svg>',
+  paste: '<svg viewBox="0 0 30 32"><rect x="3" y="4" width="18" height="24" rx="2" fill="#d6a253"/><rect x="8" y="1.5" width="8" height="5" rx="1.2" fill="#666"/><rect x="11" y="11" width="17" height="19" rx="1" fill="#fff" stroke="#777"/><g stroke="#888"><line x1="14" y1="17" x2="25" y2="17"/><line x1="14" y1="21" x2="25" y2="21"/><line x1="14" y1="25" x2="22" y2="25"/></g></svg>',
+  star: '<svg viewBox="0 0 12 12"><path d="M6 1l1.5 3.2 3.4.4-2.5 2.3.7 3.4L6 8.6 2.9 10.3l.7-3.4L1.1 4.6l3.4-.4z" fill="#4c9a2a"/></svg>'
+};
+/* a file in File Explorer: a page with the program's letter */
+function fileIcon(color, letter) {
+  return '<svg viewBox="0 0 48 48"><path d="M13 4h17l9 9v31H13z" fill="#fff" stroke="#8a8a8a"/><path d="M30 4v9h9" fill="#f1f1f1" stroke="#8a8a8a"/>' +
+    '<rect x="6" y="20" width="' + (letter.length > 1 ? 24 : 19) + '" height="17" rx="2" fill="' + color + '"/><text x="' + (letter.length > 1 ? 18 : 15.5) +
+    '" y="32.6" font-size="' + (letter.length > 1 ? 8.6 : 12) + '" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">' + letter + "</text></svg>";
+}
+var FILE_ICON = { docx: fileIcon("#185abd", "W"), pdf: fileIcon("#c4314b", "PDF"), pptx: fileIcon("#c43e1c", "P"), zip: SVG.rar };
+
+/* the Ribbon's icons: drawn plainly, enough to be told apart */
+function ic(body) { return '<svg viewBox="0 0 24 24">' + body + "</svg>"; }
+var SLIDE = '<rect x="3" y="5" width="18" height="13" fill="#fff" stroke="#555"/>';
+var STAR = function (fill, more) {
+  return ic('<path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="' + fill + '" stroke="#3a7d1f" stroke-width=".8"/>' + (more || ""));
+};
+var ICON = {
+  newslide: ic('<rect x="5" y="6" width="17" height="13" fill="#fff" stroke="#555"/><rect x="7.5" y="8.5" width="12" height="2.6" fill="#c43e1c" opacity=".75"/><g stroke="#999"><line x1="7.5" y1="13.5" x2="19.5" y2="13.5"/><line x1="7.5" y1="16" x2="16" y2="16"/></g><path d="M5 1.5v7M1.5 5h7" stroke="#3c9b4a" stroke-width="2"/>'),
+  layout: ic(SLIDE + '<rect x="5" y="7" width="14" height="3" fill="#c43e1c" opacity=".6"/><rect x="5" y="11.5" width="6.5" height="5" fill="none" stroke="#999"/><rect x="12.5" y="11.5" width="6.5" height="5" fill="none" stroke="#999"/>'),
+  reset: ic(SLIDE + '<path d="M15.5 10.5a3.6 3.6 0 1 0 .4 3.3" fill="none" stroke="#2b7cd3" stroke-width="1.4"/><path d="M16 7.8v3h-3" fill="none" stroke="#2b7cd3" stroke-width="1.4"/>'),
+  section: ic('<rect x="3" y="4" width="18" height="6" fill="#fff" stroke="#555"/><rect x="3" y="13" width="18" height="7" fill="#fff" stroke="#555"/><rect x="3" y="4" width="4" height="6" fill="#c43e1c" opacity=".6"/>'),
+  shapes: ic('<circle cx="8" cy="9" r="5" fill="none" stroke="#2b7cd3" stroke-width="1.5"/><rect x="11" y="11" width="9" height="9" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  arrange: ic('<rect x="3" y="3" width="11" height="11" fill="#9cc3e8" stroke="#555"/><rect x="9" y="9" width="11" height="11" fill="#fff" stroke="#555"/>'),
+  qstyles: ic('<rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="#555"/><rect x="6" y="6" width="5" height="5" fill="#c43e1c"/><rect x="13" y="6" width="5" height="5" fill="#2b7cd3"/><rect x="6" y="13" width="5" height="5" fill="#3c9b4a"/><rect x="13" y="13" width="5" height="5" fill="#f2b632"/>'),
+  find: ic('<circle cx="10" cy="10" r="6" fill="none" stroke="#555" stroke-width="1.6"/><line x1="14.5" y1="14.5" x2="20" y2="20" stroke="#555" stroke-width="2"/>'),
+  replace: ic('<text x="2" y="11" font-size="9" font-family="Segoe UI" fill="#555">ab</text><text x="10" y="21" font-size="9" font-family="Segoe UI" fill="#2b7cd3">ac</text>'),
+  select: ic('<path d="M6 3v15l4-3.5 2.6 6 2.4-1-2.6-6H18z" fill="#fff" stroke="#555"/>'),
+  table: ic('<rect x="3" y="4" width="18" height="16" fill="#fff" stroke="#555"/><g stroke="#555"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="14.5" x2="21" y2="14.5"/><line x1="12" y1="4" x2="12" y2="20"/></g><rect x="3" y="4" width="18" height="5" fill="#c43e1c" opacity=".3"/>'),
+  picture: ic('<rect x="3" y="4" width="18" height="16" rx="1" fill="#fff" stroke="#555"/><circle cx="8.5" cy="9" r="2" fill="#f2b632"/><path d="M4 19l6-7 4 4 3-3 4 6z" fill="#3c9b4a"/>'),
+  screenshot: ic('<rect x="3" y="5" width="18" height="13" fill="#fff" stroke="#555"/><path d="M8 9h8v6H8z" fill="none" stroke="#2b7cd3" stroke-dasharray="1.6 1.2"/>'),
+  album: ic('<rect x="6" y="3" width="14" height="12" fill="#fff" stroke="#999"/><rect x="3" y="7" width="14" height="13" fill="#fff" stroke="#555"/><path d="M4 19l4-5 3 3 2-2 3 4z" fill="#3c9b4a"/>'),
+  icons: ic('<circle cx="12" cy="12" r="8" fill="none" stroke="#555" stroke-width="1.5"/><circle cx="9.5" cy="10" r="1" fill="#555"/><circle cx="14.5" cy="10" r="1" fill="#555"/><path d="M8.5 14c2 2 5 2 7 0" fill="none" stroke="#555"/>'),
+  models: ic('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="#fff" stroke="#555"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="#555"/>'),
+  smartart: ic('<rect x="8" y="3" width="8" height="5" fill="#3c9b4a"/><rect x="2.5" y="15" width="8" height="5" fill="#2b7cd3"/><rect x="13.5" y="15" width="8" height="5" fill="#c43e1c"/><path d="M12 8v4M6.5 15v-3h11v3" fill="none" stroke="#555"/>'),
+  chart: ic('<rect x="4" y="12" width="3.5" height="8" fill="#2b7cd3"/><rect x="10" y="7" width="3.5" height="13" fill="#c43e1c"/><rect x="16" y="4" width="3.5" height="16" fill="#3c9b4a"/>'),
+  textbox: ic('<rect x="3" y="5" width="18" height="14" fill="#fff" stroke="#555"/><text x="12" y="16" font-size="9" font-family="Segoe UI" text-anchor="middle" fill="#c43e1c">A</text>'),
+  hf: ic('<path d="M5 2.5h10l4 4v15H5z" fill="#fff" stroke="#555"/><rect x="6.5" y="4" width="11" height="3" fill="#c43e1c" opacity=".7"/><rect x="6.5" y="17.5" width="11" height="2.5" fill="#c43e1c" opacity=".7"/>'),
+  wordart: ic('<text x="12" y="18" font-size="16" font-family="Georgia, serif" font-weight="700" text-anchor="middle" fill="#f2b632" stroke="#c43e1c" stroke-width=".7">A</text>'),
+  video: ic('<rect x="3" y="6" width="13" height="12" rx="1" fill="#fff" stroke="#555"/><path d="M16 10l5-3v10l-5-3z" fill="#555"/>'),
+  audio: ic('<path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#555"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M18.5 7c2.6 2.8 2.6 7.2 0 10" fill="none" stroke="#555"/>'),
+  slidesize: ic('<rect x="3" y="6" width="18" height="12" fill="#fff" stroke="#555"/><path d="M6 9h4M6 9v3M18 15h-4M18 15v-3" fill="none" stroke="#2b7cd3" stroke-width="1.3"/>'),
+  formatbg: ic('<path d="M4 12l7-7 7 7-7 7z" fill="#fff" stroke="#555"/><path d="M19 14c1 1.6 1.6 2.6 1.6 3.4a1.6 1.6 0 0 1-3.2 0c0-.8.6-1.8 1.6-3.4z" fill="#2b7cd3"/>'),
+  preview: ic('<path d="M10 2.5l2.4 5.1 5.5.7-4 3.8 1 5.5L10 14.9l-4.9 2.7 1-5.5-4-3.8 5.5-.7z" fill="#f2b632" stroke="#b7882a" stroke-width=".8"/><circle cx="17" cy="17" r="5" fill="#2b7cd3"/><path d="M15.6 14.6v4.8l3.8-2.4z" fill="#fff"/>'),
+  effopt: ic('<path d="M12 3l2.6 5.4 5.9.8-4.3 4 1 5.8L12 16.2 6.8 19l1-5.8-4.3-4 5.9-.8z" fill="#fff" stroke="#555"/><path d="M12 8v8M8 12h8" stroke="#2b7cd3" stroke-width="1.2"/>'),
+  addanim: STAR("#7cc142", '<circle cx="18.5" cy="18.5" r="4.5" fill="#fff" stroke="#555"/><path d="M18.5 16v5M16 18.5h5" stroke="#3c9b4a" stroke-width="1.5"/>'),
+  animpane: ic('<rect x="3" y="3" width="18" height="18" fill="#fff" stroke="#555"/><rect x="11" y="3" width="10" height="18" fill="#f3f2f1" stroke="#555"/><g stroke="#3c9b4a" stroke-width="1.5"><line x1="13" y1="7" x2="19" y2="7"/><line x1="13" y1="11" x2="19" y2="11"/></g>'),
+  trigger: ic('<path d="M13 2L5 13h6l-2 9 9-12h-6z" fill="#f2b632" stroke="#b7882a" stroke-width=".8"/>'),
+  painter: ic('<rect x="4" y="3" width="13" height="6" rx="1" fill="#f2b632" stroke="#b7882a"/><path d="M17 6h3v5h-8v3" fill="none" stroke="#555" stroke-width="1.3"/><rect x="10.5" y="14" width="3" height="7" fill="#555"/>'),
+  fromstart: ic('<rect x="2.5" y="4" width="19" height="13" fill="#fff" stroke="#555"/><path d="M12 17v3M8 20.5h8" stroke="#555"/><path d="M7 7.5v6M9.5 7.5v6l6-3z" fill="#c43e1c" stroke="#c43e1c" stroke-width="1.2" stroke-linejoin="round"/>'),
+  fromcur: ic('<rect x="2.5" y="4" width="19" height="13" fill="#fff" stroke="#555"/><path d="M12 17v3M8 20.5h8" stroke="#555"/><path d="M9.5 7.5v6l6-3z" fill="#c43e1c"/>'),
+  online: ic('<rect x="2.5" y="4" width="15" height="11" fill="#fff" stroke="#555"/><circle cx="17" cy="16" r="5" fill="#fff" stroke="#2b7cd3"/><path d="M12 16h10M17 11c2.2 2.4 2.2 7.6 0 10M17 11c-2.2 2.4-2.2 7.6 0 10" fill="none" stroke="#2b7cd3" stroke-width=".9"/>'),
+  custom: ic('<rect x="2.5" y="4" width="19" height="13" fill="#fff" stroke="#555"/><g stroke="#c43e1c"><line x1="6" y1="8" x2="18" y2="8"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="6" y1="14" x2="14" y2="14"/></g>'),
+  setup: ic('<rect x="2.5" y="4" width="19" height="13" fill="#fff" stroke="#555"/><circle cx="12" cy="10.5" r="3.6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="2 1.4"/>'),
+  hide: ic(SLIDE + '<line x1="4" y1="20" x2="20" y2="3" stroke="#c43e1c" stroke-width="1.6"/>'),
+  rehearse: ic('<circle cx="12" cy="13" r="8" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M12 8v5l3 2M10 3h4" fill="none" stroke="#555" stroke-width="1.5"/>'),
+  record: ic('<rect x="2.5" y="4" width="19" height="13" fill="#fff" stroke="#555"/><circle cx="12" cy="10.5" r="3.6" fill="#c42b1c"/>'),
+  box: ic('<rect x="5" y="5" width="13" height="13" fill="#fff" stroke="#555"/>'),
+  check: ic('<rect x="5" y="5" width="13" height="13" fill="#fff" stroke="#555"/><path d="M8 11.5l2.5 2.5 5-5" fill="none" stroke="#222" stroke-width="1.6"/>')
+};
+/* the entrance effects: green stars, each with its own sign */
+var EFFECTS = [["None", ic('<path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#fff" stroke="#9a9a9a"/><line x1="4" y1="20" x2="20" y2="4" stroke="#9a9a9a" stroke-width="1.4"/>')],
+               ["Appear", STAR("#7cc142")], ["Fade", STAR("#a9d98a", '<path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9z" fill="#5aa82e"/>')],
+               ["Fly In", STAR("#7cc142", '<path d="M2 20l6-6M2 16l4-4" stroke="#3a7d1f" stroke-width="1.2"/>')],
+               ["Float In", STAR("#7cc142", '<path d="M12 23v-5M10 20l2-2 2 2" fill="none" stroke="#3a7d1f" stroke-width="1.2"/>')],
+               ["Split", STAR("#7cc142", '<line x1="12" y1="2" x2="12" y2="21" stroke="#fff" stroke-width="1.6"/>')],
+               ["Wipe", STAR("#7cc142", '<path d="M3 14h18v8H3z" fill="#f3f2f1" opacity=".75"/>')]];
+
+/* ---- the state of the screen ---------------------------------------------
+   A step draws the screen from `before`, what was there when it began, and
+   then does what it shows: each move of its path may change the state
+   (patch), which is drawn again. Built in order, so each step begins where
+   the one before it ended.
+
+   The presentation is D.slides, the sample's slides in order: lay is the
+   layout (title: Title Slide, tc: Title and Content, two: Two Content), t
+   the title, b the lines of the first box, pic the About picture in the
+   second. The state's slides hold what is typed so far: t, the lines b, the
+   picture, and anim, its Fade. cur is the slide on the screen, toff how far
+   the small slides on the left are scrolled, edit the box with the caret
+   (t, b or r), sel what is picked (pic), show the slide of the slide show
+   (-1: none), fx an effect played once, as it is drawn. */
+function initial() {
+  return { app: "desk", ppstart: false, name: "", lang: "ENG", tab: "Home", ui: "", hot: "", dlg: null,
+           design: "office", preview: "", slides: [], cur: -1, toff: 0, edit: "", sel: "", fx: "",
+           show: -1, showPic: false, exp: null, zip: false, check: false };
+}
+function clone(s) { return JSON.parse(JSON.stringify(s)); }
+function set(props) { return function (s) { Object.keys(props).forEach(function (k) { s[k] = clone(props[k]); }); }; }
+function menu(name, hot) { return function (s) { s.ui = name; s.hot = hot || ""; }; }
+function tab(name) { return function (s) { s.tab = name; s.ui = ""; s.hot = ""; }; }
+function blankSlide(lay) { return { lay: lay, t: "", b: [], pic: false, anim: false }; }
+/* the small slides on the left scroll only as far as needed to show the one on the screen */
+var TN_TOP = 10, TN_STEP = 80, TN_H = 69, PANE_H = 384;
+function keepThumb(s) {
+  var top = TN_TOP + s.cur * TN_STEP;
+  if (top - TN_TOP < s.toff) { s.toff = Math.max(0, top - TN_TOP); }
+  if (top + TN_H + 12 > s.toff + PANE_H) { s.toff = top + TN_H + 12 - PANE_H; }
+}
+/* a click on a small slide: it is the one on the screen now */
+function goSlide(i) { return function (s) { s.cur = i; s.edit = ""; s.sel = ""; keepThumb(s); }; }
+/* New Slide: after the one on the screen; full: with its text, at once */
+function newSlide(lay, full) {
+  return function (s) {
+    var i = s.cur + 1, x = blankSlide(lay);
+    if (full) { x.t = SL[i].t; x.b = SL[i].b.slice(); x.pic = !!SL[i].pic; }
+    s.slides.splice(i, 0, x);
+    s.cur = i; s.edit = ""; s.sel = ""; s.ui = ""; s.hot = "";
+    keepThumb(s);
+  };
+}
+/* a click in a box: the caret goes there, at the end of its text */
+function editAt(key) {
+  return function (s) {
+    var x = s.slides[s.cur];
+    if (key === "b" && !x.b.length) { x.b.push(""); }
+    s.edit = key; s.sel = ""; s.ui = ""; s.hot = "";
+  };
+}
+/* Enter: a new line, with its own bullet on a content slide */
+function newLine(s) { s.slides[s.cur].b.push(""); }
+
+/* ---- drawing ------------------------------------------------------------ */
+/* The designs, as PowerPoint 365 gives them: each layout's boxes in points
+   of the 960 x 540 slide (left, top, width, height), where the text sits in
+   the box (t top, m middle, b bottom), its alignment, size and colour. */
+var DESIGNS = {
+  office: { name: "Office Theme", head: "'Calibri Light', Calibri, Carlito, 'Segoe UI', sans-serif",
+            font: "Calibri, Carlito, 'Segoe UI', sans-serif", lh: 1.1, bullet: "\u2022", bc: "#000", bs: 1, indent: 18, bg: null,
+            headName: "Calibri Light (Headings)", fontName: "Calibri (Body)",
+            lay: { title: { t: [120, 88.4, 720, 188, "b", "center", 60, "#000"], b: [120, 283.6, 720, 130.4, "t", "center", 24, "#000"] },
+                   tc: { t: [66, 28.8, 828, 104.4, "m", "left", 44, "#000"], b: [66, 143.8, 828, 342.6, "t", "left", 28, "#000"] },
+                   two: { t: [66, 28.8, 828, 104.4, "m", "left", 44, "#000"], b: [66, 143.8, 408, 342.6, "t", "left", 28, "#000"],
+                          r: [486, 143.8, 408, 342.6, "t", "left", 28, "#000"] } } },
+  facet: { name: "Facet", head: "'Trebuchet MS', 'Segoe UI', sans-serif", font: "'Trebuchet MS', 'Segoe UI', sans-serif",
+           lh: 1.2, bullet: "tri", bc: "#90C226", bs: 1, indent: 27, bg: D.bg,
+           headName: "Trebuchet MS (Headings)", fontName: "Trebuchet MS (Body)",
+           lay: { title: { t: [118.7, 189.3, 611.6, 129.6, "b", "right", 54, "#90C226"], b: [118.7, 319, 611.6, 86.4, "t", "right", 18, "#7F7F7F"] },
+                  tc: { t: [53.3, 48, 676.9, 104, "t", "left", 36, "#90C226"], b: [53.3, 170.1, 676.9, 305.6, "t", "left", 18, "#404040"] },
+                  two: { t: [53.3, 48, 676.9, 104, "t", "left", 36, "#90C226"], b: [53.3, 170.1, 329.5, 305.6, "t", "left", 18, "#404040"],
+                         r: [400.8, 170.1, 329.5, 305.6, "t", "left", 18, "#404040"] } } }
+};
+/* the designs of the Design tab, in the picture D.designs: Office Theme, Facet, ... */
+var DKEY = D.gallery.map(function (n) { return n.toLowerCase().replace(/ theme$/, "").replace(/ boardroom$/, "b").replace(/ /g, ""); });
+var PROMPT = { t: "Click to add title", sub: "Click to add subtitle", text: "Click to add text" };
+
+function handles() {
+  return [["0", "0"], ["50%", "0"], ["100%", "0"], ["0", "50%"], ["100%", "50%"], ["0", "100%"], ["50%", "100%"], ["100%", "100%"]]
+    .map(function (p) { return '<i class="hd" style="left:' + p[0] + ";top:" + p[1] + '"></i>'; }).join("");
+}
+/* an empty content box: what can go in it, in its middle */
+function contentIcons() {
+  var g = "#8a8a8a";
+  var list = [
+    '<rect x="3" y="5" width="18" height="14" fill="#fff" stroke="' + g + '"/><path d="M3 10h18M3 14.5h18M12 5v14" stroke="' + g + '"/>',
+    '<rect x="4" y="12" width="3.5" height="8" fill="' + g + '"/><rect x="10" y="7" width="3.5" height="13" fill="' + g + '"/><rect x="16" y="4" width="3.5" height="16" fill="' + g + '"/>',
+    '<rect x="8" y="3" width="8" height="5" fill="' + g + '"/><rect x="2.5" y="15" width="8" height="5" fill="' + g + '"/><rect x="13.5" y="15" width="8" height="5" fill="' + g + '"/><path d="M12 8v4M6.5 15v-3h11v3" fill="none" stroke="' + g + '"/>',
+    '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="#fff" stroke="' + g + '"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="' + g + '"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="1" fill="#fff" stroke="' + g + '"/><circle cx="8.5" cy="9" r="2" fill="' + g + '"/><path d="M4 19l6-7 4 4 3-3 4 6z" fill="' + g + '"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="1" fill="#fff" stroke="' + g + '"/><path d="M8 15l3-4 2 3 1.5-2 2.5 3z" fill="' + g + '"/><circle cx="17.5" cy="7.5" r="2.5" fill="#fff" stroke="' + g + '"/>',
+    '<rect x="3" y="6" width="13" height="12" rx="1" fill="#fff" stroke="' + g + '"/><path d="M16 10l5-3v10l-5-3z" fill="' + g + '"/>',
+    '<circle cx="12" cy="12" r="8" fill="none" stroke="' + g + '" stroke-width="1.5"/><circle cx="9.5" cy="10" r="1" fill="' + g + '"/><circle cx="14.5" cy="10" r="1" fill="' + g + '"/><path d="M8.5 14c2 2 5 2 7 0" fill="none" stroke="' + g + '"/>'];
+  return '<span class="cic">' + list.map(function (b) { return '<svg viewBox="0 0 24 24">' + b + "</svg>"; }).join("") + "</span>";
+}
+/* a line's bullet, in the hanging indent: Facet's is Wingdings 3's triangle,
+   drawn here as PowerPoint draws it, from just under the capitals to the line */
+var TRI = '<svg class="tri" viewBox="0 0 10.5 12"><path d="M0 0 10.5 6 0 12z"/></svg>';
+function bullet(dz) {
+  return '<span class="bu" style="width:' + dz.indent + "px;margin-left:" + (-dz.indent) + "px;color:" + dz.bc + ";font-size:" + dz.bs + 'em">' +
+    (dz.bullet === "tri" ? TRI : dz.bullet) + "</span>";
+}
+/* a box of a slide; on the screen's slide (canvas) an empty box says what to
+   click, and the box with the caret is framed. In the small slides and in
+   the slide show an empty box is not drawn, as PowerPoint does. */
+function phHtml(s, x, key, box, dz, how) {
+  var canvas = how === "canvas", edit = canvas && s.edit === key, head = key === "t";
+  var bul = !head && x.lay !== "title", content = key === "r" || (key === "b" && x.lay !== "title");
+  var lines = head ? (x.t ? [x.t] : []) : (key === "b" ? x.b.slice() : []);
+  if (edit && !lines.length) { lines = [""]; }
+  var typed = lines.join("").length > 0;
+  if (!lines.length && !canvas) { return ""; }
+  var css = "left:" + box[0] + "px;top:" + box[1] + "px;width:" + box[2] + "px;height:" + box[3] + "px;font-family:" + (head ? dz.head : dz.font) +
+    ";font-size:" + box[6] + "px;color:" + box[7] + ";text-align:" + box[5] + ";line-height:" + dz.lh +
+    (bul ? ";padding-left:" + (7.2 + dz.indent) + "px" : "");
+  var inner;
+  if (!lines.length) {
+    inner = '<p class="pr">' + (bul ? bullet(dz) : "") + (head ? PROMPT.t : (x.lay === "title" ? PROMPT.sub : PROMPT.text)) + "</p>";
+  } else {
+    inner = lines.map(function (t, n) {
+      var caret = edit && !s.ui && n === lines.length - 1 ? '<span class="caret"></span>' : "";
+      return "<p" + (canvas && !head ? ' id="ln-' + n + '"' : "") + ">" + (bul ? bullet(dz) : "") + '<span class="tx">' + esc(t) + "</span>" + caret + "</p>";
+    }).join("");
+  }
+  var cls = "ph a" + box[4] + (canvas && !typed && !edit ? " empty" : "") + (edit ? " edit" : "");
+  return '<div class="' + cls + '"' + (canvas ? ' id="ph-' + key + '"' : "") + ' style="' + css + '">' + inner +
+    (canvas && content && !typed ? contentIcons() : "") + (edit ? handles() : "") + "</div>";
+}
+/* the About picture, as big as fits in the right box, in its middle */
+function picBox(box) {
+  var w = box[2], h = w * D.about_ratio;
+  if (h > box[3]) { h = box[3]; w = h / D.about_ratio; }
+  return [box[0] + (box[2] - w) / 2, box[1] + (box[3] - h) / 2, w, h];
+}
+function picHtml(s, x, box, how) {
+  var p = picBox(box), canvas = how === "canvas", show = how === "show";
+  var hidden = show && x.anim && !s.showPic, fade = (canvas || show) && s.fx === "fade" && !hidden, sel = canvas && s.sel === "pic";
+  return '<div class="pic' + (sel ? " picked" : "") + (hidden ? " hide" : "") + (fade ? " fadein" : "") + '"' + (canvas ? ' id="pic"' : "") +
+    ' style="left:' + p[0].toFixed(1) + "px;top:" + p[1].toFixed(1) + "px;width:" + p[2].toFixed(1) + "px;height:" + p[3].toFixed(1) + 'px">' +
+    '<img src="' + esc(D.about) + '" alt="">' + (sel ? handles() : "") + "</div>" +
+    (canvas && x.anim && s.tab === "Animations" ? '<span class="anum" id="anum" style="left:' + (p[0] - 30).toFixed(1) + "px;top:" + p[1].toFixed(1) + 'px">1</span>' : "");
+}
+var SCALE = { canvas: .62, thumb: .128, show: 1 };
+function slideHtml(s, i, how) {
+  var x = s.slides[i], dz = DESIGNS[how === "canvas" && s.preview ? s.preview : s.design], lay = dz.lay[x.lay];
+  var html = phHtml(s, x, "t", lay.t, dz, how) + phHtml(s, x, "b", lay.b, dz, how);
+  if (lay.r) { html += x.pic ? picHtml(s, x, lay.r, how) : phHtml(s, x, "r", lay.r, dz, how); }
+  if (how === "canvas") { html += '<span class="free" id="sl-free"></span>'; }
+  var bg = dz.bg ? dz.bg[x.lay === "title" ? "title" : "content"] : "";
+  return '<div class="sl" style="transform:scale(' + SCALE[how] + ")" + (bg ? ";background-image:url(" + esc(bg) + ")" : "") + '">' + html + "</div>";
+}
+
+function controls(xid) {
+  return '<span class="ctl">&#x2014;</span><span class="ctl">&#x25A2;</span><span class="ctl"' + (xid ? ' id="' + xid + '"' : "") + ">&#x2715;</span>";
+}
+function taskbar(s) {
+  function tb(icon, id, on) { return '<span class="tb' + (on ? " on" : "") + '" id="' + id + '">' + icon + "</span>"; }
+  return '<div class="taskbar">' + tb(SVG.start, "tb-start", s.ui === "start") + tb(SVG.search, "tb-search") +
+    tb(SVG.folder, "tb-explorer", s.app === "exp") + tb(SVG.edge, "tb-edge") + tb(SVG.word, "tb-word") + tb(SVG.pp, "tb-pp", s.app === "pp") +
+    '<div class="tray"><span class="lang">' + s.lang + '</span><span class="clock">11:40 AM<br>' + esc(D.date_us) + "</span></div></div>";
+}
+function startMenu() {
+  function app(name, bg, letter, id) {
+    return '<div class="app"' + (id ? ' id="' + id + '"' : "") + '><span class="ai" style="background:' + bg + '">' + letter +
+      "</span><span>" + name + "</span></div>";
+  }
+  return '<div class="startm"><div class="find">' + SVG.search + "<span>Search for apps, settings, and documents</span></div>" +
+    '<h4>Pinned</h4><div class="apps">' +
+    app("Edge", "#1e8cd4", "e") + app("Word", "#185abd", "W") + app("Excel", "#107c41", "X") +
+    app("PowerPoint", "#c43e1c", "P", "sm-pp") + app("File Explorer", "#e0a100", "&#x25A4;") + app("Settings", "#6b7785", "&#x2699;") +
+    app("Notepad", "#2f7fd6", "N") + app("Calculator", "#444", "=") + app("Photos", "#0b6fbf", "&#x25A3;") +
+    app("Paint", "#d1871b", "&#x270E;") + app("Clock", "#3b3f45", "&#x25F7;") + app("Store", "#2e6fd4", "&#x25A6;") +
+    "</div></div>";
+}
+function ppTitle(s) {
+  return '<div class="pp-title"><span class="auto">AutoSave <span class="sw"></span> Off</span><span class="qa">' + SVG.save + SVG.undo + SVG.present +
+    '</span><span class="name" id="pp-name">' + (s.name ? esc(s.name) + " - PowerPoint" : "PowerPoint") + '</span><span class="find">' + SVG.search +
+    '<span>Search (Alt+Q)</span></span><span class="sp"></span>' + controls("pp-x") + "</div>";
+}
+var TABS = ["Home", "Insert", "Draw", "Design", "Transitions", "Animations", "Slide Show", "Review", "View", "Help"];
+function ppTabs(s) {
+  return '<div class="pp-tabs"><span id="tab-file">File</span>' + TABS.map(function (t) {
+    return '<span id="tab-' + t.toLowerCase().replace(/ /g, "") + '"' + (t === s.tab ? ' class="on"' : "") + ">" + t + "</span>";
+  }).join("") + "</div>";
+}
+/* the Ribbon: big buttons (an icon over its name) in groups */
+function big(icon, label, id, hot, dd) {
+  return '<span class="bb' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + (ICON[icon] || "") +
+    "<span>" + label + (dd ? " &#x25BE;" : "") + "</span></span>";
+}
+function small(icon, label, id) {
+  return '<span class="sb"' + (id ? ' id="' + id + '"' : "") + ">" + (ICON[icon] || "") + "<span>" + label + "</span></span>";
+}
+function grp(name, inner, w) { return '<div class="grp"' + (w ? ' style="width:' + w + 'px"' : "") + '><div class="gin">' + inner + '</div><span class="gl">' + name + "</span></div>"; }
+function b(inner) { return '<span class="b">' + inner + "</span>"; }
+function homeRibbon(s) {
+  var x = s.slides[s.cur], dz = DESIGNS[s.design], box = null;
+  if (x && s.edit) { box = dz.lay[x.lay][s.edit]; }
+  var fontName = box ? (s.edit === "t" ? dz.headName : dz.fontName) : "", size = box ? box[6] : "";
+  var slides = '<div class="grp"><div class="gin"><span class="nsb' + (s.ui === "layouts" ? " hot" : "") + '"><span class="top" id="rb-ns">' + ICON.newslide +
+    '</span><span class="dd" id="rb-ns-dd">New<br>Slide &#x25BE;</span></span><span class="stack">' + small("layout", "Layout &#x25BE;", "rb-layout") +
+    small("reset", "Reset") + small("section", "Section &#x25BE;") + '</span></div><span class="gl">Slides</span></div>';
+  var font = '<div class="grp" style="width:206px"><div class="row"><span class="box" style="width:132px"><span class="v">' + fontName +
+    '</span><span class="dd">&#x25BC;</span></span><span class="box" style="width:46px"><span class="v">' + size + '</span><span class="dd">&#x25BC;</span></span></div>' +
+    '<div class="row">' + b("<b>B</b>") + b('<i style="font-family:Georgia,serif">I</i>') + b("<u>U</u>") + b("<s>S</s>") + '<span class="bsep"></span>' +
+    b('<span style="font-weight:600;border-bottom:3px solid #e00;line-height:1">A</span>') + b("Aa") + '</div><span class="gl">Font</span></div>';
+  var para = '<div class="grp" style="width:150px"><div class="row">' + b("&#x2022;&#x2261;") + b("1&#x2261;") + '<span class="bsep"></span>' + b("&#x21E4;") +
+    b("&#x21E5;") + '</div><div class="row">' + b("&#x2261;") + b("&#x2263;") + b("&#x2262;") + b("&#x2630;") + '</div><span class="gl">Paragraph</span></div>';
+  return '<div class="pp-rb"><div class="grp"><span class="paste">' + SVG.paste + "<span>Paste</span></span>" + '<span class="gl">Clipboard</span></div>' +
+    slides + font + para + grp("Drawing", big("shapes", "Shapes", "", false, true) + big("arrange", "Arrange", "", false, true) +
+    big("qstyles", "Quick Styles", "", false, true)) + grp("Editing", '<span class="stack">' + small("find", "Find") + small("replace", "Replace &#x25BE;") +
+    small("select", "Select &#x25BE;") + "</span>") + "</div>";
+}
+function insertRibbon(s) {
+  return '<div class="pp-rb">' + grp("Slides", big("newslide", "New Slide", "", false, true)) + grp("Tables", big("table", "Table", "", false, true)) +
+    grp("Images", big("picture", "Pictures", "rb-pictures", s.ui === "pictures", true) + big("screenshot", "Screenshot", "", false, true) +
+        big("album", "Photo Album", "", false, true)) +
+    grp("Illustrations", big("shapes", "Shapes", "", false, true) + big("icons", "Icons") + big("models", "3D Models", "", false, true) +
+        big("smartart", "SmartArt") + big("chart", "Chart")) +
+    grp("Text", big("textbox", "Text Box") + big("hf", "Header &amp; Footer") + big("wordart", "WordArt", "", false, true)) +
+    grp("Media", big("video", "Video", "", false, true) + big("audio", "Audio", "", false, true)) + "</div>";
+}
+/* the designs' picture: one design 128 x 72, drawn at 64 x 36 */
+function designTile(n, id, cls, tip, filter) {
+  return '<span class="dt' + (cls ? " " + cls : "") + '"' + (id ? ' id="' + id + '"' : "") + ' style="background-image:url(' + esc(D.designs) +
+    ");background-position:" + (-64 * n) + "px 0" + (filter ? ";filter:" + filter : "") + '">' + (tip ? '<span class="dtip">' + esc(tip) + "</span>" : "") + "</span>";
+}
+function designRibbon(s) {
+  var cur = DKEY.indexOf(s.design);
+  var tiles = designTile(cur, "ds-0", "cur") + D.gallery.map(function (name, n) {
+    var hot = s.hot === DKEY[n];
+    return designTile(n, "ds-" + DKEY[n], hot ? "hot" : "", hot ? name : "");
+  }).join("");
+  var variants = (s.design === "facet" ? ["none", "hue-rotate(110deg)", "hue-rotate(-80deg)", "grayscale(1)"]
+                                       : ["none", "hue-rotate(160deg)", "invert(.9) hue-rotate(180deg)", "grayscale(1)"])
+    .map(function (f) { return designTile(cur, "", "", "", f); }).join("");
+  return '<div class="pp-rb"><div class="grp"><div class="gin"><div class="dgal">' + tiles + '</div><span class="dsc"><i>&#x25B4;</i><i>&#x25BE;</i><i>&#x2261;</i></span>' +
+    '</div><span class="gl">Themes</span></div><div class="grp"><div class="gin"><div class="dgal">' + variants +
+    '</div><span class="dsc"><i>&#x25B4;</i><i>&#x25BE;</i><i>&#x2261;</i></span></div><span class="gl">Variants</span></div>' +
+    grp("Customize", big("slidesize", "Slide Size", "", false, true) + big("formatbg", "Format Background")) + "</div>";
+}
+function animRibbon(s) {
+  var x = s.slides[s.cur], can = s.sel === "pic", has = can && x && x.anim;
+  var gallery = EFFECTS.map(function (e) {
+    var id = e[0] === "Fade" ? "an-fade" : "", on = has ? e[0] === "Fade" : can && e[0] === "None";
+    return '<span class="ae' + (on ? " on" : "") + (can ? "" : " off") + '"' + (id ? ' id="' + id + '"' : "") + ">" + e[1] + "<span>" + e[0] + "</span></span>";
+  }).join("");
+  return '<div class="pp-rb">' + grp("Preview", big("preview", "Preview", "an-preview")) +
+    '<div class="grp"><div class="gin"><div class="ag">' + gallery + '</div><span class="dsc"><i>&#x25B4;</i><i>&#x25BE;</i><i>&#x2261;</i></span>' +
+    big("effopt", "Effect Options", "", false, true) + '</div><span class="gl">Animation</span></div>' +
+    grp("Advanced Animation", big("addanim", "Add Animation", "", false, true) + '<span class="stack">' + small("animpane", "Animation Pane") +
+        small("trigger", "Trigger &#x25BE;") + small("painter", "Animation Painter") + "</span>") +
+    grp("Timing", '<span class="stack sp"><span>Start: &nbsp;On Click</span><span>Duration: 00.50</span><span>Delay: &nbsp;00.00</span></span>') + "</div>";
+}
+function showRibbon(s) {
+  return '<div class="pp-rb">' + grp("Start Slide Show", big("fromstart", "From Beginning", "ss-begin") + big("fromcur", "From Current Slide") +
+    big("online", "Present Online", "", false, true) + big("custom", "Custom Slide Show", "", false, true)) +
+    grp("Set Up", big("setup", "Set Up Slide Show") + big("hide", "Hide Slide") + big("rehearse", "Rehearse Timings") + big("record", "Record", "", false, true) +
+        '<span class="stack">' + small("check", "Play Narrations") + small("check", "Use Timings") + small("check", "Show Media Controls") + "</span>") +
+    grp("Monitors", '<span class="stack sp"><span>Monitor: Automatic</span><span>Use Presenter View</span></span>') + "</div>";
+}
+function ribbon(s) {
+  if (s.tab === "Insert") { return insertRibbon(s); }
+  if (s.tab === "Design") { return designRibbon(s); }
+  if (s.tab === "Animations") { return animRibbon(s); }
+  if (s.tab === "Slide Show") { return showRibbon(s); }
+  return homeRibbon(s);
+}
+/* the small slides on the left, scrolled by toff */
+function thumbs(s) {
+  return '<div class="tpane" id="tpane"><div class="tlist" style="transform:translateY(' + (-s.toff) + 'px)">' + s.slides.map(function (x, i) {
+    return '<div class="tn' + (i === s.cur ? " on" : "") + '" id="tn-' + i + '" style="top:' + (TN_TOP + i * TN_STEP) + 'px"><span class="no">' + (i + 1) +
+      "</span>" + (x.anim ? '<span class="star">' + SVG.star + "</span>" : "") + '<div class="tb3">' + slideHtml(s, i, "thumb") + "</div></div>";
+  }).join("") + "</div></div>";
+}
+function ppWindow(s) {
+  if (s.ppstart) {
+    return '<div class="win max">' + ppTitle({ name: "" }) +
+      '<div class="ws"><div class="ws-side"><div class="t">PowerPoint</div><div class="i on">Home</div><div class="i">New</div>' +
+      '<div class="i">Open</div></div><div class="ws-main"><h2>Good morning</h2><div class="tiles">' +
+      '<div class="tile" id="ps-blank"><div class="pg"></div>Blank Presentation</div>' +
+      '<div class="tile"><div class="pg tour"></div>Take a tour</div></div></div></div></div>';
+  }
+  var n = s.slides.length;
+  return '<div class="win max">' + ppTitle(s) + ppTabs(s) + ribbon(s) + '<div class="pp-main">' + thumbs(s) +
+    '<div class="cv" id="cv"><div class="cva">' + (s.cur > -1 ? '<div class="frame" id="cv-frame">' + slideHtml(s, s.cur, "canvas") + "</div>" : "") +
+    '</div><div class="notes">Click to add notes</div></div></div>' +
+    '<div class="pp-status"><span>Slide ' + (s.cur + 1) + " of " + n + "</span><span>English (United States)</span><span>Accessibility: Good to go</span>" +
+    '<span class="r"><span>Notes</span><span>Comments</span><span>&#x25A3; &#x2637; &#x25AD;</span><span>46%</span></span></div></div>';
+}
+
+/* menus and windows, placed after drawing */
+function mi(text, id, hot, right, icon) {
+  return '<div class="mi' + (hot ? " hot" : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + (icon !== undefined ? '<span class="g">' + icon + "</span>" : "") +
+    "<span>" + text + "</span>" + (right ? '<span class="r">' + right + "</span>" : "") + "</div>";
+}
+/* New Slide's layouts, each drawn in the presentation's design: the boxes
+   of the three the steps use are the design's own, as on the slide */
+var LAYOUTS = [["title", "Title Slide"], ["tc", "Title and Content"], ["sec", "Section Header"], ["two", "Two Content"], ["cmp", "Comparison"],
+               ["only", "Title Only"], ["blank", "Blank"], ["cwc", "Content with Caption"], ["pwc", "Picture with Caption"]];
+var OTHER = { sec: [[10, 30, 70, 26], [10, 60, 70, 12]], cmp: [[7, 5, 75, 17], [7, 26, 36, 8], [46, 26, 36, 8], [7, 36, 36, 52], [46, 36, 36, 52]],
+              only: [[7, 5, 75, 17]], blank: [], cwc: [[7, 8, 30, 16], [44, 8, 42, 80], [7, 27, 30, 60]], pwc: [[7, 8, 30, 16], [44, 8, 42, 80], [7, 27, 30, 60]] };
+function layoutsMenu(s) {
+  var dz = DESIGNS[s.design];
+  var tiles = LAYOUTS.map(function (l) {
+    var boxes = dz.lay[l[0]] ? ["t", "b", "r"].filter(function (k) { return dz.lay[l[0]][k]; }).map(function (k) {
+      var bx = dz.lay[l[0]][k];
+      return [bx[0] / 9.6, bx[1] / 5.4, bx[2] / 9.6, bx[3] / 5.4];
+    }) : OTHER[l[0]];
+    var bg = dz.bg ? dz.bg[l[0] === "title" || l[0] === "sec" ? "title" : "content"] : "";
+    return '<div class="lt' + (s.hot === l[0] ? " hot" : "") + '" id="ly-' + l[0] + '"><span class="lp"' + (bg ? ' style="background-image:url(' + esc(bg) + ')"' : "") + ">" +
+      boxes.map(function (q) { return '<i style="left:' + q[0].toFixed(1) + "%;top:" + q[1].toFixed(1) + "%;width:" + q[2].toFixed(1) + "%;height:" + q[3].toFixed(1) + '%"></i>'; }).join("") +
+      "</span><span>" + l[1] + "</span></div>";
+  }).join("");
+  return '<div class="menu" data-at="#rb-ns-dd" style="width:340px"><div class="mh">' + esc(dz.name) + '</div><div class="lgal">' + tiles + "</div>" +
+    '<div class="msep"></div>' + mi("Duplicate Selected Slides") + mi("Slides from Outline...") + mi("Reuse Slides...") + "</div>";
+}
+function picturesMenu() {
+  return '<div class="menu" data-at="#rb-pictures" style="width:200px"><div class="mh">Insert Picture From</div>' +
+    mi("This Device...", "pm-device") + mi("Stock Images...") + mi("Online Pictures...") + "</div>";
+}
+/* Windows' Save As, and Insert Picture with Pictures and its Screenshots,
+   where Win+Shift+S saved the About picture for the report */
+function fileDlg(s, kind) {
+  var d = s.dlg, pic = kind === "pic";
+  var nav = [["Desktop", SVG.pc], ["Downloads", SVG.folder], ["Documents", SVG.folder], ["Pictures", SVG.folder], ["This PC", SVG.pc]]
+    .map(function (n) { return "<div" + (n[0] === (pic ? "Pictures" : "Documents") ? ' class="on"' : "") + ">" + n[1] + "<span>" + n[0] + "</span></div>"; }).join("");
+  var list = !pic ? '<div class="hd2"><span>Name</span><span>Date modified</span></div><div class="none">No items match your search.</div>'
+    : d.folder ? '<div class="file' + (d.name ? " on" : "") + '" id="ip-file"><img src="' + esc(D.about) + '" alt=""><span>' + esc(D.shot) + "</span></div>"
+    : ["Camera Roll", "Saved Pictures", "Screenshots"].map(function (f) {
+        return '<div class="file folder"' + (f === "Screenshots" ? ' id="ip-shots"' : "") + ">" + SVG.folder + "<span>" + f + "</span></div>";
+      }).join("");
+  return '<div class="dlg" id="dlg"><div class="dlg-t">' + SVG.pp.replace("<svg", '<svg width="16" height="16"') +
+    "&nbsp; " + (pic ? "Insert Picture" : "Save As") + '<span class="sp"></span><span class="ctl">&#x2715;</span></div>' +
+    '<div class="dlg-bar"><span>&#x2190;</span><span>&#x2192;</span><span>&#x2191;</span><span class="addr">This PC &#x203A; ' +
+    (pic ? "Pictures" + (d.folder ? " &#x203A; " + esc(d.folder) : "") : "Documents &#x203A; " + esc(D.folder)) +
+    '</span><span class="srch">Search</span></div>' +
+    '<div class="dlg-main"><div class="dlg-nav">' + nav + '</div><div class="dlg-list' + (pic ? " grid" : "") + '">' + list + "</div></div>" +
+    '<div class="dlg-f"><div class="fld"><label>File name:</label><span class="in' + (s.hot === "name" ? " hot" : "") + '" id="dlg-name"><span class="val">' +
+    esc(d.name) + "</span>" + (s.hot === "name" ? '<span class="caret"></span>' : "") + "</span></div>" +
+    '<div class="fld"><label>' + (pic ? "" : "Save as type:") + '</label><span class="in sel"><span>' +
+    (pic ? "All Pictures" : "PowerPoint Presentation (*.pptx)") + "</span><span>&#x25BC;</span></span></div>" +
+    '<div class="dlg-b"><span>Tools &#x25BE;</span><span class="main" id="dlg-save">' + (pic ? "Insert" : "Save") + "</span><span>Cancel</span></div></div></div>";
+}
+function showHtml(s) {
+  return '<div class="show" id="show">' + slideHtml(s, s.show, "show") + '<span id="show-hit"></span></div>';
+}
+
+/* File Explorer: it opens on Home; in Documents is the Report folder of the homework */
+var NAV = [["Home", SVG.home], ["Gallery", SVG.gal], null, ["Desktop", SVG.dsk], ["Downloads", SVG.dls], ["Documents", SVG.docs],
+           ["Pictures", SVG.pics], ["Music", SVG.music], ["Videos", SVG.vids], null, ["This PC", SVG.pc]];
+function explorer(s) {
+  var e = s.exp, here = e.path[e.path.length - 1], items;
+  if (here === "Home") {
+    items = ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Videos"].map(function (n) { return { id: "", name: n, icon: SVG.folder }; });
+  } else if (e.path.length > 1) {
+    items = D.files.map(function (f) { var x = f.split(".").pop(); return { id: "it-" + x, name: f, icon: FILE_ICON[x] }; });
+  } else {
+    items = [{ id: "it-report", key: "report", name: D.folder, icon: SVG.folder }]
+      .concat(s.zip ? [{ id: "it-zip", key: "zip", name: D.zip, icon: SVG.rar }] : []);
+  }
+  var sel = items.filter(function (it) { return it.key && it.key === e.sel; }).length;
+  var crumbs = e.path.map(function (p) { return '<span class="chev">&#x203A;</span><span class="crumb">' + esc(p) + "</span>"; }).join("");
+  var nav = NAV.map(function (n) {
+    return n ? '<div class="nv' + (n[0] === (here === "Home" ? "Home" : "Documents") ? " on" : "") + '" id="nv-' + n[0].toLowerCase().replace(/ /g, "") + '">' +
+      n[1] + "<span>" + n[0] + "</span></div>" : '<div class="nvsep"></div>';
+  }).join("");
+  var tiles = items.map(function (it) {
+    return '<div class="it' + (it.key && it.key === e.sel ? " sel" : "") + '"' + (it.id ? ' id="' + it.id + '"' : "") + '><span class="ic">' + it.icon +
+      '</span><span class="nm">' + esc(it.name) + "</span></div>";
+  }).join("");
+  return '<div class="win max" id="ex"><div class="titlebar"><div class="tab">' + (here === "Home" ? SVG.home : SVG.folder) + "<span>" + esc(here) +
+    '</span><span class="x">&#x2715;</span></div><span class="plus">+</span><span class="sp"></span>' + controls() + "</div>" +
+    '<div class="ex-tool"><span class="nb">&#x2190;</span><span class="nb off">&#x2192;</span><span class="nb" id="nb-up">&#x2191;</span>' +
+    '<span class="nb">&#x27F3;</span><div class="addr">' + crumbs + '</div><div class="ex-srch">' + SVG.search + "<span>Search " + esc(here) + "</span></div></div>" +
+    '<div class="cmdbar"><span class="cmd">' + SVG.plus + '<span>New</span></span><span class="vsep"></span><span class="cmd">' + SVG.cut +
+    '</span><span class="cmd">' + SVG.copy + '</span><span class="cmd">' + SVG.pasteS + '</span><span class="cmd">' + SVG.rename + '</span><span class="cmd">' +
+    SVG.share + '</span><span class="cmd">' + SVG.trash + '</span><span class="vsep"></span><span class="cmd">' + SVG.sort +
+    '<span>Sort</span></span><span class="cmd">' + SVG.view + '<span>View</span></span><span class="cmd">&#x22EF;</span></div>' +
+    '<div class="ex-main"><div class="exnav">' + nav + '</div><div class="items">' + tiles + "</div></div>" +
+    '<div class="status"><span>' + items.length + (items.length === 1 ? " item" : " items") + "</span><span>" +
+    (sel ? sel + (sel === 1 ? " item selected" : " items selected") : "") + "</span></div></div>";
+}
+/* a right-click on the folder, and WinRAR's own part of it */
+function folderMenu(s) {
+  var icons = '<div class="micons"><span>' + SVG.cut + "</span><span>" + SVG.copy + "</span><span>" + SVG.rename + "</span><span>" +
+    SVG.share + "</span><span>" + SVG.trash + "</span></div>";
+  var html = '<div class="menu w11" data-at="#it-report" data-mouse="1">' + icons + mi("Open in new tab", "", false, "", "") +
+    mi("Open in new window", "", false, "", "") + mi("Pin to Quick access", "", false, "", "") + mi("Pin to Start", "", false, "", "") +
+    mi("WinRAR", "m-winrar", s.hot === "winrar", "&#x203A;", SVG.rar) + mi("Compress to...", "", false, "&#x203A;", "") +
+    mi("Copy as path", "", false, "Ctrl+Shift+C", "") + mi("Properties", "", false, "Alt+Enter", "") + '<div class="msep"></div>' +
+    mi("Show more options", "m-more", false, "", "") + "</div>";
+  if (s.ui === "fmenu-rar") {
+    html += '<div class="menu w11" data-sub="#m-winrar">' + mi("Add to archive...", "m-add", false, "", SVG.rar) +
+      mi("Add to &quot;" + esc(D.folder) + ".rar&quot;", "", false, "", SVG.rar) + mi("Compress and email...", "", false, "", SVG.rar) +
+      mi("Compress to &quot;" + esc(D.folder) + ".rar&quot; and email", "", false, "", SVG.rar) + "</div>";
+  }
+  return html;
+}
+/* WinRAR's window: ZIP makes the name end in .zip */
+function rarDlg(s) {
+  var zip = s.dlg.fmt === "zip";
+  function rd(label, id, on) { return '<span class="rrd"' + (id ? ' id="' + id + '"' : "") + "><i" + (on ? ' class="on"' : "") + "></i>" + label + "</span>"; }
+  function ck(label, off) { return '<span class="rrd ck' + (off ? " off" : "") + '"><i></i>' + label + "</span>"; }
+  function sel(v, w) { return '<span class="rin sel"' + (w ? ' style="flex:none;width:' + w + 'px"' : "") + "><span>" + v + "</span><span>&#x25BC;</span></span>"; }
+  return '<div class="rar" id="rar"><div class="rt">' + SVG.rar + '<span>Archive name and parameters</span><span class="sp"></span><span class="ctl">&#x2715;</span></div>' +
+    '<div class="rtabs"><span class="on">General</span><span>Advanced</span><span>Options</span><span>Files</span><span>Backup</span><span>Time</span><span>Comment</span></div>' +
+    '<div class="rbody"><div class="rl">Archive name</div><div class="rrow"><span class="rin' + (zip ? " hot" : "") + '" id="rr-name">' +
+    esc(D.folder + (zip ? ".zip" : ".rar")) + '</span><span class="rbtn">Browse...</span></div>' +
+    '<div class="rrow"><span class="rbtn">Default Profile</span><span class="rbtn">Profiles...</span></div>' +
+    '<div class="rcols"><div class="rcol"><div class="rgrp"><b>Archive format</b>' + rd("RAR", "rr-rar", !zip) + rd("RAR4", "", false) + rd("ZIP", "rr-zip", zip) + "</div>" +
+    '<div class="rl">Compression method</div>' + sel("Normal") + '<div class="rl">Dictionary size</div>' + sel(zip ? "32 KB" : "32 MB") +
+    '<div class="rl">Split to volumes, size</div><div class="rrow">' + sel("") + sel("MB", 64) + "</div></div>" +
+    '<div class="rcol"><div class="rl">Update mode</div>' + sel("Add and replace files") + '<div class="rgrp"><b>Archiving options</b>' +
+    ck("Delete files after archiving") + ck("Create SFX archive") + ck("Create solid archive", zip) + ck("Add recovery record", zip) + ck("Test archived files") +
+    ck("Lock archive", zip) + '</div><span class="rbtn" style="align-self:flex-start">Set password...</span></div></div></div>' +
+    '<div class="rfoot"><span class="main" id="rr-ok">OK</span><span>Cancel</span><span>Help</span></div></div>';
+}
+function checkPanel() {
+  return '<div class="panel" id="check"><h3>پێش ناردن بیپشکنە</h3><table><tr><th></th><th>چی</th><th>نمرە</th></tr>' +
+    D.check.map(function (r) { return '<tr><td class="ok">&#x2713;</td><td>' + ltr(r[0]) + '</td><td class="m">' + r[1] + "</td></tr>"; }).join("") +
+    '<tr class="sum"><td></td><td><b>کۆی گشتی (PowerPoint)</b></td><td class="m">' + D.check_total + "</td></tr>" +
+    '<tr><td class="ok">&#x2713;</td><td>' + ltr(D.zip_line) + '</td><td class="m"></td></tr>' +
+    '<tr class="sum"><td></td><td><b>' + ltr(D.total_line) + '</b></td><td class="m">' + D.report_total + "</td></tr></table></div>";
+}
+function screenHtml(s) {
+  var inner = "";
+  if (s.app === "pp") {
+    inner = ppWindow(s);
+    if (s.ui === "saveas") { inner += fileDlg(s, "save"); }
+    if (s.ui === "picfile") { inner += fileDlg(s, "pic"); }
+    if (s.ui === "layouts") { inner += layoutsMenu(s); }
+    if (s.ui === "pictures") { inner += picturesMenu(); }
+    if (s.show > -1) { inner += showHtml(s); }
+  }
+  if (s.app === "exp") {
+    inner = explorer(s);
+    if (s.ui === "fmenu" || s.ui === "fmenu-rar") { inner += folderMenu(s); }
+    if (s.ui === "rar") { inner += rarDlg(s); }
+    if (s.check) { inner += checkPanel(); }
+  }
+  return '<div class="desk">' + inner + (s.ui === "start" ? startMenu() : "") + taskbar(s) + "</div>";
+}
+
+/* ---- the steps -----------------------------------------------------------
+   say: what to do; path: what the mouse and the keys do - at and act (a
+   click, dbl, a double-click, rclick, a right-click, or hover), key, type
+   (a box's text: t the title, b with n a line of the first box, dlg a
+   window's box, with text, typed letter by letter) and patch (what the
+   screen does then); mark: what is ringed at the end; pre: what is on the
+   screen already as the step begins, as the last step's check is. */
+var CUR = initial();
+function step(say, path, more) {
+  if (more && more.pre) { more.pre(CUR); }
+  var st = Object.assign({ say: say, path: path || [], before: clone(CUR) }, more || {});
+  st.path.forEach(function (p) {
+    if (p.type !== undefined) { typed(CUR, p); }
+    if (p.patch) { p.patch(CUR); }
+  });
+  CUR.fx = "";
+  return st;
+}
+function typed(s, p) {
+  if (p.type === "dlg") { s.dlg.name = p.text; }
+  else if (p.type === "t") { s.slides[s.cur].t = SL[s.cur].t; }
+  else { s.slides[s.cur].b[p.n] = SL[s.cur].b[p.n]; }
+}
+function T() { return { type: "t" }; }
+function B(n) { return { type: "b", n: n }; }
+function click(sel, patch) { return { at: sel, act: "click", patch: patch }; }
+function rclick(sel, patch) { return { at: sel, act: "rclick", patch: patch }; }
+function dbl(sel, patch) { return { at: sel, act: "dbl", patch: patch }; }
+function hover(sel, patch) { return { at: sel, act: "hover", patch: patch }; }
+function key(keys, patch) { return { key: keys, patch: patch }; }
+
+/* Enter, then the next line: from line `from` to line `to` of the first box */
+function lines(from, to) {
+  var out = [];
+  for (var n = from; n <= to; n++) { out.push(key(["Enter"], newLine), B(n)); }
+  return out;
+}
+var PIC_SLIDE = 0;
+SL.forEach(function (x, i) { if (x.pic) { PIC_SLIDE = i; } });
+var NTH = ["یەکەم", "دووەم", "سێیەم", "چوارەم", "پێنجەم", "شەشەم", "حەوتەم"];
+
+var SCENES = [];
+SCENES.push({ name: "کردنەوە و پاشەکەوتکردن", part: "وانەی 7، بەشی 1",
+  learn: "پرۆگرامی PowerPoint دەکەیتەوە، و پێش هەموو شتێک پێشکەشکردنەکە بە ناوی Report لە فۆڵدەری Report پاشەکەوت دەکەیت، هەمان فۆڵدەری ڕاپۆرتەکەت.",
+  steps: [
+    step("کلیک لە دوگمەی Start بکە، لە خوارەوەی شاشە.", [click("#tb-start", menu("start"))]),
+    step("لە بەشی Pinned، کلیک لە PowerPoint بکە.", [click("#sm-pp", set({ ui: "", app: "pp", ppstart: true }))]),
+    step("پرۆگرامی PowerPoint کرایەوە. کلیک لە Blank Presentation بکە.",
+         [click("#ps-blank", function (s) { s.ppstart = false; s.name = "Presentation1"; s.slides = [blankSlide("title")]; s.cur = 0; })]),
+    step("یەکەم سلاید ئامادەیە: سلایدی سەردێڕ. پێش هەر شتێک پاشەکەوتی بکە: کلیلی {Ctrl+S} دابگرە.",
+         [key(["Ctrl", "S"], set({ ui: "saveas", dlg: { name: "Presentation1" } }))]),
+    step("لە خانەی File name، {Report} بنووسە. شوێنەکەی فۆڵدەری {Report} ـە، هەمان فۆڵدەری ڕاپۆرتەکەت.",
+         [click("#dlg-name", function (s) { s.dlg.name = ""; s.hot = "name"; }), { type: "dlg", text: "Report" }]),
+    step("کلیک لە Save بکە. لەمەودوا {Ctrl+S} بە بێدەنگی پاشەکەوتی دەکات.",
+         [click("#dlg-save", set({ ui: "", hot: "", name: "Report", dlg: null }))], { mark: "#pp-name" })
+  ] });
+SCENES.push({ name: "سلایدی سەردێڕ", part: "وانەی 7، بەشی 1",
+  learn: "یەکەم سلاید سلایدی سەردێڕە: ناونیشانی ڕاپۆرتەکەت، ناوی خۆت و ئیمەیلی زانکۆکەت. ناو و ئیمەیل لەسەر سلایدێک نمرەیان هەیە.",
+  steps: [
+    step("کلیک لە {Click to add title} بکە، و ناونیشانی ڕاپۆرتەکەت بنووسە، هەمان ناونیشانی سەر بەرگەکە.", [click("#ph-t", editAt("t")), T()]),
+    step("کلیک لە {Click to add subtitle} بکە و ناوی خۆت بنووسە.", [click("#ph-b", editAt("b")), B(0)]),
+    step("کلیلی {Enter} دابگرە و ئیمەیلی زانکۆکەت بنووسە. ناو و ئیمەیلی خۆت بنووسە، نەک هی نموونەکە.", lines(1, 1)),
+    step("کلیک لە بۆشاییەکی سلایدەکە بکە، لە دەرەوەی سندوقەکان. سلایدی یەکەم تەواو بوو.",
+         [click("#sl-free", set({ edit: "" }))], { mark: "#tn-0 .tb3" })
+  ] });
+SCENES.push({ name: "دیزاین", part: "وانەی 7، بەشی 2",
+  learn: "لە تابی Design دیزاینێک هەڵدەبژێریت: هەموو سلایدەکان وەریدەگرن، ئەوانەی ئێستا و ئەوانەی دواتر زیادیان دەکەیت. دیزاینە سپییەکەی Office Theme نمرەی نییە.",
+  steps: [
+    step("کلیک لە تابی Design بکە، لە سەرەوە.", [click("#tab-design", tab("Design"))]),
+    step("ماوس بخەرە سەر دیزاینێک، بێ کلیک: ناوەکەی دەردەکەوێت، و سلایدەکە بەو دیزاینە پیشان دەدرێت.",
+         [hover("#ds-facet", set({ hot: "facet", preview: "facet" }))], { mark: "#cv-frame" }),
+    step("کلیک لە Facet بکە، یان دیزاینێکی تر کە حەزت لێیە. ڕەنگ و فۆنتی هەموو سلایدەکان دەگۆڕێن.",
+         [click("#ds-facet", set({ design: "facet", preview: "", hot: "" }))], { mark: "#tn-0 .tb3" })
+  ] });
+SCENES.push({ name: "سلایدی نوێ: سەردێڕ و خاڵ", part: "وانەی 7، بەشی 1",
+  learn: "بە New Slide سلایدێکی نوێ زیاد دەکەیت و شێوەکەی هەڵدەبژێریت: Title and Content بۆ سەردێڕێک و چەند خاڵێک. کەم وشە بنووسە: سلاید بۆ دەقی درێژ نییە.",
+  steps: [
+    step("کلیک لە تابی Home بکە، پاشان کلیک لە تیری ژێر New Slide بکە.", [click("#tab-home", tab("Home")), click("#rb-ns-dd", menu("layouts"))]),
+    step("لیستی شێوەکان کرایەوە، بە دیزاینەکەی تۆ. کلیک لە Title and Content بکە.",
+         [hover("#ly-tc", menu("layouts", "tc")), click("#ly-tc", newSlide("tc"))]),
+    step("کلیک لە {Click to add title} بکە، و سەردێڕی سلایدەکە بنووسە.", [click("#ph-t", editAt("t")), T()]),
+    step("کلیک لە {Click to add text} بکە، و یەکەم خاڵ بنووسە.", [click("#ph-b", editAt("b")), B(0)]),
+    step("کلیلی {Enter} دابگرە: خاڵێکی نوێ دەست پێدەکات. بەم شێوەیە خاڵەکانی تر بنووسە، هەر یەکەیان لە دێڕێکدا.",
+         lines(1, SL[1].b.length - 1))
+  ] });
+SCENES.push({ name: "وێنەی پەڕەی About", part: "وانەی 7، بەشی 3",
+  learn: "سلایدێکی Two Content زیاد دەکەیت: تایبەتمەندییەکانی لاپتۆپەکەت لە لای چەپ، و وێنەی پەڕەی About لە لای ڕاست. هەمان وێنەیە کە لە ڕاپۆرتەکەتدا هەیە.",
+  steps: [
+    step("دووبارە کلیک لە تیری ژێر New Slide بکە، و Two Content هەڵبژێرە.",
+         [click("#rb-ns-dd", menu("layouts")), hover("#ly-two", menu("layouts", "two")), click("#ly-two", newSlide("two"))]),
+    step("کلیک لە {Click to add title} بکە، و سەردێڕەکە بنووسە.", [click("#ph-t", editAt("t")), T()]),
+    step("لە سندوقی لای چەپ تایبەتمەندییەکانی لاپتۆپەکەت بنووسە، وەک خشتەکەی ناو ڕاپۆرتەکەت، هەر یەکەیان لە دێڕێکدا.",
+         [click("#ph-b", editAt("b")), B(0)].concat(lines(1, SL[PIC_SLIDE].b.length - 1))),
+    step("کلیک لە ناو سندوقە بەتاڵەکەی لای ڕاست بکە: وێنەکە دەچێتە ناو ئەو سندوقەی کلیکت تێدا کردووە.", [click("#ph-r", editAt("r"))]),
+    step("لە تابی Insert، کلیک لە Pictures بکە و This Device هەڵبژێرە.",
+         [click("#tab-insert", tab("Insert")), click("#rb-pictures", menu("pictures")),
+          click("#pm-device", set({ ui: "picfile", hot: "", dlg: { name: "", folder: "" } }))]),
+    step("فۆڵدەری Pictures کرایەوە. دوو کلیک لە Screenshots بکە، کە {Win+Shift+S} وێنەکەی تێدا پاشەکەوت کرد.",
+         [dbl("#ip-shots", function (s) { s.dlg.folder = "Screenshots"; })]),
+    step("هەمان وێنەی ناو ڕاپۆرتەکەت هەڵبژێرە، و کلیک لە Insert بکە. وێنەکە دەچێتە ناو سندوقی لای ڕاست.",
+         [click("#ip-file", function (s) { s.dlg.name = D.shot; }),
+          click("#dlg-save", function (s) { s.ui = ""; s.dlg = null; s.slides[s.cur].pic = true; s.edit = ""; s.sel = "pic"; })], { mark: "#pic" })
+  ] });
+SCENES.push({ name: "ئەنیمەیشن", part: "وانەی 7، بەشی 4",
+  learn: "ئەنیمەیشنێکی سادە دەدەیت بە وێنەکە، Fade: لە کاتی پێشکەشکردندا، بە کلیکێک وێنەکە بە نەرمی دەردەکەوێت. یەک ئەنیمەیشن بەسە.",
+  steps: [
+    step("وێنەکە هێشتا هەڵبژێردراوە. کلیک لە تابی Animations بکە.", [click("#tab-animations", tab("Animations"))]),
+    step("کلیک لە Fade بکە. ژمارەی 1 لە تەنیشت وێنەکە دەردەکەوێت: یەکەم ئەنیمەیشنی ئەم سلایدەیە.",
+         [click("#an-fade", function (s) { s.slides[s.cur].anim = true; s.fx = "fade"; })], { mark: "#anum" }),
+    step("بۆ بینینی ئەنیمەیشنەکە، کلیک لە Preview بکە، لە لای چەپ.", [click("#an-preview", set({ fx: "fade" }))], { mark: "#pic" })
+  ] });
+SCENES.push({ name: "سلایدەکانی تر", part: "وانەی 7، بەشی 1",
+  learn: "بە هەمان شێوە سلایدەکانی تر زیاد دەکەیت، و کۆتا سلاید سوپاسە. لانیکەم 5 سلاید بێت، یەکەمیان سلایدی سەردێڕ.",
+  steps: [
+    step("لە تابی Home، بە New Slide و Title and Content دوو سلایدی تر دروست بکە: یەکێک بۆ Windows و یەکێک بۆ بەکارهێنانی لاپتۆپەکەت.",
+         [click("#tab-home", tab("Home")), click("#rb-ns-dd", menu("layouts")), click("#ly-tc", newSlide("tc", true)),
+          click("#rb-ns-dd", menu("layouts")), click("#ly-tc", newSlide("tc", true))]),
+    step("بۆ کۆتا سلاید، لە لیستی شێوەکان Title Slide هەڵبژێرە.",
+         [click("#rb-ns-dd", menu("layouts")), hover("#ly-title", menu("layouts", "title")), click("#ly-title", newSlide("title"))]),
+    step("لە سەردێڕەکەدا {" + SL[SL.length - 1].t + "} بنووسە، و لە خوارەوەی ناوی خۆت.",
+         [click("#ph-t", editAt("t")), T(), click("#ph-b", editAt("b")), B(0)]),
+    step("ئێستا " + SL.length + " سلایدت هەیە. لە لای چەپ کلیک لە هەر سلایدێک بکە بۆ بینینی، پاشان کلیلی {Ctrl+S} دابگرە.",
+         [click("#tn-" + PIC_SLIDE, goSlide(PIC_SLIDE)), key(["Ctrl", "S"])], { mark: "#tpane" })
+  ] });
+SCENES.push({ name: "پێشکەشکردن", part: "وانەی 7، بەشی 5",
+  learn: "پێشکەشکردنەکە لە سەرەتاوە پیشان دەدەیت، وەک لە پۆلدا: سلایدەکان پڕ بە شاشە دەبن، کلیک سلایدی دواتر دێنێت، و {Esc} کۆتایی پێ دەهێنێت.",
+  steps: [
+    step("لە تابی Slide Show، کلیک لە From Beginning بکە، یان کلیلی {F5} دابگرە.",
+         [click("#tab-slideshow", tab("Slide Show")), click("#ss-begin", set({ show: 0, showPic: false }))]),
+    step("سلایدی یەکەم پڕ بە شاشەیە. کلیک بکە، یان کلیلی {→} دابگرە: سلایدی دواتر دێت.", [click("#show-hit", set({ show: 1 }))]),
+    step("کلیکێکی تر: سلایدی " + NTH[PIC_SLIDE] + " دێت، بەڵام وێنەکەی هێشتا دەرنەکەوتووە، چونکە ئەنیمەیشنی هەیە. کلیکێکی تر بکە: وێنەکە بە Fade دەردەکەوێت.",
+         [click("#show-hit", set({ show: PIC_SLIDE, showPic: false })), click("#show-hit", set({ showPic: true, fx: "fade" }))]),
+    step("کلیلی {Esc} دابگرە بۆ کۆتایی، پاشان کلیلی {Ctrl+S} دابگرە.", [key(["Esc"], set({ show: -1, showPic: false })), key(["Ctrl", "S"])])
+  ] });
+SCENES.push({ name: "فایلی ZIP و ناردن", part: "وانەی 4، بەشی 4",
+  learn: "هەر سێ فایلەکە، Report.docx و Report.pdf و Report.pptx، لە فۆڵدەری Report دان. فۆڵدەرەکە بە WinRAR دەکەیت بە Report.zip، و ئەو فایلە دەنێریت.",
+  steps: [
+    step("پرۆگرامی PowerPoint دابخە: کلیک لە ✕ بکە، لە سەرەوەی لای ڕاست. پاشان File Explorer بکەرەوە: کلیک لە ئایکۆنە زەردەکەی خوارەوەی شاشە بکە.",
+         [click("#pp-x", set({ app: "desk", tab: "Home" })), click("#tb-explorer", set({ app: "exp", exp: { path: ["Home"], sel: "" } }))]),
+    step("لە لای چەپ کلیک لە Documents بکە، پاشان دوو کلیک لە فۆڵدەری Report بکە: هەر سێ فایلەکە لێرەن.",
+         [click("#nv-documents", function (s) { s.exp.path = ["Documents"]; }),
+          dbl("#it-report", function (s) { s.exp.path = ["Documents", D.folder]; s.exp.sel = ""; })], { mark: "#ex .items .it" }),
+    step("بۆ گەڕانەوە بۆ Documents، کلیک لە تیری ↑ بکە.", [click("#nb-up", function (s) { s.exp.path = ["Documents"]; })]),
+    step("کلیکی ڕاست لە فۆڵدەری Report بکە، ماوس بخەرە سەر WinRAR، و کلیک لە Add to archive بکە.",
+         [rclick("#it-report", function (s) { s.exp.sel = "report"; s.ui = "fmenu"; s.hot = ""; }), hover("#m-winrar", set({ ui: "fmenu-rar", hot: "winrar" })),
+          click("#m-add", set({ ui: "rar", hot: "", dlg: { fmt: "rar" } }))]),
+    step("لە بەشی Archive format دا ZIP هەڵبژێرە: ناوی فایلەکە دەبێت بە {" + D.zip + "}. پاشان کلیک لە OK بکە.",
+         [click("#rr-zip", function (s) { s.dlg.fmt = "zip"; }), click("#rr-ok", function (s) { s.ui = ""; s.dlg = null; s.zip = true; s.exp.sel = "zip"; })],
+         { mark: "#it-zip" }),
+    step("فایلی {" + D.zip + "} لە تەنیشت فۆڵدەرەکە دروست بوو. مامۆستا لینکی فۆڕمەکەت بۆ دەنێرێت، و ئەم فایلە لەوێ بار دەکەیت. پێش ناردن، بەم لیستە بیپشکنە.",
+         [], { pre: set({ check: true }) })
+  ] });
+
+/* ---- the player -------------------------------------------------------- */
+var stage = document.getElementById("stage"), screenEl = document.getElementById("screen");
+var cursorEl = document.getElementById("cursor"), keysEl = document.getElementById("keys");
+var playerEl = document.getElementById("player"), wrapEl = document.getElementById("wrap");
+var startEl = document.getElementById("start"), barEl = document.getElementById("bar"), headEl = document.getElementById("phead");
+var captionEl = document.getElementById("caption"), answerEl = document.getElementById("answer");
+var qEl = document.getElementById("q"), dotsEl = document.getElementById("dots"), tasksEl = document.getElementById("tasks");
+var playEl = document.getElementById("play"), fullEl = document.getElementById("full");
+var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scale = 1, scene = 0, step_ = 0, playing = false, token = 0, speed = 1, cur = { x: 520, y: 330 };
+var LIVE = null;
+var DONE_KEY = "ca-slides-tutorial";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { done = {}; }
+
+function sq(sel) { return screenEl.querySelector(sel); }
+
+var MAX_SCALE = 1.25, MIN_HEIGHT = 210, GAP = 16, ANSWER_ROOM = 84;
+var MOST_STEPS = Math.max.apply(null, SCENES.map(function (s) { return s.steps.length; }));
+function isFull() { return playerEl.classList.contains("is-full"); }
+function barHeight() {
+  var keep = dotsEl.innerHTML, more = MOST_STEPS - dotsEl.children.length, h;
+  if (more > 0) { dotsEl.insertAdjacentHTML("beforeend", new Array(more + 1).join('<button type="button" class="dot"></button>')); }
+  h = barEl.offsetHeight;
+  dotsEl.innerHTML = keep;
+  return h;
+}
+function layout(side, s, sideW) {
+  var sw = Math.round(W * s), sh = Math.round(H * s);
+  scale = s;
+  playerEl.classList.toggle("side", side);
+  playerEl.classList.toggle("narrow", sw < 640);
+  playerEl.style.setProperty("--sw", sw + "px");
+  playerEl.style.setProperty("--sh", sh + "px");
+  playerEl.style.setProperty("--side", sideW + "px");
+  stage.style.transform = "scale(" + s + ")";
+}
+function fit() {
+  var cs = getComputedStyle(playerEl), k;
+  var w = playerEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var h = isFull() ? playerEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+                   : window.innerHeight - 24;
+  var sideW = Math.round(Math.max(280, Math.min(400, w * .3)));
+  var under = Math.min(w / W, MAX_SCALE);
+  for (k = 0; k < 2; k++) {
+    layout(false, under, sideW);
+    var rest = headEl.offsetHeight + 8 + barHeight() + 10 +
+               (parseFloat(getComputedStyle(captionEl).minHeight) || 0) + ANSWER_ROOM;
+    under = Math.max(Math.min(w / W, MAX_SCALE, (h - rest) / H), Math.min(w / W, MIN_HEIGHT / H));
+  }
+  var besideW = w - sideW - GAP, beside = 0;
+  if (besideW >= 480) {
+    beside = Math.min(besideW / W, MAX_SCALE);
+    for (k = 0; k < 2; k++) {
+      layout(true, beside, sideW);
+      beside = Math.min(besideW / W, MAX_SCALE, (h - barHeight()) / H);
+    }
+  }
+  if (beside > under * 1.08) { layout(true, beside, sideW); } else { layout(false, under, sideW); }
+}
+function bringIntoView() {
+  if (isFull()) { return; }
+  var r = playerEl.getBoundingClientRect();
+  if (r.top < -2 || r.bottom > window.innerHeight + 2) {
+    window.scrollBy({ top: r.top - 8, behavior: REDUCED ? "auto" : "smooth" });
+  }
+}
+function pos(el) {
+  var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+}
+function targetOf(sel) {
+  var el = sq(sel);
+  if (!el) { return null; }
+  var p = pos(el);
+  return { x: p.x + Math.min(p.w * .5, 56), y: p.y + p.h * .6 };
+}
+/* a menu goes under what opens it; data-mouse: where the mouse is on it, as
+   a right-click's does; data-sub: beside a row of the menu before it */
+function placeMenus() {
+  screenEl.querySelectorAll(".menu").forEach(function (m) {
+    var w = m.offsetWidth, h = m.offsetHeight, x = 0, y = 0, a;
+    if (m.dataset.at && (a = sq(m.dataset.at))) {
+      var p = pos(a);
+      if (m.dataset.mouse) { x = p.x + p.w * .5 + 4; y = p.y + p.h * .55 + 4; } else { x = p.x; y = p.y + p.h + 2; }
+    } else if (m.dataset.sub && (a = sq(m.dataset.sub))) {
+      var r = pos(a), parent = pos(a.parentNode);
+      x = parent.x + parent.w + 2; y = r.y - 5;
+      if (x + w > W - 4) { x = parent.x - w - 2; }
+    }
+    m.style.left = Math.max(4, Math.min(x, W - w - 4)) + "px";
+    m.style.top = Math.max(4, Math.min(y, H - TB - h - 4)) + "px";
+  });
+}
+/* fx is played once, as the screen is drawn: a later drawing does not play it again */
+function redraw() {
+  screenEl.innerHTML = screenHtml(LIVE);
+  placeMenus();
+  LIVE.fx = "";
+}
+function moveCursor(pt, animate) {
+  if (!pt) { return; }
+  cur = pt;
+  cursorEl.style.transitionDuration = animate && !REDUCED ? (.8 * speed) + "s" : "0s";
+  cursorEl.style.left = pt.x + "px";
+  cursorEl.style.top = pt.y + "px";
+}
+var TIP = { click: "کلیک", dbl: "دوو کلیک", rclick: "کلیکی ڕاست" };
+function clickFx(kind) {
+  var t = document.createElement("div");
+  t.className = "tip"; t.innerHTML = ltr(TIP[kind]);
+  t.style.left = Math.min(cur.x + 16, W - 120) + "px"; t.style.top = Math.min(cur.y + 26, H - 40) + "px";
+  stage.appendChild(t);
+  setTimeout(function () { t.remove(); }, 1400);
+  var r = document.createElement("div");
+  r.className = "ripple";
+  r.style.left = cur.x + "px"; r.style.top = cur.y + "px";
+  stage.appendChild(r);
+  setTimeout(function () { r.remove(); }, 700);
+}
+function showKeys(keys, down) {
+  keysEl.innerHTML = keys.map(function (k) { return '<span class="key' + (down ? " down" : "") + '">' + esc(k) + "</span>"; })
+    .join('<span class="plus">+</span>');
+  keysEl.hidden = false;
+}
+function rings(sel) {
+  if (!sel) { return; }
+  screenEl.querySelectorAll(sel).forEach(function (el) { el.classList.add("ring"); });
+}
+function wait(ms, my) {
+  return new Promise(function (ok, no) { setTimeout(function () { if (my === token) { ok(); } else { no(); } }, ms); });
+}
+function dwell(st) { return Math.min(6500, Math.max(1900, 1100 + st.say.length * 38)); }
+function lastStep() { return step_ === SCENES[scene].steps.length - 1; }
+function textOf(p) {
+  if (p.text !== undefined) { return p.text; }
+  return p.type === "t" ? SL[LIVE.cur].t : SL[LIVE.cur].b[p.n];
+}
+function typeTarget(p) {
+  return sq(p.type === "dlg" ? "#dlg-name .val" : p.type === "t" ? "#ph-t .tx" : "#ln-" + p.n + " .tx");
+}
+
+function render(i) {
+  var st = SCENES[scene].steps[i];
+  step_ = i;
+  stage.querySelectorAll(".ripple, .tip").forEach(function (n) { n.remove(); });
+  keysEl.hidden = true; keysEl.innerHTML = "";
+  LIVE = clone(st.before);
+  redraw();
+  captionEl.innerHTML = '<span class="sn">' + (i + 1) + "</span><span>" + ltr(st.say) + "</span>";
+  answerEl.hidden = true;
+  drawDots();
+  return st;
+}
+function instant(st) {
+  st.path.forEach(function (p) {
+    if (p.at) { moveCursor(targetOf(p.at), false); }
+    /* the keys stay in sight only when they were the last thing done */
+    if (p.key) { showKeys(p.key, true); } else { keysEl.hidden = true; }
+    if (p.type !== undefined) { typed(LIVE, p); redraw(); }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+  });
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+}
+async function animate(st, my) {
+  for (var k = 0; k < st.path.length; k++) {
+    var p = st.path[k];
+    if (p.at) {
+      var t = targetOf(p.at);
+      if (t) { moveCursor(t, true); await wait((REDUCED ? 250 : 860) * speed, my); }
+    }
+    if (p.act === "click" || p.act === "dbl" || p.act === "rclick") { clickFx(p.act); await wait(380 * speed, my); }
+    if (p.key) {
+      showKeys(p.key, false); await wait(420 * speed, my);
+      showKeys(p.key, true); await wait(380 * speed, my);
+    }
+    if (p.type !== undefined) {
+      var full = textOf(p), el = typeTarget(p);
+      var each = Math.max(26, Math.min(70, 1700 / full.length)) * speed;
+      for (var n = 1; n <= full.length; n++) {
+        if (el) { el.textContent = full.slice(0, n); }
+        await wait(REDUCED ? 5 : each, my);
+      }
+      typed(LIVE, p); redraw();
+    }
+    if (p.patch) { p.patch(LIVE); redraw(); }
+    await wait(280 * speed, my);
+  }
+  rings(st.mark);
+  if (lastStep()) { showAnswer(); }
+  await wait(dwell(st) * speed, my);
+}
+
+function go(sc, i, anim) {
+  var my = ++token;
+  if (sc !== scene || !qEl.innerHTML) { scene = sc; drawInfo(); drawHead(); drawTasks(); }
+  var st = render(i);
+  if (!anim) { instant(st); return; }
+  animate(st, my).then(function () {
+    if (my !== token) { return; }
+    if (playing && !lastStep()) { go(scene, step_ + 1, true); } else { setPlaying(false); }
+  }, function () {});
+}
+function setPlaying(on) {
+  playing = on;
+  playEl.innerHTML = on
+    ? '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" fill="currentColor"/><rect x="8.4" y="1.5" width="3.6" height="11" fill="currentColor"/></svg><span class="lb">وەستان</span>'
+    : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg><span class="lb">لێدان</span>';
+}
+function play() {
+  startEl.hidden = true;
+  if (playing) { setPlaying(false); go(scene, step_, false); return; }
+  setPlaying(true);
+  bringIntoView();
+  go(scene, lastStep() && !answerEl.hidden ? 0 : step_, true);
+}
+function stop() { setPlaying(false); startEl.hidden = true; }
+function setHash() { try { history.replaceState(null, "", "#" + (scene + 1)); } catch (e) {} }
+function nextStep() {
+  stop();
+  if (!lastStep()) { go(scene, step_ + 1, true); }
+  else if (scene < SCENES.length - 1) { go(scene + 1, 0, true); setHash(); }
+}
+function prevStep() {
+  stop();
+  if (step_ > 0) { go(scene, step_ - 1, true); }
+  else if (scene > 0) { go(scene - 1, SCENES[scene - 1].steps.length - 1, true); setHash(); }
+}
+
+function drawTasks() {
+  tasksEl.innerHTML = SCENES.map(function (s, n) {
+    return '<button type="button" data-task="' + n + '"' + (n === scene ? ' aria-current="true"' : "") +
+      (done[n] ? ' class="done"' : "") + '><span class="n">' + (done[n] && n !== scene ? "&#x2713;" : n + 1) +
+      "</span><span>" + ltr(s.name) + "</span></button>";
+  }).join("");
+}
+function drawInfo() {
+  var sc = SCENES[scene];
+  qEl.innerHTML = '<p class="meta">هەنگاوی ' + (scene + 1) + " لە " + SCENES.length + " · " + (/وانەی/.test(sc.part) ? "" : "وانەی 7، ") + esc(sc.part) + "</p>" +
+    "<h2>" + ltr(sc.name) + '</h2><p class="ku">' + ltr(sc.learn) + "</p>";
+}
+function drawHead() {
+  headEl.innerHTML = "هەنگاوی " + (scene + 1) + " لە " + SCENES.length + " · <b>" + ltr(SCENES[scene].name) + "</b>";
+}
+function drawDots() {
+  var n = SCENES[scene].steps.length, html = "";
+  for (var k = 0; k < n; k++) {
+    html += '<button type="button" class="dot' + (k === step_ ? " on" : (k < step_ ? " past" : "")) + '" data-step="' + k +
+      '" aria-label="بەشی ' + (k + 1) + '">' + (k + 1) + "</button>";
+  }
+  dotsEl.innerHTML = html;
+}
+function showAnswer() {
+  var more = scene < SCENES.length - 1;
+  answerEl.innerHTML = '<span class="ok">&#x2713;</span>' +
+    (more ? '<p class="hint">هەنگاوی ' + (scene + 1) + " تەواو بوو.</p>" +
+            '<button class="btn main" type="button" id="nexttask">هەنگاوی داهاتوو &#x2190;</button>'
+          : '<p class="hint">پێشکەشکردنەکەت و فایلی Report.zip ئامادەن. ئەمە نموونە تەواوەکەیە، وەک PDF:</p>' +
+            '<a class="btn main" href="Slides_Sample.pdf" target="_blank" rel="noopener">' + ltr("Slides_Sample.pdf") + "</a>");
+  answerEl.hidden = false;
+  if (!done[scene]) {
+    done[scene] = true;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+    drawTasks();
+  }
+}
+function openTask(n, autoplay) {
+  stop();
+  if (autoplay) { setPlaying(true); bringIntoView(); }
+  go(n, 0, !!autoplay);
+  setHash();
+}
+
+/* ---- full screen: the browser's, or the whole window where a page cannot
+   have the browser's - an iPhone gives it to videos only. */
+var SVG_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVG_SMALL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function browserFull() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function drawFull(on) {
+  var label = on ? "دەرچوون لە فول سکرین" : "فول سکرین";
+  fullEl.innerHTML = on ? SVG_SMALL : SVG_FULL;
+  fullEl.title = label;
+  fullEl.setAttribute("aria-label", label);
+  fullEl.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function syncFull() {
+  var on = browserFull() === playerEl || playerEl.classList.contains("full");
+  playerEl.classList.toggle("is-full", on);
+  document.documentElement.classList.toggle("noscroll", playerEl.classList.contains("full"));
+  drawFull(on);
+  fit();
+}
+function windowFull() { playerEl.classList.add("full"); syncFull(); }
+function toggleFull() {
+  if (browserFull()) {
+    var out = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    if (out && typeof out.then === "function") { out.then(null, function () {}); }
+    return;
+  }
+  if (playerEl.classList.contains("full")) { playerEl.classList.remove("full"); syncFull(); return; }
+  var ask = playerEl.requestFullscreen || playerEl.webkitRequestFullscreen;
+  if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { windowFull(); return; }
+  try {
+    var p = ask.call(playerEl);
+    if (p && typeof p.then === "function") { p.then(null, windowFull); }
+  } catch (e) { windowFull(); }
+}
+
+tasksEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-task]");
+  if (b) { openTask(Number(b.dataset.task), true); }
+});
+dotsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-step]");
+  if (b) { stop(); go(scene, Number(b.dataset.step), true); }
+});
+answerEl.addEventListener("click", function (e) {
+  if (e.target.closest("#nexttask")) { openTask(scene + 1, true); }
+});
+wrapEl.addEventListener("click", play);
+playEl.addEventListener("click", play);
+document.getElementById("next").addEventListener("click", nextStep);
+document.getElementById("prev").addEventListener("click", prevStep);
+document.getElementById("again").addEventListener("click", function () {
+  startEl.hidden = true; setPlaying(true); bringIntoView(); go(scene, 0, true);
+});
+document.getElementById("speed").addEventListener("change", function (e) { speed = Number(e.target.value) || 1; });
+fullEl.addEventListener("click", toggleFull);
+document.addEventListener("fullscreenchange", syncFull);
+document.addEventListener("webkitfullscreenchange", syncFull);
+document.addEventListener("fullscreenerror", windowFull);
+document.addEventListener("webkitfullscreenerror", windowFull);
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) { return; }
+  var t = e.target.tagName;
+  if (t === "SELECT" || t === "INPUT" || t === "TEXTAREA") { return; }
+  if (e.key === "Escape" && playerEl.classList.contains("full")) { toggleFull(); }
+  else if (e.key === " ") { if (t !== "BUTTON") { e.preventDefault(); play(); } }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); nextStep(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); prevStep(); }
+  else if (e.code === "KeyF") { toggleFull(); }
+});
+var lastW = 0, lastH = 0;
+window.addEventListener("resize", function () {
+  var w = window.innerWidth, h = window.innerHeight;
+  if (!isFull() && w === lastW && Math.abs(h - lastH) < 120) { return; }
+  lastW = w; lastH = h;
+  fit();
+});
+
+/* #8 opens step 8; #8.3 its third part, as it ends */
+setPlaying(false);
+drawFull(false);
+var hashParts = location.hash.slice(1).split(".");
+var first = Math.min(SCENES.length, Math.max(1, parseInt(hashParts[0], 10) || 1)) - 1;
+var firstPart = Math.min(SCENES[first].steps.length, Math.max(1, parseInt(hashParts[1], 10) || 1)) - 1;
+go(first, firstPart, false);
+fit();
+go(scene, step_, false);
+lastW = window.innerWidth; lastH = window.innerHeight;
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () { fit(); if (!playing) { go(scene, step_, false); } }, function () {});
+}
+
+/* On the student site the page closes for a real paper, with the lesson
+   guide: closed.json beside it says so, the switch the lecturer flips.
+   Opened as a file there is no switch, and it stays open. */
+if (/^https?:$/.test(location.protocol)) {
+  fetch("closed.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (flag) {
+      if (!flag || !flag.closed) { return; }
+      token++;
+      playing = false;
+      document.documentElement.classList.remove("noscroll");
+      document.body.innerHTML = '<div class="wrap shut"><h1>' + esc(flag.message_ku || "لاپەڕەکە لە کاتی تاقیکردنەوەدا داخراوە.") +
+        "</h1><p>" + esc(flag.message_en || "This page is closed during the examination.") + "</p></div>";
+    }, function () {});
+}
+</script>
+</body>
+</html>

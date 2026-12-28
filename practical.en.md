@@ -250,8 +250,15 @@ after so many presses of [[Space]]; an animation's number; or how many bullet po
 
 ## The report — the final project
 
-The report is not a question in a form: at home you make a report in Word and a presentation in
-PowerPoint, and send them to the teacher by the university Gmail. To make the report well-ordered:
+The report is not one of the papers: at home you make a report in Word and a presentation in PowerPoint.
+It is worth 16 marks. The subject is the same for everyone, **My Laptop: Its Parts and How I Use It**, but
+you write about your own laptop, in your own words.
+
+[▶ Your report in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/report-tutorial.html)
+
+[▶ Your presentation in PowerPoint, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/slides-tutorial.html)
+
+To make the report well-ordered:
 
 - **Length:** the report itself 4 to 6 pages, besides the cover and the table of contents, so 6 to 8
   pages in all.
@@ -262,6 +269,13 @@ PowerPoint, and send them to the teacher by the university Gmail. To make the re
 - **Table of contents:** headings as **Heading 1** and **Heading 2**, then **References** → **Table
   of Contents**, and at the end **Update Table**.
 - **Captions for pictures and tables:** **References** → **Insert Caption**.
-- **Sending:** save it as PDF and send it by the university Gmail.
+- **Header and Footer:** in the report's own section, your name and the date in the **Header**, and your
+  university e-mail in the **Footer**.
+- **Presentation:** at least 5 slides, the first a title slide, with a design, a picture, an animation, and
+  your name and university e-mail on a slide.
+- **Sending:** save the report as PDF too. Put **Report.docx**, **Report.pdf** and **Report.pptx** in a
+  folder named **Report**, make it **Report.zip** with WinRAR, and send it in the form whose link comes to
+  your university Gmail.
 
-Step by step: part 4 of lesson 6, in the Lesson Guide tab.
+Step by step in Word: part 4 of lesson 6. The marks and how to send it: the end of lesson 7. Both are in
+the Lesson Guide tab.

@@ -1031,10 +1031,18 @@ Hold [[Ctrl]] and click a heading in the table of contents to go to that heading
 2. In **Label**, choose **Figure** for a picture, or **Table** for a table. The number goes in by itself.
 3. Type a title after the number → **OK**.
 
+**All of this in Word, step by step:** the tutorial of the final project makes a whole report: the cover,
+the sections, the page numbers, the table of contents and the captions.
+
+[▶ A whole report in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/report-tutorial.html)
+
 ## 5. Sending the report
 
 1. Save the report as PDF, as in lesson 5.
 2. In the university Gmail, write a new e-mail and attach the PDF file, as in lesson 3.
+
+> This is for the lesson 6 task. The report of the final project is sent in a form: see the end of
+> lesson 7.
 
 ## Lesson 6 task
 
@@ -1112,19 +1120,63 @@ Start → **PowerPoint** → **Blank Presentation**.
 A five-slide presentation on a subject you choose: a title slide, three content slides with
 pictures, and a closing slide. Use a design and one animation. Save it in your own folder.
 
-## The report — the final project
-
-This is homework: choose a subject, write a report on it in Word, build a presentation on it in
-PowerPoint, and send both files to the teacher by the university Gmail. It is your report mark:
-16 of the 100. The teacher gives the last day to send it. Give it a cover, a table of contents and
-page numbers, as in part 4 of lesson 6, and make the report itself 4 to 6 pages, so 6 to 8 pages in
-all.
-
 > **Mock final:** after this lesson, at home, open for 48 hours: the same kind of paper as the final,
 > on a Word file and a PowerPoint file. Its mark does not count; it shows you what to expect.
 
 > **Final:** on a separate day after this lesson, 60 minutes: online, on your laptop, in English, on a
 > Word file and a PowerPoint file. It is worth 40 marks.
+
+## The report — the final project
+
+This is homework, and it is your report mark: 16 of the 100. The subject is the same for everyone,
+**My Laptop: Its Parts and How I Use It**, but you write about your own laptop, in your own words. You
+write the report in Word, save it as PDF too, and make a short presentation on it in PowerPoint.
+
+[▶ Your report in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/report-tutorial.html)
+
+[▶ Your presentation in PowerPoint, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/slides-tutorial.html)
+
+These two tutorials make the report and the presentation of a made-up student, step by step, on a Word
+and a PowerPoint screen. Do the same steps, but with your own name, e-mail, laptop, pictures and words.
+The finished files look like this: [Report_Sample.pdf](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/Report_Sample.pdf) and
+[Slides_Sample.pdf](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/Slides_Sample.pdf)
+
+**Length:** the report itself is 4 to 6 pages, besides the cover and the table of contents, so 6 to 8
+pages in all, as in part 4 of lesson 6. The presentation has at least 5 slides.
+
+### How to send the report
+
+1. In **Documents**, keep the three files in a folder named **Report**: **Report.docx**,
+   **Report.pdf** and **Report.pptx**.
+2. Make the folder **Report.zip** with WinRAR, as in part 4 of lesson 4: right-click the folder →
+   **WinRAR** → **Add to archive…** → **ZIP** → **OK**.
+3. The teacher sends the form's link to your university Gmail. Sign in with your university account,
+   add **Report.zip** with **Add file**, and press **Submit**. The top of the form says when it closes.
+4. If there is a mistake in your file, an e-mail comes to your university address and tells you what is
+   wrong and how to send it again.
+
+> **Your own work:** write about your own laptop, with your own pictures and your own words. The
+> program compares every report with the others, and the teacher sees it when two have the same laptop,
+> picture or text.
+
+### Check the report in Word — 11 marks
+
+- [ ] The cover is a page of its own: title, my name, university, course, teacher's name and year (1 mark)
+- [ ] The table of contents is made with **Automatic Table 1** (1 mark)
+- [ ] There are three sections: no page number on the cover and the table of contents, and the report itself starts from 1 (2 marks)
+- [ ] The headings are **Heading 1** and **Heading 2** (1 mark)
+- [ ] There is a table and a picture, each with a caption (2 marks)
+- [ ] My name and the date are in the **Header**, my university e-mail in the **Footer** (2 marks)
+- [ ] The paper is **A4**, the text is size 12, and the report itself is 4 to 6 pages (1 mark)
+- [ ] **Report.pdf** is the same report as PDF (1 mark)
+
+### Check the presentation in PowerPoint — 5 marks
+
+- [ ] It has at least 5 slides, and the first is a title slide (1 mark)
+- [ ] It has a design from the **Design** tab, not the Office Theme (1 mark)
+- [ ] It has a picture (1 mark)
+- [ ] It has an animation such as **Fade**, or a transition (1 mark)
+- [ ] My name and my university e-mail are on a slide (1 mark)
 
 ## Check yourself — lesson 7
 
