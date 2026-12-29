@@ -18,7 +18,7 @@ have never touched a computer, this guide was written for you.
 
 | Part | Marks | What it is |
 |---|---|---|
-| Homework | 10 | The task at the end of each lesson |
+| Homework | 10 | The homework of lessons 1 to 5 |
 | Report | 16 | The final project: a report in Word and a presentation in PowerPoint |
 | Quizzes | 8 | Two short hands-on quizzes in Google Forms, in English |
 | Midterm | 24 | Online and hands-on, on your laptop, on a separate day after lesson 4 |
@@ -947,8 +947,8 @@ page.
 # Lesson 6 — Word, part 2
 
 > **Today you will learn to** write a complete report: headings, page numbers, a table and a picture,
-> page setup, and a well-ordered report with a cover, sections and a table of contents, then send it
-> by the university Gmail.
+> page setup, and a well-ordered report with a cover, sections and a table of contents; and to send a
+> PDF file by the university Gmail.
 
 ## 1. Headings
 
@@ -1036,20 +1036,17 @@ the sections, the page numbers, the table of contents and the captions.
 
 [▶ A whole report in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/report-tutorial.html)
 
-## 5. Sending the report
+## 5. Sending a PDF file
 
-1. Save the report as PDF, as in lesson 5.
+1. Save your file as PDF, as in lesson 5.
 2. In the university Gmail, write a new e-mail and attach the PDF file, as in lesson 3.
 
-> This is for the lesson 6 task. The report of the final project is sent in a form: see the end of
-> lesson 7.
+> This lesson has no task of its own: the homework of lessons 6 and 7 is the report of the final
+> project. That report is sent in a form, not by e-mail: see the end of lesson 7.
 
-## Lesson 6 task
+## Quiz 2
 
-Write a two-page report on "The parts of a computer": Heading 1 and Heading 2 headings, a table, a
-picture and page numbers. Save it as PDF and send it to the teacher by the university Gmail.
-
-> **Quiz 2:** at the start of lesson 7, on this lesson: online, in English, on a Word file you download.
+At the start of lesson 7, on this lesson: online, in English, on a Word file you download.
 
 ## Check yourself — lesson 6
 
@@ -1058,7 +1055,7 @@ picture and page numbers. Save it as PDF and send it to the teacher by the unive
 - [ ] I can put in a picture and change its size
 - [ ] I can add page numbers
 - [ ] I can change the margins, the orientation and the paper size
-- [ ] I can send my report by Gmail
+- [ ] I can send a PDF file by Gmail
 - [ ] I can make a cover and a table of contents
 - [ ] I can split the report into sections and start its page numbers at 1
 - [ ] I can put captions under pictures and tables
@@ -1115,10 +1112,7 @@ Start → **PowerPoint** → **Blank Presentation**.
 - **Next slide:** click, or press [[→]] or [[Space]].
 - **The end:** [[Esc]].
 
-## Lesson 7 task
-
-A five-slide presentation on a subject you choose: a title slide, three content slides with
-pictures, and a closing slide. Use a design and one animation. Save it in your own folder.
+## The mock final and the final
 
 > **Mock final:** after this lesson, at home, open for 48 hours: the same kind of paper as the final,
 > on a Word file and a PowerPoint file. Its mark does not count; it shows you what to expect.
@@ -1128,9 +1122,10 @@ pictures, and a closing slide. Use a design and one animation. Save it in your o
 
 ## The report — the final project
 
-This is homework, and it is your report mark: 16 of the 100. The subject is the same for everyone,
-**My Laptop: Its Parts and How I Use It**, but you write about your own laptop, in your own words. You
-write the report in Word, save it as PDF too, and make a short presentation on it in PowerPoint.
+This is the homework of lessons 6 and 7, and it is your report mark: 16 of the 100. The subject is the
+same for everyone, **My Laptop: Its Parts and How I Use It**, but you write about your own laptop, in
+your own words. You write the report in Word, save it as PDF too, and make a short presentation on it
+in PowerPoint.
 
 [▶ Your report in Word, step by step](https://idriskhwanagit.github.io/Computer_Application_Student_Guidance/report-tutorial.html)
 
